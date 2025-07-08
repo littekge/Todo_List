@@ -5,7 +5,7 @@
 
 //displays the initial menu upon opening the app
 void menu(std::vector<List>& Lists) {
-    std::cout << rang::fgB::blue << rang::style::bold << "Gabe's Todo List v0.3" << rang::fg::reset << rang::style::reset << std::endl;
+    std::cout << rang::fgB::blue << rang::style::bold << "Gabe's Todo List v0.4" << rang::fg::reset << rang::style::reset << std::endl;
     std::cout << "select an option:" << std::endl;
     std::cout << "(n)ew list" << std::endl;
     std::cout << "(o)pen list" << std::endl;

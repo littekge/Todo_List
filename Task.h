@@ -27,6 +27,10 @@ class Task {
         Task(std::string n, std::string d, int date, int p);
         Task();
 
+        //reporter method for serializer
+        template <typename Reporter>
+        void report(Reporter &reporter); 
+
         //display method
         friend std::ostream& operator<<(std::ostream& os, const Task& t);
 };

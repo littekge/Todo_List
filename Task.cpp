@@ -16,6 +16,15 @@ Task::Task() {
     priority = 0;
 }
 
+//reporter method for serializer
+template <typename Reporter>
+void Task::report(Reporter &reporter) {
+    reporter(1, name);
+    reporter(2, description);
+    reporter(3, dueDate);
+    reporter(4, priority);
+}
+
 //display method
 std::ostream& operator<<(std::ostream& os, const Task& t) {
     if (t.name.size() > 16) {

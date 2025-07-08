@@ -7,216 +7,77 @@
 
 #ifndef SERIAL
 #define SERIAL
-//Include all project classes here
-#include "List.h"
-#include "Task.h"
-#include "functions.h"
 
+#include <iostream>
 
 class Serializer {
     private:
+        //file handling variables
         std::ifstream in;
         std::ofstream out;
-        std::string name;
-        std::string tempName;
+        std::string fileName;
+
+        //template struct that by default serializes classes (calls serialize and deserialize reporters)
+        template <typename T> struct serializerImpl;
+
+        //reporter structs that allow classes to report and serialize/deserialize their fields
+        struct serializeReporter;
+        struct deserializeReporter;
+
     public:
-        //constructor/destructor
-        Serializer(std::string fileName);
+        //constructor and destructor
+        Serializer();
         ~Serializer();
 
-        //endian conversion
-        template <typename T>
-        T swapEndian(T val);
-
-        //primitive type serialization and deserialization
-        template <typename T>
-        void serialize(T& val);
-        template <typename T>
-        void deserialize(T& val);
-
-        //vector serialization and deserialization
-        template <typename T>
-        void serialize(std::vector<T>& val);
-        template <typename T>
-        void deserialize(std::vector<T>& val);
-        
-        //array serialization and deserialization
-        template <typename T>
-        void serialize(T (&val)[]);
-        template <typename T>
-        void deserialize(T (&val)[]);
-
-        
+        //only public member functions of the Serializer, everything else should be handled internally within the class
+        template <typename T> void serialize(const T& val);
+        template <typename T> bool deserialize(const T& val);
 };
 
-//constructor
-Serializer::Serializer(std::string fileName) {
-    name = fileName;
-    tempName = name + ".tmp";
-    in.open(name, std::ios::binary);
-    out.open(name + ".tmp", std::ios::binary);
+//call to serialize a variable
+template <typename T> void Serializer::serialize(const T& val) {
+    //calls a different struct based on the type of T
+    serializerImpl<T>::push(val);
 }
 
-//destructor
-Serializer::~Serializer() {
-    in.close();
-    out.close();
-    in.open(name + ".tmp", std::ios::binary);
-    out.open(name, std::ios::binary);
-    out << in.rdbuf();
-    in.close();
-    out.close();
-    remove(tempName.c_str());
+//call to deserialize a variable
+template <typename T> bool Serializer::deserialize(const T& val) {
+    //calls a different struct based on the type of T
+    return serializerImpl<T>::pull(val);
 }
 
-
-template <typename T>
-T Serializer::swapEndian(T val) {
-    union {
-        uint32_t i;
-        char c[4];
-    } rInt = {0x01020304};
-    
-    if (rInt.c[0] == 1) {
-        return val;
-    } else {
-        T result;
-        uint8_t* src = reinterpret_cast<uint8_t*>(&val);
-        uint8_t* dst = reinterpret_cast<uint8_t*>(&result);
-        for (size_t i = 0; i < sizeof(T); ++i) {
-        dst[i] = src[sizeof(T) - 1 - i];
-        }
-        return result;
+//default implementation of serializerImpl assumes that val is a class/struct with a templated reporter method
+template <typename T> struct Serializer::serializerImpl {
+    //serialize
+    static void push(T& val) {
+        serializeReporter r;
+        val.report(r);
     }
-}
-
-//primitive type serialization and deserialization
-template <typename T>
-void Serializer::serialize(T& val) {
-    if (sizeof(T) > 1) {
-        val = swapEndian(val);
+    //deserialize
+    static bool pull(T& val) {
+        deserializeReporter r;
+        val.report(r);
     }
-    out.write(reinterpret_cast<char*>(&val), sizeof(val));
-}
+};
 
-template <typename T>
-void Serializer::deserialize(T& val) {
-    in.read(reinterpret_cast<char*>(&val), sizeof(val));
-    if (sizeof(T) > 1) {
-        val = swapEndian(val);
-    } 
-}
-
-//vector serialization and deserialization
-template <typename T>
-void Serializer::serialize(std::vector<T>& val) {
-    uint32_t size = val.size();
-    serialize(size);
-    for (T& dat : val) {
-        serialize(dat);
+//templated operator method that will serialize each field that a class/struct reports
+struct Serializer::serializeReporter {
+    template <typename T> void operator()(const T& val) {
+        serialize(val);
     }
-}
+};
 
-template <typename T>
-void Serializer::deserialize(std::vector<T>& val) {
-    uint32_t size;
-    deserialize(size);
-    val.resize(size);
-    for (T& dat : val) {
-        deserialize(dat);
+//templated operator method that will deserialize each field that a class/struct reports
+struct Serializer::deserializeReporter {
+    bool ok = true;
+    template <typename T> void operator()(const T& val) {
+        if (!deserialize(val)) ok = false;
     }
-}
+};
 
-//array serialization and deserialization
-template <typename T>
-void Serializer::serialize(T (&val)[]) {
-    for (T& dat : val) {
-        serialize(dat);
-    }
-}
+//todo: add partial specialization that handles arrays/vectors
 
-template <typename T>
-void Serializer::deserialize(T (&val)[]) {
-    for (T& dat : val) {
-        deserialize(dat);
-    }
-}
-
-/*
-serialization specialization template:
-template <>
-static void serialize<INSERT_HERE>(INSERT_HERE& val) {
-
-}
-
-deserialization specialization template:
-template <>
-static void deserialize<INSERT_HERE>(INSERT_HERE& val) {
-    
-}       
-*/
-
-// ---------- Default Specializations ----------
-
-//string serialization and deserialization
-template <> 
-void Serializer::serialize<std::string>(std::string& val) {
-    std::vector<char> vect(val.begin(), val.end());
-    serialize(vect);
-}
-
-template <>
-void Serializer::deserialize<std::string>(std::string& val) {
-    std::vector<char> vect;
-    deserialize(vect);
-    std::string result = "";
-    for (char c : vect) {
-        result += c;
-    }
-    val = result;
-}
-
-// ---------- Project Specific Specializations ----------
-/* add serialization methods for user defined structs and classes here.
- * fields may not include pointers, but arrays, vectors, and primatives
- * are all valid.
- * 
- * for a project specific specialization, simply call the serializer and 
- * deserializer on each field in order
- *
- */
-
-template <>
-void Serializer::serialize<Task>(Task& val) {
-    serialize(val.name);
-    serialize(val.description);
-    serialize(val.dueDate);
-    serialize(val.priority);
-}
-
-template <>
-void Serializer::deserialize<Task>(Task& val) {
-    deserialize(val.name);
-    deserialize(val.description);
-    deserialize(val.dueDate);
-    deserialize(val.priority);
-}
-
-template <>
-void Serializer::serialize<List>(List& val) {
-    serialize(val.name);
-    serialize(val.description);
-    serialize(val.tasks);
-    serialize(val.subLists);
-}
-
-template <>
-void Serializer::deserialize<List>(List& val) {
-    deserialize(val.name);
-    deserialize(val.description);
-    deserialize(val.tasks);
-    deserialize(val.subLists);
-}
+/* ---------- Specializations ---------- */
+//specializations of the serializerImpl struct that handle serialization of primatives
 
 #endif
-
