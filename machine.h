@@ -6,8 +6,7 @@
 #include <string>
 #include <iostream>
 #include <climits>
-
-using namespace std;
+#include "functions.h"
 
 void sysClear();
 

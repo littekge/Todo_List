@@ -3,29 +3,26 @@
 #include "Task.h"
 #include "machine.h"
 
-using namespace std;
-using namespace rang;
-
 //displays the initial menu upon opening the app
-void menu(vector<List>& Lists) {
-    cout << fgB::blue << style::bold << "Gabe's Todo List v0.3" << fg::reset << style::reset << endl;
-    cout << "select an option:" << endl;
-    cout << "(n)ew list" << endl;
-    cout << "(o)pen list" << endl;
-    cout << "(r)emove list" << endl;
-    cout << "(d)isplay lists" << endl;
-    cout << "(e)xit" << endl;
+void menu(std::vector<List>& Lists) {
+    std::cout << rang::fgB::blue << rang::style::bold << "Gabe's Todo List v0.3" << rang::fg::reset << rang::style::reset << std::endl;
+    std::cout << "select an option:" << std::endl;
+    std::cout << "(n)ew list" << std::endl;
+    std::cout << "(o)pen list" << std::endl;
+    std::cout << "(r)emove list" << std::endl;
+    std::cout << "(d)isplay lists" << std::endl;
+    std::cout << "(e)xit" << std::endl;
 }
 
 //adding a new List to the all Lists vector
-void newList(vector<List>& Lists) {
+void newList(std::vector<List>& Lists) {
     sysClear();
-    cout << "enter list name: ";
-    string n;
-    getline(cin, n);
-    cout << "enter list description: ";
-    string d;
-    getline(cin, d);
+    std::cout << "enter list name: ";
+    std::string n;
+    getline(std::cin, n);
+    std::cout << "enter list description: ";
+    std::string d;
+    getline(std::cin, d);
     List l(n, d);
     Lists.push_back(l);
     exitPrompt("list successfully added, press enter to continue");
@@ -33,60 +30,60 @@ void newList(vector<List>& Lists) {
 }
 
 //displays all Lists sequentially
-void displayLists(vector<List>& Lists) {
+void displayLists(std::vector<List>& Lists) {
     sysClear();
     for (List l : Lists) {
-        cout << l << endl;
+        std::cout << l << std::endl;
     }
 }
 
 //Lists all loaded Lists with numbers
-void ListLists(vector<List>& Lists) {
+void ListLists(std::vector<List>& Lists) {
     sysClear();
     int i = 1;
     for (List l : Lists) {
-        cout << to_string(i) << ". " << l.name << endl;
+        std::cout << std::to_string(i) << ". " << l.name << std::endl;
         i++;
     }
 }
 
 //opens a selected List
-void openList(vector<List>& Lists) {
+void openList(std::vector<List>& Lists) {
     ListLists(Lists);
     while (true) {
         try {
-            cout << "select a List: ";
+            std::cout << "select a List: ";
             int choice;
             choice = readInt();
             if (choice < 0) {
-                throw invalid_argument("invalid input: entered value must be positive");
+                throw std::invalid_argument("invalid input: entered value must be positive");
             } else if (choice > Lists.size()) {
-                throw invalid_argument("invalid input: entered value exceeds array bounds");
+                throw std::invalid_argument("invalid input: entered value exceeds array bounds");
             } else if (choice == 0) {
                 sysClear();
                 return;
             }
             Lists[(choice - 1)].menu();
             break;
-        } catch (invalid_argument &e) {
-            cout << e.what() << endl;
+        } catch (std::invalid_argument &e) {
+            std::cout << e.what() << std::endl;
             continue;
         }
     }
 }
 
 //removes a list at a specified index
-void removeList(vector<List>& Lists) {
+void removeList(std::vector<List>& Lists) {
     ListLists(Lists);
     int index;
     while (true) {
         try {
-            cout << "choose a list to remove: ";
+            std::cout << "choose a list to remove: ";
             index = readInt();
             if (index < 0) {
-                throw invalid_argument("invalid input: entered value must be positive");
+                throw std::invalid_argument("invalid input: entered value must be positive");
             } else if (index > Lists.size()) {
-                throw invalid_argument("invalid input: entered value exceeds array bounds");
+                throw std::invalid_argument("invalid input: entered value exceeds array bounds");
             } else if (index == 0) {
                 sysClear();
                 return;
@@ -99,8 +96,8 @@ void removeList(vector<List>& Lists) {
                 sysClear();
                 return;
             }
-        } catch (invalid_argument &e) {
-            cout << e.what() << endl;
+        } catch (std::invalid_argument &e) {
+            std::cout << e.what() << std::endl;
             continue;
         }
     }
@@ -108,11 +105,11 @@ void removeList(vector<List>& Lists) {
 
 int main() {
     //loading Lists
-    vector<List> allLists = {};
+    std::vector<List> allLists = {};
     Serializer s("data.bin");
     try {
         s.deserialize(allLists);
-    } catch (const bad_alloc &b) {}
+    } catch (const std::bad_alloc &b) {}
     //menu display and navigation
     char option;
     bool exit = false;
@@ -144,13 +141,13 @@ int main() {
                     break;
                 }
                 default: {
-                    throw invalid_argument("invalid input: please type a single valid character");
+                    throw std::invalid_argument("invalid input: please type a single valid character");
                     break;
                 }
             }
             
-        } catch (const invalid_argument& e) {
-            cout << e.what() << endl;
+        } catch (const std::invalid_argument& e) {
+            std::cout << e.what() << std::endl;
             continue;
         }
         menu(allLists);

@@ -7,11 +7,9 @@
 #include <iostream>
 #include <climits>
 
-using namespace std;
-
 char readChar();
 int readInt();
-void exitPrompt(string s);
+void exitPrompt(std::string s);
 bool confirmRemoval();
 
 #endif

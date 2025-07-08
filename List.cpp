@@ -1,7 +1,7 @@
 #include "List.h"
 
 //constructor
-List::List(string n, string d) {
+List::List(std::string n, std::string d) {
     name = n;
     description = d;
     tasks = {};
@@ -48,12 +48,12 @@ void List::menu() {
                     break;
                 }
                 default: {
-                    throw invalid_argument("invalid input: please type a single valid character");
+                    throw std::invalid_argument("invalid input: please type a single valid character");
                     break;
                 }
             }
-        } catch (const invalid_argument &e) {
-            cout << e.what() << endl;
+        } catch (const std::invalid_argument &e) {
+            std::cout << e.what() << std::endl;
             continue;
         }
         displayOptions();
@@ -63,32 +63,32 @@ void List::menu() {
 
 //displaying options for the List
 void List::displayOptions() {
-    cout << *this << endl;
-    cout << "select an option:" << endl;
-    cout << "add (t)ask" << endl;
-    cout << "add sub(l)ist" << endl;
-    cout << "(o)pen sublist" << endl;
-    cout << "(r)emove task/sublist" << endl;
-    cout << "(e)xit" << endl;
+    std::cout << *this << std::endl;
+    std::cout << "select an option:" << std::endl;
+    std::cout << "add (t)ask" << std::endl;
+    std::cout << "add sub(l)ist" << std::endl;
+    std::cout << "(o)pen sublist" << std::endl;
+    std::cout << "(r)emove task/sublist" << std::endl;
+    std::cout << "(e)xit" << std::endl;
 }
 
 //adding a task to the vector of the current object
 void List::addTask() {
     sysClear();
-    cout << "enter task name: ";
-    string n;
-    getline(cin, n);
-    cout << "enter task description: ";
-    string d;
-    getline(cin, d);
-    cout << "enter task due date (MM/DD/YYYY): ";
+    std::cout << "enter task name: ";
+    std::string n;
+    getline(std::cin, n);
+    std::cout << "enter task description: ";
+    std::string d;
+    getline(std::cin, d);
+    std::cout << "enter task due date (MM/DD/YYYY): ";
 
-    regex dateSyntax("([0-9]|1[0-2]|0[0-9])/([0-2]\\d|3[0-1])/\\d{4}");
-    string inputDate;
+    std::regex dateSyntax("([0-9]|1[0-2]|0[0-9])/([0-2]\\d|3[0-1])/\\d{4}");
+    std::string inputDate;
     while (true) {
-        getline(cin, inputDate); 
+        getline(std::cin, inputDate); 
         if (!regex_match(inputDate, dateSyntax)) {
-            cout << "invalid syntax, enter a valid date with the format (MM/DD/YYYY): ";
+            std::cout << "invalid syntax, enter a valid date with the format (MM/DD/YYYY): ";
             continue;
         } else {
             break;
@@ -96,17 +96,17 @@ void List::addTask() {
     }
     inputDate.erase(remove(inputDate.begin(), inputDate.end(), '/'), inputDate.end());
     int date = stoi(inputDate);
-    cout << "enter task priority (higher value = greater priority): ";
+    std::cout << "enter task priority (higher value = greater priority): ";
     int p;
     while (true) {
         try {
             p = readInt();
             if (p < 0) {
-                throw invalid_argument("invalid input: entered value must be positive");
+                throw std::invalid_argument("invalid input: entered value must be positive");
             }
             break;
-        } catch (invalid_argument &e) {
-            cout << e.what() << endl;
+        } catch (std::invalid_argument &e) {
+            std::cout << e.what() << std::endl;
             continue;
         }
     }
@@ -121,18 +121,18 @@ void List::removeTask() {
     sysClear();
     int i = 1;
     for (Task t : tasks) {
-        cout << i << ". " << t << endl;
+        std::cout << i << ". " << t << std::endl;
         i++;
     }
-    cout << "choose a task to remove: ";
+    std::cout << "choose a task to remove: ";
     int index;
     while (true) {
         try {
             index = readInt();
             if (index < 0) {
-                throw invalid_argument("invalid input: entered value must be positive");
+                throw std::invalid_argument("invalid input: entered value must be positive");
             } else if (index > tasks.size()) {
-                throw invalid_argument("invalid input: entered value exceeds array bounds");
+                throw std::invalid_argument("invalid input: entered value exceeds array bounds");
             } else if (index == 0) {
                 sysClear();
                 return;
@@ -145,8 +145,8 @@ void List::removeTask() {
                 sysClear();
                 return;
             }
-        } catch (invalid_argument &e) {
-            cout << e.what() << endl;
+        } catch (std::invalid_argument &e) {
+            std::cout << e.what() << std::endl;
             continue;
         }
     }
@@ -155,12 +155,12 @@ void List::removeTask() {
 //adds a new sublist
 void List::addSubList() {
     sysClear();
-    cout << "enter list name: ";
-    string n;
-    getline(cin, n);
-    cout << "enter list description: ";
-    string d;
-    getline(cin, d);
+    std::cout << "enter list name: ";
+    std::string n;
+    getline(std::cin, n);
+    std::cout << "enter list description: ";
+    std::string d;
+    getline(std::cin, d);
     List l(n, d);
     subLists.push_back(l);
     exitPrompt("sublist successfully added, press enter to continue");
@@ -172,26 +172,26 @@ void List::openSubList() {
     sysClear();
     int i = 1;
     for (List l : subLists) {
-        cout << to_string(i) << ". " << l.name << endl;
+        std::cout << std::to_string(i) << ". " << l.name << std::endl;
         i++;
     }
     while (true) {
         try {
-            cout << "select a sublist: ";
+            std::cout << "select a sublist: ";
             int choice;
             choice = readInt();
             if (choice < 0) {
-                throw invalid_argument("invalid input: entered value must be positive");
+                throw std::invalid_argument("invalid input: entered value must be positive");
             } else if (choice > subLists.size()) {
-                throw invalid_argument("invalid input: entered value exceeds array bounds");
+                throw std::invalid_argument("invalid input: entered value exceeds array bounds");
             } else if (choice == 0) {
                 sysClear();
                 return;
             }
             subLists[(choice - 1)].menu();
             break;
-        } catch (invalid_argument &e) {
-            cout << e.what() << endl;
+        } catch (std::invalid_argument &e) {
+            std::cout << e.what() << std::endl;
             continue;
         }
     }
@@ -202,18 +202,18 @@ void List::removeSublist() {
     sysClear();
     int i = 1;
     for (List l : subLists) {
-        cout << i << ". " << l.name << endl;
+        std::cout << i << ". " << l.name << std::endl;
         i++;
     }
-    cout << "choose a sublist to remove: ";
+    std::cout << "choose a sublist to remove: ";
     int index;
     while (true) {
         try {
             index = readInt();
             if (index < 0) {
-                throw invalid_argument("invalid input: entered value must be positive");
+                throw std::invalid_argument("invalid input: entered value must be positive");
             } else if (index > subLists.size()) {
-                throw invalid_argument("invalid input: entered value exceeds array bounds");
+                throw std::invalid_argument("invalid input: entered value exceeds array bounds");
             } else if (index == 0) {
                 sysClear();
                 return;
@@ -226,8 +226,8 @@ void List::removeSublist() {
                 sysClear();
                 return;
             }
-        } catch (invalid_argument &e) {
-            cout << e.what() << endl;
+        } catch (std::invalid_argument &e) {
+            std::cout << e.what() << std::endl;
             continue;
         }
     }
@@ -236,7 +236,7 @@ void List::removeSublist() {
 //lets the user choose to remove either a task or sublist
 void List::removeItem() {
     sysClear();
-    cout << "remove (t)ask or (s)ublist?" << endl;
+    std::cout << "remove (t)ask or (s)ublist?" << std::endl;
     char option;
     while (true) {
         try {
@@ -244,57 +244,57 @@ void List::removeItem() {
             switch (option) {
                 case 't': removeTask(); break;
                 case 's': removeSublist(); break;
-                default: throw invalid_argument("invalid input: please type a single valid character");
+                default: throw std::invalid_argument("invalid input: please type a single valid character");
             }
             sysClear();
             return;
-        } catch (invalid_argument &e) {
-            cout << e.what() << endl;
+        } catch (std::invalid_argument &e) {
+            std::cout << e.what() << std::endl;
             continue;
         }
     }
 }
 
 //overloading << operator to display the List
-ostream& operator<<(ostream& os, const List& l) {
-    os << style::bold;
-    os << l.name << endl;
-    os << style::reset;
-    os << l.description << endl;
+std::ostream& operator<<(std::ostream& os, const List& l) {
+    os << rang::style::bold;
+    os << l.name << std::endl;
+    os << rang::style::reset;
+    os << l.description << std::endl;
     if (l.tasks.size() != 0) {
-        os << style::bold;
-        os << endl << "Tasks:" << endl;
-        os << style::reset;
-        os << style::underline;
-        os << setw(20) << left << "name";
-        os << setw(20) << left << "description";
-        os << setw(15) << left << "due date";
-        os << setw(15) << left << "priority";
-        os << style::reset << endl;
+        os << rang::style::bold;
+        os << std::endl << "Tasks:" << std::endl;
+        os << rang::style::reset;
+        os << rang::style::underline;
+        os << std::setw(20) << std::left << "name";
+        os << std::setw(20) << std::left << "description";
+        os << std::setw(15) << std::left << "due date";
+        os << std::setw(15) << std::left << "priority";
+        os << rang::style::reset << std::endl;
         for (Task i : l.tasks) {
-            os << i << endl;
+            os << i << std::endl;
         }
     } 
     if (l.subLists.size() != 0) {
-        os << style::bold;
-        os << endl << "Sublists:" << endl;
-        os << style::reset;
-        os << style::underline;
-        os << setw(20) << left << "name";
-        os << setw(50) << left << "description";
-        os << style::reset << endl;
+        os << rang::style::bold;
+        os << std::endl << "Sublists:" << std::endl;
+        os << rang::style::reset;
+        os << rang::style::underline;
+        os << std::setw(20) << std::left << "name";
+        os << std::setw(50) << std::left << "description";
+        os << rang::style::reset << std::endl;
         for (List f : l.subLists) {
             if (f.name.size() > 16) {
-                os << setw (20) << left << f.name.substr(0,16) + "...";
+                os << std::setw (20) << std::left << f.name.substr(0,16) + "...";
             } else {
-                os << setw (20) << left << f.name;
+                os << std::setw (20) << std::left << f.name;
             }
             if (f.description.size() > 46) {
-                os << setw (50) << left << f.description.substr(0,46) + "...";
+                os << std::setw (50) << std::left << f.description.substr(0,46) + "...";
             } else {
-                os << setw (50) << left << f.description;
+                os << std::setw (50) << std::left << f.description;
             }
-            os << endl;
+            os << std::endl;
         }
     }
     return os;

@@ -7,18 +7,15 @@
 #include "functions.h"
 #include <algorithm>
 
-using namespace std;
-using namespace rang;
-
 class List {
     public:
-        string name;
-        string description;
-        vector<Task> tasks;
-        vector<List> subLists;
+        std::string name;
+        std::string description;
+        std::vector<Task> tasks;
+        std::vector<List> subLists;
 
         //constructors
-        List(string n, string d);
+        List(std::string n, std::string d);
         List();
 
         //menu
@@ -38,7 +35,7 @@ class List {
         void removeItem();
 
         //display method
-        friend ostream& operator<<(ostream& os, const List& List);
+        friend std::ostream& operator<<(std::ostream& os, const List& List);
 };
 
 #endif
