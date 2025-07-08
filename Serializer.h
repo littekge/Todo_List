@@ -69,18 +69,15 @@ Serializer::~Serializer() {
     remove(tempName.c_str());
 }
 
-bool isBigEndian() {
+
+template <typename T>
+T Serializer::swapEndian(T val) {
     union {
         uint32_t i;
         char c[4];
     } rInt = {0x01020304};
-
-    return (rInt.c[0] == 1);
-}
-
-template <typename T>
-T Serializer::swapEndian(T val) {
-    if (isBigEndian()) {
+    
+    if (rInt.c[0] == 1) {
         return val;
     } else {
         T result;
