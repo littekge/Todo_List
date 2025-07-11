@@ -54,6 +54,8 @@
         "xtr1common": "cpp",
         "algorithm": "cpp",
         "optional": "cpp",
-        "regex": "cpp"
+        "regex": "cpp",
+        "deque": "cpp",
+        "queue": "cpp"
     }
 }

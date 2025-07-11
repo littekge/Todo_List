@@ -1,4 +1,4 @@
-#include "Serializer.h"
+#include "SaveFile.h"
 #include "List.h"
 #include "Task.h"
 #include "machine.h"
@@ -106,9 +106,9 @@ void removeList(std::vector<List>& Lists) {
 int main() {
     //loading Lists
     std::vector<List> allLists = {};
-    Serializer s("data.bin");
+    SaveFile s("data.bin");
     try {
-        s.deserialize(allLists);
+        s.read(allLists);
     } catch (const std::bad_alloc &b) {}
     //menu display and navigation
     char option;
@@ -155,6 +155,6 @@ int main() {
     sysClear();
 
     //saving Lists
-    s.serialize(allLists);
+    s.write(allLists);
     return 0;
 }

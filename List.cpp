@@ -255,15 +255,6 @@ void List::removeItem() {
     }
 }
 
-//reporter method for serializer
-template <typename Reporter>
-void List::report(Reporter &reporter) {
-    reporter(1, name);
-    reporter(2, description);
-    reporter(3, tasks);
-    reporter(4, subLists);
-}
-
 //overloading << operator to display the List
 std::ostream& operator<<(std::ostream& os, const List& l) {
     os << rang::style::bold;
