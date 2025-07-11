@@ -34,13 +34,20 @@ class List {
         //object modification methods
         void removeItem();
 
-        //reporter method for serializer
+        //reporter methods for serializer
         template <typename Reporter> void report(Reporter &reporter) const {
             reporter(name);
             reporter(description);
             reporter(tasks);
             reporter(subLists);
         }
+        template <typename Reporter> void report(Reporter &reporter) {
+            reporter(name);
+            reporter(description);
+            reporter(tasks);
+            reporter(subLists);
+        }
+
 
         //display method
         friend std::ostream& operator<<(std::ostream& os, const List& List);

@@ -105,15 +105,17 @@ void removeList(std::vector<List>& Lists) {
 
 int main() {
     //loading Lists
+    sysClear();
     std::vector<List> allLists = {};
     SaveFile s("data.bin");
     try {
         s.read(allLists);
-    } catch (const std::bad_alloc &b) {}
+    } catch (const std::exception &b) {
+        std::cout << b.what() << std::endl;;
+    }
     //menu display and navigation
     char option;
     bool exit = false;
-    sysClear();
     menu(allLists);
     while(exit == false) {
         try {

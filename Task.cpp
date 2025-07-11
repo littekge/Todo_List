@@ -1,7 +1,7 @@
 #include "Task.h"
 
 //constructor
-Task::Task(std::string n, std::string d, int date, int p) {
+Task::Task(std::string n, std::string d, int32_t date, int32_t p) {
     name = n;
     description = d;
     dueDate = date;

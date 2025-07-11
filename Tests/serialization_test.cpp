@@ -1,30 +1,29 @@
-#include "Serializable.h"
-
-using namespace std;
+#include "Serial.h"
+#include "Task.h"
+#include <iostream>
 
 int main() {
-    ofstream file("test.bin", ios::binary);
-    int sigma[5] = {1,2,3,4,5};
-    Serializable::serialize(file, sigma);
-    string mystring = "sigma";
-    Serializable::serialize(file, mystring);
-    Task value("sig", "sig", 4, 4);
-    Serializable::serialize(file, value);
-    file.close();
+    std::queue<uint8_t> buff;
 
-    
-    string string2;
-    ifstream myfile("test.bin", ios::binary);
-    int rizzy[5];
-    Serializable::deserialize(myfile, rizzy);
-    Serializable::deserialize(myfile, string2);
-    Task other;
-    Serializable::deserialize(myfile, other);
-    for (auto& slime : rizzy) {
-        cout << slime << endl;
-    }
-    cout << string2 << endl;
-    cout << other << endl;
-    
+    int32_t testint = 352;
+    std::string test = "mofango";
+    Task sigmar("gooch", "goocher", 234234, 23);
+
+    Serial::serialize(testint, buff);
+    Serial::serialize(test, buff);
+    Serial::serialize(sigmar, buff);
+
+    int32_t testreturn = 5;
+    std::string result = "";
+    Task runt;
+
+    Serial::deserialize(testreturn, buff);
+    Serial::deserialize(result, buff);
+    Serial::deserialize(runt, buff);
+
+    std::cout << testreturn << std::endl;
+    std::cout << result << std::endl;
+    std::cout << runt << std::endl;
     return 0;
 }
+

@@ -29,7 +29,7 @@ class SaveFile : Serial {
             Serial::serialize<T>(val, buffer);
         }
         template <typename T> bool read(T& val) {
-            Serial::deserialize<T>(val, buffer);
+            return Serial::deserialize<T>(val, buffer);
         }
 };
 
@@ -44,8 +44,8 @@ SaveFile::SaveFile(std::string name) {
     in.seekg(0, in.beg);
     char* inBuffer = new char[length];
     in.read(inBuffer, length);
-    for (uint32_t i; i < length; i++) {
-        buffer.push(static_cast<uint32_t>(inBuffer[i]));
+    for (uint32_t i = 0; i < length; i++) {
+        buffer.push(static_cast<uint8_t>(inBuffer[i]));
     }
     in.close();
     delete inBuffer;
@@ -56,7 +56,7 @@ SaveFile::~SaveFile() {
     out.open(fileName, std::ios::binary);
     uint32_t length = buffer.size();
     char* outBuffer = new char[length];
-    for (uint32_t i; i < length; i++) {
+    for (uint32_t i = 0; i < length; i++) {
         outBuffer[i] = static_cast<char>(buffer.front());
         buffer.pop();
     }

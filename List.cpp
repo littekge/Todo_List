@@ -95,9 +95,9 @@ void List::addTask() {
         }
     }
     inputDate.erase(remove(inputDate.begin(), inputDate.end(), '/'), inputDate.end());
-    int date = stoi(inputDate);
+    int32_t date = stoi(inputDate);
     std::cout << "enter task priority (higher value = greater priority): ";
-    int p;
+    int32_t p;
     while (true) {
         try {
             p = readInt();
