@@ -1,0 +1,5 @@
+todo:
+1. check serializer for uniform implementation (using memcpy for everything)
+2. go through entire program and clean it up (correct ordering of methods, proper comments)
+3. begin to implement command based interface instead of list based interface
+    -makes it easier to navigate considering the increasing number of implemented commands
