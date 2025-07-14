@@ -103,11 +103,12 @@ void removeList(std::vector<List>& Lists) {
     }
 }
 
-int main() {
-    //loading Lists
+int main(int argc, char **argv){
+    std::string directory = argv[0]; //program full path + name of binary file
+    getPath(directory);
     sysClear();
     std::vector<List> allLists = {};
-    SaveFile s("data.bin");
+    SaveFile s(directory + "data.bin");
     try {
         s.read(allLists);
     } catch (const std::exception &b) {

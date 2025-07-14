@@ -9,5 +9,6 @@
 #include "functions.h"
 
 void sysClear();
+void getPath(std::string& directory);
 
 #endif

@@ -48,7 +48,7 @@ SaveFile::SaveFile(std::string name) {
         buffer.push(static_cast<uint8_t>(inBuffer[i]));
     }
     in.close();
-    delete inBuffer;
+    delete[] inBuffer;
 }
 
 SaveFile::~SaveFile() {
@@ -62,7 +62,7 @@ SaveFile::~SaveFile() {
     }
     out.write(outBuffer, length);
     out.close();
-    delete outBuffer;
+    delete[] outBuffer;
 }
 
 #endif
