@@ -3,6 +3,8 @@ file(REMOVE_RECURSE
   "/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/exec/app.pdb"
   "CMakeFiles/app.dir/List.cpp.o"
   "CMakeFiles/app.dir/List.cpp.o.d"
+  "CMakeFiles/app.dir/SaveFile.cpp.o"
+  "CMakeFiles/app.dir/SaveFile.cpp.o.d"
   "CMakeFiles/app.dir/Task.cpp.o"
   "CMakeFiles/app.dir/Task.cpp.o.d"
   "CMakeFiles/app.dir/app.cpp.o"

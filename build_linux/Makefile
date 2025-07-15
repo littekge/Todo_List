@@ -153,6 +153,30 @@ List.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/List.cpp.s
 .PHONY : List.cpp.s
 
+SaveFile.o: SaveFile.cpp.o
+.PHONY : SaveFile.o
+
+# target to build an object file
+SaveFile.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/SaveFile.cpp.o
+.PHONY : SaveFile.cpp.o
+
+SaveFile.i: SaveFile.cpp.i
+.PHONY : SaveFile.i
+
+# target to preprocess a source file
+SaveFile.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/SaveFile.cpp.i
+.PHONY : SaveFile.cpp.i
+
+SaveFile.s: SaveFile.cpp.s
+.PHONY : SaveFile.s
+
+# target to generate assembly for a file
+SaveFile.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/SaveFile.cpp.s
+.PHONY : SaveFile.cpp.s
+
 Task.o: Task.cpp.o
 .PHONY : Task.o
 
@@ -261,6 +285,9 @@ help:
 	@echo "... List.o"
 	@echo "... List.i"
 	@echo "... List.s"
+	@echo "... SaveFile.o"
+	@echo "... SaveFile.i"
+	@echo "... SaveFile.s"
 	@echo "... Task.o"
 	@echo "... Task.i"
 	@echo "... Task.s"

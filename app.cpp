@@ -2,10 +2,36 @@
 #include "List.h"
 #include "Task.h"
 #include "machine.h"
+#include <map>
+
+static std::vector<List> lists = {};
+
+/* map containing all possible program commands. each command 
+ *
+ */
+typedef void (*ptr)(void);
+const std::map<std::string, ptr> functions = {
+    {"delete", },
+    {"create", },
+    {"display", },
+    {"open", },
+    {"list", },
+    {"listf", },
+    {"help", &help},
+};
+
+void help() {
+
+}
+
+
+
+
+
 
 //displays the initial menu upon opening the app
-void menu(std::vector<List>& Lists) {
-    std::cout << rang::fgB::blue << rang::style::bold << "Gabe's Todo List v0.4" << rang::fg::reset << rang::style::reset << std::endl;
+void menu() {
+    std::cout << rang::fgB::blue << rang::style::bold << "Gabe's Todo List v0.5" << rang::fg::reset << rang::style::reset << std::endl;
     std::cout << "select an option:" << std::endl;
     std::cout << "(n)ew list" << std::endl;
     std::cout << "(o)pen list" << std::endl;
@@ -30,7 +56,7 @@ void newList(std::vector<List>& Lists) {
 }
 
 //displays all Lists sequentially
-void displayLists(std::vector<List>& Lists) {
+void displayLists(const std::vector<List>& Lists) {
     sysClear();
     for (List l : Lists) {
         std::cout << l << std::endl;
@@ -38,7 +64,7 @@ void displayLists(std::vector<List>& Lists) {
 }
 
 //Lists all loaded Lists with numbers
-void ListLists(std::vector<List>& Lists) {
+void ListLists(const std::vector<List>& Lists) {
     sysClear();
     int i = 1;
     for (List l : Lists) {
@@ -116,7 +142,7 @@ int main(int argc, char **argv){
     //menu display and navigation
     char option;
     bool exit = false;
-    menu(allLists);
+    menu();
     while(exit == false) {
         try {
             option = readChar();
@@ -152,7 +178,7 @@ int main(int argc, char **argv){
             std::cout << e.what() << std::endl;
             continue;
         }
-        menu(allLists);
+        menu();
     }
     sysClear();
 

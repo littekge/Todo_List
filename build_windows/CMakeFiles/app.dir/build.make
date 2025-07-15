@@ -111,10 +111,24 @@ CMakeFiles/app.dir/List.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/app.dir/List.cpp.s"
 	/usr/bin/x86_64-w64-mingw32-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/List.cpp" -o CMakeFiles/app.dir/List.cpp.s
 
+CMakeFiles/app.dir/SaveFile.cpp.obj: CMakeFiles/app.dir/flags.make
+CMakeFiles/app.dir/SaveFile.cpp.obj: /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/SaveFile.cpp
+CMakeFiles/app.dir/SaveFile.cpp.obj: CMakeFiles/app.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/build_windows/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/app.dir/SaveFile.cpp.obj"
+	/usr/bin/x86_64-w64-mingw32-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/SaveFile.cpp.obj -MF CMakeFiles/app.dir/SaveFile.cpp.obj.d -o CMakeFiles/app.dir/SaveFile.cpp.obj -c "/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/SaveFile.cpp"
+
+CMakeFiles/app.dir/SaveFile.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/app.dir/SaveFile.cpp.i"
+	/usr/bin/x86_64-w64-mingw32-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/SaveFile.cpp" > CMakeFiles/app.dir/SaveFile.cpp.i
+
+CMakeFiles/app.dir/SaveFile.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/app.dir/SaveFile.cpp.s"
+	/usr/bin/x86_64-w64-mingw32-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/SaveFile.cpp" -o CMakeFiles/app.dir/SaveFile.cpp.s
+
 CMakeFiles/app.dir/Task.cpp.obj: CMakeFiles/app.dir/flags.make
 CMakeFiles/app.dir/Task.cpp.obj: /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Task.cpp
 CMakeFiles/app.dir/Task.cpp.obj: CMakeFiles/app.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/build_windows/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/app.dir/Task.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/build_windows/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/app.dir/Task.cpp.obj"
 	/usr/bin/x86_64-w64-mingw32-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/Task.cpp.obj -MF CMakeFiles/app.dir/Task.cpp.obj.d -o CMakeFiles/app.dir/Task.cpp.obj -c "/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/Task.cpp"
 
 CMakeFiles/app.dir/Task.cpp.i: cmake_force
@@ -128,7 +142,7 @@ CMakeFiles/app.dir/Task.cpp.s: cmake_force
 CMakeFiles/app.dir/machine_windows.cpp.obj: CMakeFiles/app.dir/flags.make
 CMakeFiles/app.dir/machine_windows.cpp.obj: /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/machine_windows.cpp
 CMakeFiles/app.dir/machine_windows.cpp.obj: CMakeFiles/app.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/build_windows/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/app.dir/machine_windows.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/build_windows/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/app.dir/machine_windows.cpp.obj"
 	/usr/bin/x86_64-w64-mingw32-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/machine_windows.cpp.obj -MF CMakeFiles/app.dir/machine_windows.cpp.obj.d -o CMakeFiles/app.dir/machine_windows.cpp.obj -c "/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/machine_windows.cpp"
 
 CMakeFiles/app.dir/machine_windows.cpp.i: cmake_force
@@ -144,6 +158,7 @@ app_OBJECTS = \
 "CMakeFiles/app.dir/app.cpp.obj" \
 "CMakeFiles/app.dir/functions.cpp.obj" \
 "CMakeFiles/app.dir/List.cpp.obj" \
+"CMakeFiles/app.dir/SaveFile.cpp.obj" \
 "CMakeFiles/app.dir/Task.cpp.obj" \
 "CMakeFiles/app.dir/machine_windows.cpp.obj"
 
@@ -153,13 +168,14 @@ app_EXTERNAL_OBJECTS =
 /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/exec/app.exe: CMakeFiles/app.dir/app.cpp.obj
 /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/exec/app.exe: CMakeFiles/app.dir/functions.cpp.obj
 /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/exec/app.exe: CMakeFiles/app.dir/List.cpp.obj
+/mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/exec/app.exe: CMakeFiles/app.dir/SaveFile.cpp.obj
 /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/exec/app.exe: CMakeFiles/app.dir/Task.cpp.obj
 /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/exec/app.exe: CMakeFiles/app.dir/machine_windows.cpp.obj
 /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/exec/app.exe: CMakeFiles/app.dir/build.make
 /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/exec/app.exe: CMakeFiles/app.dir/linkLibs.rsp
 /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/exec/app.exe: CMakeFiles/app.dir/objects1
 /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/exec/app.exe: CMakeFiles/app.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir="/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/build_windows/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable \"/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/exec/app.exe\""
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir="/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/build_windows/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX executable \"/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/exec/app.exe\""
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/app.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

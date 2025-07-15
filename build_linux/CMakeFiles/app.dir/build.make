@@ -111,10 +111,24 @@ CMakeFiles/app.dir/List.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/app.dir/List.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/List.cpp" -o CMakeFiles/app.dir/List.cpp.s
 
+CMakeFiles/app.dir/SaveFile.cpp.o: CMakeFiles/app.dir/flags.make
+CMakeFiles/app.dir/SaveFile.cpp.o: /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/SaveFile.cpp
+CMakeFiles/app.dir/SaveFile.cpp.o: CMakeFiles/app.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/build_linux/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/app.dir/SaveFile.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/SaveFile.cpp.o -MF CMakeFiles/app.dir/SaveFile.cpp.o.d -o CMakeFiles/app.dir/SaveFile.cpp.o -c "/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/SaveFile.cpp"
+
+CMakeFiles/app.dir/SaveFile.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/app.dir/SaveFile.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/SaveFile.cpp" > CMakeFiles/app.dir/SaveFile.cpp.i
+
+CMakeFiles/app.dir/SaveFile.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/app.dir/SaveFile.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/SaveFile.cpp" -o CMakeFiles/app.dir/SaveFile.cpp.s
+
 CMakeFiles/app.dir/Task.cpp.o: CMakeFiles/app.dir/flags.make
 CMakeFiles/app.dir/Task.cpp.o: /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Task.cpp
 CMakeFiles/app.dir/Task.cpp.o: CMakeFiles/app.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/build_linux/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/app.dir/Task.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/build_linux/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/app.dir/Task.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/Task.cpp.o -MF CMakeFiles/app.dir/Task.cpp.o.d -o CMakeFiles/app.dir/Task.cpp.o -c "/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/Task.cpp"
 
 CMakeFiles/app.dir/Task.cpp.i: cmake_force
@@ -128,7 +142,7 @@ CMakeFiles/app.dir/Task.cpp.s: cmake_force
 CMakeFiles/app.dir/machine_linux.cpp.o: CMakeFiles/app.dir/flags.make
 CMakeFiles/app.dir/machine_linux.cpp.o: /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/machine_linux.cpp
 CMakeFiles/app.dir/machine_linux.cpp.o: CMakeFiles/app.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/build_linux/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/app.dir/machine_linux.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/build_linux/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/app.dir/machine_linux.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/machine_linux.cpp.o -MF CMakeFiles/app.dir/machine_linux.cpp.o.d -o CMakeFiles/app.dir/machine_linux.cpp.o -c "/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/machine_linux.cpp"
 
 CMakeFiles/app.dir/machine_linux.cpp.i: cmake_force
@@ -144,6 +158,7 @@ app_OBJECTS = \
 "CMakeFiles/app.dir/app.cpp.o" \
 "CMakeFiles/app.dir/functions.cpp.o" \
 "CMakeFiles/app.dir/List.cpp.o" \
+"CMakeFiles/app.dir/SaveFile.cpp.o" \
 "CMakeFiles/app.dir/Task.cpp.o" \
 "CMakeFiles/app.dir/machine_linux.cpp.o"
 
@@ -153,11 +168,12 @@ app_EXTERNAL_OBJECTS =
 /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/exec/app: CMakeFiles/app.dir/app.cpp.o
 /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/exec/app: CMakeFiles/app.dir/functions.cpp.o
 /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/exec/app: CMakeFiles/app.dir/List.cpp.o
+/mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/exec/app: CMakeFiles/app.dir/SaveFile.cpp.o
 /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/exec/app: CMakeFiles/app.dir/Task.cpp.o
 /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/exec/app: CMakeFiles/app.dir/machine_linux.cpp.o
 /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/exec/app: CMakeFiles/app.dir/build.make
 /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/exec/app: CMakeFiles/app.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir="/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/build_linux/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable \"/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/exec/app\""
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir="/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/build_linux/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX executable \"/mnt/c/Users/Gabe Litteken/desktop/git/todo_list/exec/app\""
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/app.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

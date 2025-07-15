@@ -436,4 +436,7 @@ CMakeFiles/app.dir/app.cpp.obj: \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/algorithm \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/pstl/glue_algorithm_defs.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/atomic \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/machine.h
+ /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/machine.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/map \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_multimap.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/erase_if.h
