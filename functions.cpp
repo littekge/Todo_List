@@ -14,6 +14,7 @@ char readChar() {
     }
 }
 
+//reads an integer from cin
 int readInt() {
     int input;
     std::cin >> input;
@@ -26,11 +27,13 @@ int readInt() {
     return input;
 }
 
+//displays a message s and then waits for the user to press enter
 void exitPrompt(std::string s) {
     std::cout << s;
     std::cin.ignore(INT_MAX, '\n');
 }
 
+//prompts the user to confirm the removal of some target, returns true if the removal is confirmed
 bool confirmRemoval() {
     std::cout << "confirm removal? deleted data cannot be recovered (y/n)" << std::endl;
     char option;

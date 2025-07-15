@@ -104,8 +104,7 @@ void removeList(std::vector<List>& Lists) {
 }
 
 int main(int argc, char **argv){
-    std::string directory = argv[0]; //program full path + name of binary file
-    getPath(directory);
+    std::string directory = getPath(argv[0]); //program full path + name of binary file
     sysClear();
     std::vector<List> allLists = {};
     SaveFile s(directory + "data.bin");
