@@ -35,17 +35,11 @@ class List {
         void removeItem();
 
         //reporter methods for serializer
-        template <typename Reporter> void report(Reporter &reporter) const {
-            reporter(name);
-            reporter(description);
-            reporter(tasks);
-            reporter(subLists);
-        }
         template <typename Reporter> void report(Reporter &reporter) {
-            reporter(name);
-            reporter(description);
-            reporter(tasks);
-            reporter(subLists);
+            reporter(name, 1);
+            reporter(description, 2);
+            reporter(tasks, 3);
+            reporter(subLists, 4);
         }
 
 

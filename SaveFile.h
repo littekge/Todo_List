@@ -10,7 +10,7 @@
 
 #include <fstream>
 #include <iostream>
-#include <queue>
+#include <deque>
 #include "Serial.h"
 
 class SaveFile : Serial {
@@ -18,14 +18,14 @@ class SaveFile : Serial {
         //name of the file being used
         std::string fileName;
         //buffer that the SaveFile reads from and writes to
-        std::queue<uint8_t> buffer;
+        std::deque<uint8_t> buffer;
     public:
         //constructor and destructor
         SaveFile(std::string fileName);
         ~SaveFile();
 
         //only public member functions of the SaveFile, everything else should be handled internally within the class
-        template <typename T> void write(const T& val) {
+        template <typename T> void write(T& val) {
             Serial::serialize<T>(val, buffer);
         }
         template <typename T> bool read(T& val) {

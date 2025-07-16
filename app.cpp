@@ -9,6 +9,7 @@ static std::vector<List> lists = {};
 /* map containing all possible program commands. each command 
  *
  */
+/*
 typedef void (*ptr)(void);
 const std::map<std::string, ptr> functions = {
     {"delete", },
@@ -24,6 +25,15 @@ void help() {
 
 }
 
+struct interpreter {
+    std::string cmd;
+    
+};
+
+void interpret(std::string input) {
+    std::string cmd = input.substr(0, input.find(" "));
+}
+*/
 
 
 

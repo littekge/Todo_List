@@ -1,5 +1,5 @@
 todo:
-1. check serializer for uniform implementation (using memcpy for everything)
+1. finalize serializer implementation
 2. go through entire program and clean it up (correct ordering of methods, proper comments)
 3. begin to implement command based interface instead of list based interface
     -makes it easier to navigate considering the increasing number of implemented commands
@@ -8,5 +8,34 @@ command interpreting:
 1. user types command (remove mylist -f)
 2. interpreter parses command and arguments, then passes them to functions map
     -command is passed as a key to lookup the associated function pointer
+    -arguments are validated against possible function arguments
     -arguments are passed to the function
 3. function is called and executed
+
+serializer implementation:
+
+
+
+
+1. (de)serialize method template is called
+2. correct serializerImpl is called
+3. push/pull (serializing/deserializing) method is called in serializerImpl
+4. push/pull method either serializes/deserializes a value or calls serialize/deserialize method template
+5. process occurs recursively until full serialization/deserialization is complete
+
+when serializing a class...
+1. first serialize size of class in bytes
+2. each field must have an associated id reported with it
+3. during serialization:
+    - serialize field id
+    - save size of buffer in bytes
+    - save end iterator as size_pos iterator
+    - serialize field
+    - size of field = current buffer size - old buffer size
+    - serialize size of field
+    - rotate until size of field comes after field id and before serialization of field
+4. during deserialzation:
+    - deserialize field id
+    - deserialize field size
+    - if saved field id matches id of reported field, deserialize field
+    - else skip field (pop size of field)

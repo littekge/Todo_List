@@ -27,18 +27,12 @@ class Task {
         Task(std::string n, std::string d, int32_t date, int32_t p);
         Task();
 
-        //reporter methods for serializer
-        template <typename Reporter> void report(Reporter &reporter) const {
-            reporter(name);
-            reporter(description);
-            reporter(dueDate);
-            reporter(priority);
-        }
+        //reporter method for serializer
         template <typename Reporter> void report(Reporter &reporter) {
-            reporter(name);
-            reporter(description);
-            reporter(dueDate);
-            reporter(priority);
+            reporter(name, 1);
+            reporter(description, 2);
+            reporter(dueDate, 3);
+            reporter(priority, 4);
         }
 
         //display method

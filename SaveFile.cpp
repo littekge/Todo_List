@@ -12,7 +12,7 @@ SaveFile::SaveFile(std::string name) {
     char* inBuffer = new char[length];
     in.read(inBuffer, length);
     for (uint32_t i = 0; i < length; i++) {
-        buffer.push(static_cast<uint8_t>(inBuffer[i]));
+        buffer.push_back(static_cast<uint8_t>(inBuffer[i]));
     }
     in.close();
     delete[] inBuffer;
@@ -25,7 +25,7 @@ SaveFile::~SaveFile() {
     char* outBuffer = new char[length];
     for (uint32_t i = 0; i < length; i++) {
         outBuffer[i] = static_cast<char>(buffer.front());
-        buffer.pop();
+        buffer.pop_front();
     }
     out.write(outBuffer, length);
     out.close();

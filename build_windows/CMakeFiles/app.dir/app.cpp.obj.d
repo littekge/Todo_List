@@ -131,22 +131,28 @@ CMakeFiles/app.dir/app.cpp.obj: \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/x86_64-w64-mingw32/bits/c++io.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/fstream.tcc \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/iostream \
- /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/queue \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/deque \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_uninitialized.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_deque.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/deque.tcc \
+ /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Serial.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/vector \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_vector.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_bvector.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/vector.tcc \
- /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_heap.h \
- /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_queue.h \
- /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/uses_allocator.h \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Serial.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/cstring \
  /usr/share/mingw-w64/include/string.h \
  /usr/share/mingw-w64/include/sec_api/string_s.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/iterator \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stream_iterator.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/algorithm \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_algo.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/algorithmfwd.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_heap.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_tempbuf.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/uniform_int_dist.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/pstl/glue_algorithm_defs.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/pstl/execution_defs.h \
  /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/List.h \
  /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Task.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/cstddef \
@@ -171,6 +177,7 @@ CMakeFiles/app.dir/app.cpp.obj: \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bitset \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/stack \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_stack.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/uses_allocator.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/ext/aligned_buffer.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/shared_ptr.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/shared_ptr_base.h \
@@ -179,10 +186,6 @@ CMakeFiles/app.dir/app.cpp.obj: \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/tuple \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/ext/concurrence.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/std_function.h \
- /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_algo.h \
- /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/algorithmfwd.h \
- /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_tempbuf.h \
- /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/uniform_int_dist.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_tree.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/node_handle.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_map.h \
@@ -432,9 +435,6 @@ CMakeFiles/app.dir/app.cpp.obj: \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/atomic_lockfree_defines.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/backward/auto_ptr.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/pstl/glue_memory_defs.h \
- /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/pstl/execution_defs.h \
- /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/algorithm \
- /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/pstl/glue_algorithm_defs.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/atomic \
  /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/machine.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/map \

@@ -131,19 +131,15 @@ CMakeFiles/app.dir/SaveFile.cpp.obj: \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/x86_64-w64-mingw32/bits/c++io.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/fstream.tcc \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/iostream \
- /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/queue \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/deque \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_uninitialized.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_deque.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/deque.tcc \
+ /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Serial.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/vector \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_vector.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_bvector.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/vector.tcc \
- /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_heap.h \
- /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_queue.h \
- /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/uses_allocator.h \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Serial.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/cstring \
  /usr/share/mingw-w64/include/string.h \
  /usr/share/mingw-w64/include/sec_api/string_s.h
