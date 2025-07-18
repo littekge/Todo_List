@@ -12,10 +12,29 @@ command interpreting:
     -arguments are passed to the function
 3. function is called and executed
 
-serializer implementation:
+serial.h implementation:
 
+file that contains serialization and deserialization methods.
 
+Overall class requirements:
+-must not use a constructor or destructor for the overall class (class only exists for method
+visability and organization)
+-the only public methods should be the static top level serialize and deserialize methods, 
+everything else should be hidden internally.
 
+lowest level push/pull methods must have the following traits:
+-serialization and deserialization must be single pass and refrain from using secondary buffers.
+-bits must be perfectly transfered from variables to buffer and vice versa (use fucntions like memcpy).
+-implementation must be fully portable between different operating systems.
+-all reordering of data must occur within the buffer itself, not the variables passed to the serializer.
+
+write rules:
+-a given primative must be written in a single memory operation.
+-the variable to be written must not be modified during the write operation.
+
+read rules:
+-a primative must be read in a single memory operation.
+-any potential failure to read must be a conditional that returns false if there is a read error.
 
 1. (de)serialize method template is called
 2. correct serializerImpl is called

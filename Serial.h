@@ -23,7 +23,7 @@ class Serial {
             return serializerImpl<T>::pull(val, buffer);
         }
 
-    private: 
+    private:
         //default implementation of serializerImpl assumes that val is a class/struct with a templated reporter method
         template <typename T> struct serializerImpl {
             //serialize
@@ -44,7 +44,6 @@ class Serial {
             std::deque<uint8_t>& buffer;
             serializeReporter(std::deque<uint8_t>& buffer) : buffer(buffer) {}
             template <typename T> void operator()(T& val, uint32_t index) {
-                serialize(index, buffer);
                 serialize(val, buffer);
             }
         };
@@ -88,34 +87,30 @@ class Serial {
 template <> struct Serial::serializerImpl<int32_t> {
     //serialize
     static void push(int32_t& val, std::deque<uint8_t>& buffer) {
-        uint8_t bytes[4];
-        std::memcpy(bytes, &val, 4);
         if (isBigEndian()) {
             for (int i = 0; i < 4; ++i) {
-                buffer.push_back(bytes[i]);
+                buffer.push_back((val >> (i * 8)) & 0xFF);
             }
         } else {
             for (int i = 3; i >= 0; --i) {
-                buffer.push_back(bytes[i]);
+                buffer.push_back((val >> (i * 8)) & 0xFF);
             }
         }
     }
     //deserialzie
     static bool pull(int32_t& val, std::deque<uint8_t>& buffer) {
         if (buffer.size() == 0) return false;
-        uint8_t bytes[4];
         if (isBigEndian()) {
             for (int i = 0; i < 4; ++i) {
-                bytes[i] = buffer.front();
+                val |= (buffer.front() << (i * 8));
                 buffer.pop_front();
             }
         } else {
             for (int i = 3; i >= 0; --i) {
-                bytes[i] = buffer.front();
+                val |= (buffer.front() << (i * 8));
                 buffer.pop_front();
             }
         }
-        std::memcpy(&val, bytes, 4);
         return true;
     }
     private:
@@ -133,34 +128,30 @@ template <> struct Serial::serializerImpl<int32_t> {
 template <> struct Serial::serializerImpl<uint32_t> {
     //serialize
     static void push(uint32_t& val, std::deque<uint8_t>& buffer) {
-        uint8_t bytes[4];
-        std::memcpy(bytes, &val, 4);
         if (isBigEndian()) {
             for (int i = 0; i < 4; ++i) {
-                buffer.push_back(bytes[i]);
+                buffer.push_back((val >> (i * 8)) & 0xFF);
             }
         } else {
             for (int i = 3; i >= 0; --i) {
-                buffer.push_back(bytes[i]);
+                buffer.push_back((val >> (i * 8)) & 0xFF);
             }
         }
     }
     //deserialzie
     static bool pull(uint32_t& val, std::deque<uint8_t>& buffer) {
         if (buffer.size() == 0) return false;
-        uint8_t bytes[4];
         if (isBigEndian()) {
             for (int i = 0; i < 4; ++i) {
-                bytes[i] = buffer.front();
+                val |= (buffer.front() << (i * 8));
                 buffer.pop_front();
             }
         } else {
             for (int i = 3; i >= 0; --i) {
-                bytes[i] = buffer.front();
+                val |= (buffer.front() << (i * 8));
                 buffer.pop_front();
             }
         }
-        std::memcpy(&val, bytes, 4);
         return true;
     }
     private:
@@ -178,16 +169,13 @@ template <> struct Serial::serializerImpl<uint32_t> {
 template <> struct Serial::serializerImpl<char> {
     //serialize
     static void push(char& val, std::deque<uint8_t>& buffer) {
-        uint8_t byte;
-        std::memcpy(&byte, &val, 1);
-        buffer.push_back(byte);
+        buffer.push_back(val);
     }
     //deserialzie
     static bool pull(char& val, std::deque<uint8_t>& buffer) {
         if (buffer.size() == 0) return false;
-        uint8_t byte = buffer.front();
+        val = buffer.front();
         buffer.pop_front();
-        std::memcpy(&val, &byte, 1);
         return true;
     }
 };
@@ -203,11 +191,8 @@ template <> struct Serial::serializerImpl<std::string> {
     static bool pull(std::string& val, std::deque<uint8_t>& buffer) {
         if (buffer.size() == 0) return false;
         std::vector<char> vect;
-        deserialize(vect, buffer);
-        std::string result = "";
-        for (char c : vect) {
-            result += c;
-        }
+        if (!deserialize(vect, buffer)) return false;
+        std::string result(vect.begin(), vect.end());
         val = result;
         return true;
     }

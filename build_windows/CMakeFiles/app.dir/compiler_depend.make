@@ -584,7 +584,17 @@ CMakeFiles/app.dir/SaveFile.cpp.obj: /mnt/c/Users/Gabe\ Litteken/desktop/git/tod
   /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/vector.tcc \
   /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/cstring \
   /usr/share/mingw-w64/include/string.h \
-  /usr/share/mingw-w64/include/sec_api/string_s.h
+  /usr/share/mingw-w64/include/sec_api/string_s.h \
+  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/iterator \
+  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stream_iterator.h \
+  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/algorithm \
+  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_algo.h \
+  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/algorithmfwd.h \
+  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_heap.h \
+  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_tempbuf.h \
+  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/uniform_int_dist.h \
+  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/pstl/glue_algorithm_defs.h \
+  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/pstl/execution_defs.h
 
 CMakeFiles/app.dir/Task.cpp.obj: /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Task.cpp \
   /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Task.h \
@@ -1170,6 +1180,14 @@ CMakeFiles/app.dir/app.cpp.obj: /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_lis
   /usr/share/mingw-w64/include/sec_api/string_s.h \
   /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/iterator \
   /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stream_iterator.h \
+  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/algorithm \
+  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_algo.h \
+  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/algorithmfwd.h \
+  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_heap.h \
+  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_tempbuf.h \
+  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/uniform_int_dist.h \
+  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/pstl/glue_algorithm_defs.h \
+  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/pstl/execution_defs.h \
   /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/List.h \
   /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Task.h \
   /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/cstddef \
@@ -1203,11 +1221,6 @@ CMakeFiles/app.dir/app.cpp.obj: /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_lis
   /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/tuple \
   /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/ext/concurrence.h \
   /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/std_function.h \
-  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_algo.h \
-  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/algorithmfwd.h \
-  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_heap.h \
-  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_tempbuf.h \
-  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/uniform_int_dist.h \
   /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_tree.h \
   /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/node_handle.h \
   /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_map.h \
@@ -1462,9 +1475,6 @@ CMakeFiles/app.dir/app.cpp.obj: /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_lis
   /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/atomic_lockfree_defines.h \
   /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/backward/auto_ptr.h \
   /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/pstl/glue_memory_defs.h \
-  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/pstl/execution_defs.h \
-  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/algorithm \
-  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/pstl/glue_algorithm_defs.h \
   /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/atomic \
   /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/machine.h \
   /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/map \

@@ -142,4 +142,14 @@ CMakeFiles/app.dir/SaveFile.cpp.obj: \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/vector.tcc \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/cstring \
  /usr/share/mingw-w64/include/string.h \
- /usr/share/mingw-w64/include/sec_api/string_s.h
+ /usr/share/mingw-w64/include/sec_api/string_s.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/iterator \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stream_iterator.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/algorithm \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_algo.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/algorithmfwd.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_heap.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_tempbuf.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/uniform_int_dist.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/pstl/glue_algorithm_defs.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/pstl/execution_defs.h
