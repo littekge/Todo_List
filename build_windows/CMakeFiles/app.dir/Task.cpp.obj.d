@@ -1,6 +1,6 @@
 CMakeFiles/app.dir/Task.cpp.obj: \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Task.cpp \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Task.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/Task.cpp \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/Task.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/cstdio \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/x86_64-w64-mingw32/bits/c++config.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/x86_64-w64-mingw32/bits/os_defines.h \
@@ -190,8 +190,8 @@ CMakeFiles/app.dir/Task.cpp.obj: \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/regex.tcc \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/regex_executor.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/regex_executor.tcc \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/functions.h \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/rang.hpp \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/functions.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/rang.hpp \
  /usr/share/mingw-w64/include/windows.h \
  /usr/share/mingw-w64/include/sdkddkver.h \
  /usr/share/mingw-w64/include/excpt.h \

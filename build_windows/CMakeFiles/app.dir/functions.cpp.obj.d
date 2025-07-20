@@ -1,6 +1,6 @@
 CMakeFiles/app.dir/functions.cpp.obj: \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/functions.cpp \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/functions.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/functions.cpp \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/functions.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/cstdlib \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/x86_64-w64-mingw32/bits/c++config.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/x86_64-w64-mingw32/bits/os_defines.h \

@@ -1,7 +1,7 @@
 CMakeFiles/app.dir/SaveFile.cpp.o: \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/SaveFile.cpp \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/SaveFile.cpp \
  /usr/include/stdc-predef.h \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/SaveFile.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/SaveFile.h \
  /usr/include/c++/12/fstream /usr/include/c++/12/istream \
  /usr/include/c++/12/ios /usr/include/c++/12/iosfwd \
  /usr/include/x86_64-linux-gnu/c++/12/bits/c++config.h \
@@ -157,7 +157,7 @@ CMakeFiles/app.dir/SaveFile.cpp.o: \
  /usr/include/c++/12/bits/fstream.tcc /usr/include/c++/12/iostream \
  /usr/include/c++/12/deque /usr/include/c++/12/bits/stl_uninitialized.h \
  /usr/include/c++/12/bits/stl_deque.h /usr/include/c++/12/bits/deque.tcc \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Serial.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/Serial.h \
  /usr/include/c++/12/vector /usr/include/c++/12/bits/stl_vector.h \
  /usr/include/c++/12/bits/stl_bvector.h \
  /usr/include/c++/12/bits/vector.tcc /usr/include/c++/12/cstring \

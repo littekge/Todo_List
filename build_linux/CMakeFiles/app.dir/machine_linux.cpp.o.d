@@ -1,7 +1,7 @@
 CMakeFiles/app.dir/machine_linux.cpp.o: \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/machine_linux.cpp \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/machine_linux.cpp \
  /usr/include/stdc-predef.h \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/machine.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/machine.h \
  /usr/include/c++/12/cstdlib \
  /usr/include/x86_64-linux-gnu/c++/12/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/12/bits/os_defines.h \
@@ -160,4 +160,4 @@ CMakeFiles/app.dir/machine_linux.cpp.o: \
  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
  /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/functions.h
+ /mnt/c/Users/Gabe/desktop/git/todo_list/functions.h

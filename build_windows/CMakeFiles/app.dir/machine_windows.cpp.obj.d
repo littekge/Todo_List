@@ -1,6 +1,6 @@
 CMakeFiles/app.dir/machine_windows.cpp.obj: \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/machine_windows.cpp \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/machine.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/machine_windows.cpp \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/machine.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/cstdlib \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/x86_64-w64-mingw32/bits/c++config.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/x86_64-w64-mingw32/bits/os_defines.h \
@@ -127,4 +127,4 @@ CMakeFiles/app.dir/machine_windows.cpp.obj: \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/istream \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/istream.tcc \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/climits \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/functions.h
+ /mnt/c/Users/Gabe/desktop/git/todo_list/functions.h

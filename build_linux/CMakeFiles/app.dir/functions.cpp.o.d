@@ -1,7 +1,7 @@
 CMakeFiles/app.dir/functions.cpp.o: \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/functions.cpp \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/functions.cpp \
  /usr/include/stdc-predef.h \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/functions.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/functions.h \
  /usr/include/c++/12/cstdlib \
  /usr/include/x86_64-linux-gnu/c++/12/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/12/bits/os_defines.h \

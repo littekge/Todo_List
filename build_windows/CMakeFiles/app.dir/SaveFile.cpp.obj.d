@@ -1,6 +1,6 @@
 CMakeFiles/app.dir/SaveFile.cpp.obj: \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/SaveFile.cpp \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/SaveFile.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/SaveFile.cpp \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/SaveFile.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/fstream \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/istream \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/ios \
@@ -135,7 +135,7 @@ CMakeFiles/app.dir/SaveFile.cpp.obj: \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_uninitialized.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_deque.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/deque.tcc \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Serial.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/Serial.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/vector \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_vector.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_bvector.h \
