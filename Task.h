@@ -1,4 +1,3 @@
-//header guard
 #ifndef TASK
 #define TASK
 

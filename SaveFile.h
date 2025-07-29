@@ -1,10 +1,3 @@
-/* Gabe Litteken
- * 6/16/2025
- * 
- * wrapper class that can serialize all non-pointer data types. 
- * 
- */
-
 #ifndef SERIAL_WRAPPER
 #define SERIAL_WRAPPER
 

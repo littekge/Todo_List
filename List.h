@@ -1,4 +1,3 @@
-//header guard
 #ifndef LIST
 #define LIST
 

@@ -1,3 +1,51 @@
+/*
+file that contains serialization and deserialization methods.
+
+Overall class requirements:
+    -must not use a constructor or destructor for the overall class (class only exists for method
+    visability and organization)
+    -the only public methods should be the static top level serialize and deserialize methods, 
+    everything else should be hidden internally.
+    -all functions used in the specializations of serializerImpl must be contained within that specialization.
+    -all serialized data with a variable size must have a uint32_t size prefix.
+
+general process:
+    1. (de)serialize method template is called
+    2. correct serializerImpl is called
+    3. push/pull (serializing/deserializing) method is called in serializerImpl
+    4. push/pull method either serializes/deserializes a value or calls serialize/deserialize method template
+    5. process occurs recursively until full serialization/deserialization is complete
+
+for primatives:
+    -serialization and deserialization will be double pass.
+    -bits must be perfectly transfered from variables to buffer and vice versa (memcpy takes care of this).
+    -implementation must be fully portable between different operating systems.
+    -all reordering of data must occur within the buffer itself, not the variables passed to the serializer.
+    
+    write rules:
+        -a given primative must be written in a single memory operation.
+        -the variable to be written must not be modified during the write operation (memcpy takes care of this).
+    read rules:
+        -a primative must be read in a single memory operation.
+        -any potential failure to read must be a conditional that returns false if there is a read error.
+
+for user-implemented classes:
+    1. first serialize size of class in bytes
+    2. each field must have an associated id reported with it
+    3. during serialization:
+        - serialize field id
+        - save size of buffer in bytes
+        - save end iterator as size_pos iterator
+        - serialize field
+        - size of field = current buffer size - old buffer size
+        - serialize size of field
+        - rotate until size of field comes after field id and before serialization of field
+    4. during deserialzation:
+        - deserialize field id
+        - deserialize field size
+        - if saved field id matches id of reported field, deserialize field
+        - else skip field (pop size of field)
+*/
 #ifndef SERIAL
 #define SERIAL
 
@@ -43,8 +91,21 @@ class Serial {
         struct serializeReporter {
             std::deque<uint8_t>& buffer;
             serializeReporter(std::deque<uint8_t>& buffer) : buffer(buffer) {}
+            //serialization just serializes all reported fields with index and then data
             template <typename T> void operator()(T& val, uint32_t index) {
+                //serialize index
+                serialize(index, buffer);
+                //save current size of buffer
+                uint32_t sizeBefore = buffer.size();
+                //serialize object
                 serialize(val, buffer);
+                //save new size of buffer after object is serialized
+                uint32_t sizeBetween = buffer.size();
+                //serialize size of object
+                uint32_t size = sizeBetween - sizeBefore;
+                serialize(size, buffer);
+                //rotate until size of object comes before object data
+                std::rotate(buffer.begin() + sizeBefore, buffer.begin() + sizeBetween, buffer.end());
             }
         };
 
@@ -54,7 +115,20 @@ class Serial {
             std::deque<uint8_t>& buffer;
             deserializeReporter(std::deque<uint8_t>& buffer) : buffer(buffer) {}
             template <typename T> void operator()(T& val, uint32_t index) {
-                if (!deserialize(val, buffer)) ok = false;
+                while (true) {
+                    //deserialize index
+                    uint32_t readIndex;
+                    if (!deserialize(readIndex, buffer)) ok = false;
+                    //deserialize size
+                    uint32_t size;
+                    if (!deserialize(size, buffer)) ok = false;
+                    if (index == readIndex) {
+                        if (!deserialize(val, buffer)) ok = false;
+                        break;
+                    } else {
+                        buffer.erase(buffer.begin(), buffer.begin() + size);
+                    }
+                }
             }
         };
         
@@ -106,6 +180,8 @@ template <> struct Serial::serializerImpl<int32_t> {
         copy(buffer.begin(), buffer.begin() + size, bytes);
         //second pass, copy from bytes to val
         memcpy(&val, bytes, size);
+        //resizing 
+        buffer.erase(buffer.begin(), buffer.begin() + size);
         //return successful deserialzation
         return true;
     }
@@ -145,6 +221,8 @@ template <> struct Serial::serializerImpl<uint32_t> {
         copy(buffer.begin(), buffer.begin() + size, bytes);
         //second pass, copy from bytes to val
         memcpy(&val, bytes, size);
+        //resizing 
+        buffer.erase(buffer.begin(), buffer.begin() + size);
         //return successful deserialzation
         return true;
     }
@@ -180,9 +258,13 @@ template <> struct Serial::serializerImpl<char> {
         byte = buffer.front();
         //second pass
         memcpy(&val, &byte, size);
+        //resizing 
+        buffer.erase(buffer.begin(), buffer.begin() + size);
+        //return successful deserialzation
         return true;
     }
     private:
+        //size of data type
         static const uint32_t size = 1;
 };
 
@@ -196,9 +278,12 @@ template <> struct Serial::serializerImpl<std::string> {
     }
     //deserialzie
     static bool pull(std::string& val, std::deque<uint8_t>& buffer) {
+        //deserialize char vector
         std::vector<char> vect;
         if (!deserialize(vect, buffer)) return false;
+        //use range constructor to copy char vector to string
         val = std::string(vect.begin(), vect.end());
+        //return successful deserialzation
         return true;
     }
 };
