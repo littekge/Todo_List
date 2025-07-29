@@ -12,6 +12,7 @@ command interpreting:
     -arguments are passed to the function
 3. function is called and executed
 
+
 serial.h implementation:
 
 file that contains serialization and deserialization methods.
@@ -21,16 +22,17 @@ Overall class requirements:
 visability and organization)
 -the only public methods should be the static top level serialize and deserialize methods, 
 everything else should be hidden internally.
+-all functions used in the specializations of serializerImpl must be contained within that specialization.
 
 lowest level push/pull methods must have the following traits:
--serialization and deserialization must be single pass and refrain from using secondary buffers.
--bits must be perfectly transfered from variables to buffer and vice versa (use fucntions like memcpy).
+-serialization and deserialization will be double pass: memcpy from value into bytes array, then add bytes to buffer.
+-bits must be perfectly transfered from variables to buffer and vice versa (memcpy takes care of this).
 -implementation must be fully portable between different operating systems.
 -all reordering of data must occur within the buffer itself, not the variables passed to the serializer.
 
 write rules:
 -a given primative must be written in a single memory operation.
--the variable to be written must not be modified during the write operation.
+-the variable to be written must not be modified during the write operation (memcpy takes care of this).
 
 read rules:
 -a primative must be read in a single memory operation.
