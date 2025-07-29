@@ -1,7 +1,7 @@
 CMakeFiles/app.dir/Task.cpp.o: \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Task.cpp \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/Task.cpp \
  /usr/include/stdc-predef.h \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Task.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/Task.h \
  /usr/include/c++/12/cstdio \
  /usr/include/x86_64-linux-gnu/c++/12/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/12/bits/os_defines.h \
@@ -207,9 +207,9 @@ CMakeFiles/app.dir/Task.cpp.o: \
  /usr/include/c++/12/bits/regex.h /usr/include/c++/12/bits/regex.tcc \
  /usr/include/c++/12/bits/regex_executor.h \
  /usr/include/c++/12/bits/regex_executor.tcc \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/functions.h \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/rang.hpp \
- /usr/include/unistd.h /usr/include/x86_64-linux-gnu/bits/posix_opt.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/functions.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/rang.hpp /usr/include/unistd.h \
+ /usr/include/x86_64-linux-gnu/bits/posix_opt.h \
  /usr/include/x86_64-linux-gnu/bits/environments.h \
  /usr/include/x86_64-linux-gnu/bits/confname.h \
  /usr/include/x86_64-linux-gnu/bits/getopt_posix.h \

@@ -1,6 +1,6 @@
 CMakeFiles/app.dir/app.cpp.obj: \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/app.cpp \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/SaveFile.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/app.cpp \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/SaveFile.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/fstream \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/istream \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/ios \
@@ -135,7 +135,7 @@ CMakeFiles/app.dir/app.cpp.obj: \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_uninitialized.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_deque.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/deque.tcc \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Serial.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/Serial.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/vector \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_vector.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_bvector.h \
@@ -153,8 +153,8 @@ CMakeFiles/app.dir/app.cpp.obj: \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/uniform_int_dist.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/pstl/glue_algorithm_defs.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/pstl/execution_defs.h \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/List.h \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Task.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/List.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/Task.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/cstddef \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/iomanip \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/locale \
@@ -201,8 +201,8 @@ CMakeFiles/app.dir/app.cpp.obj: \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/regex.tcc \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/regex_executor.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/regex_executor.tcc \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/functions.h \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/rang.hpp \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/functions.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/rang.hpp \
  /usr/share/mingw-w64/include/windows.h \
  /usr/share/mingw-w64/include/sdkddkver.h \
  /usr/share/mingw-w64/include/excpt.h \
@@ -436,7 +436,7 @@ CMakeFiles/app.dir/app.cpp.obj: \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/backward/auto_ptr.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/pstl/glue_memory_defs.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/atomic \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/machine.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/machine.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/map \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/stl_multimap.h \
  /usr/lib/gcc/x86_64-w64-mingw32/12-win32/include/c++/bits/erase_if.h

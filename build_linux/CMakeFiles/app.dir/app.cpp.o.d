@@ -1,7 +1,7 @@
 CMakeFiles/app.dir/app.cpp.o: \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/app.cpp \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/app.cpp \
  /usr/include/stdc-predef.h \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/SaveFile.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/SaveFile.h \
  /usr/include/c++/12/fstream /usr/include/c++/12/istream \
  /usr/include/c++/12/ios /usr/include/c++/12/iosfwd \
  /usr/include/x86_64-linux-gnu/c++/12/bits/c++config.h \
@@ -157,7 +157,7 @@ CMakeFiles/app.dir/app.cpp.o: \
  /usr/include/c++/12/bits/fstream.tcc /usr/include/c++/12/iostream \
  /usr/include/c++/12/deque /usr/include/c++/12/bits/stl_uninitialized.h \
  /usr/include/c++/12/bits/stl_deque.h /usr/include/c++/12/bits/deque.tcc \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Serial.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/Serial.h \
  /usr/include/c++/12/vector /usr/include/c++/12/bits/stl_vector.h \
  /usr/include/c++/12/bits/stl_bvector.h \
  /usr/include/c++/12/bits/vector.tcc /usr/include/c++/12/cstring \
@@ -170,8 +170,8 @@ CMakeFiles/app.dir/app.cpp.o: \
  /usr/include/c++/12/bits/uniform_int_dist.h \
  /usr/include/c++/12/pstl/glue_algorithm_defs.h \
  /usr/include/c++/12/pstl/execution_defs.h \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/List.h \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/Task.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/List.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/Task.h \
  /usr/include/c++/12/cstddef /usr/include/c++/12/iomanip \
  /usr/include/c++/12/locale \
  /usr/include/c++/12/bits/locale_facets_nonio.h /usr/include/c++/12/ctime \
@@ -213,9 +213,9 @@ CMakeFiles/app.dir/app.cpp.o: \
  /usr/include/c++/12/bits/regex.h /usr/include/c++/12/bits/regex.tcc \
  /usr/include/c++/12/bits/regex_executor.h \
  /usr/include/c++/12/bits/regex_executor.tcc \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/functions.h \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/rang.hpp \
- /usr/include/unistd.h /usr/include/x86_64-linux-gnu/bits/posix_opt.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/functions.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/rang.hpp /usr/include/unistd.h \
+ /usr/include/x86_64-linux-gnu/bits/posix_opt.h \
  /usr/include/x86_64-linux-gnu/bits/environments.h \
  /usr/include/x86_64-linux-gnu/bits/confname.h \
  /usr/include/x86_64-linux-gnu/bits/getopt_posix.h \
@@ -224,6 +224,6 @@ CMakeFiles/app.dir/app.cpp.o: \
  /usr/include/linux/close_range.h /usr/include/c++/12/atomic \
  /usr/include/c++/12/bits/atomic_base.h \
  /usr/include/c++/12/bits/atomic_lockfree_defines.h \
- /mnt/c/Users/Gabe\ Litteken/desktop/git/todo_list/machine.h \
+ /mnt/c/Users/Gabe/desktop/git/todo_list/machine.h \
  /usr/include/c++/12/map /usr/include/c++/12/bits/stl_multimap.h \
  /usr/include/c++/12/bits/erase_if.h
