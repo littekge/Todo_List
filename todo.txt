@@ -23,9 +23,10 @@ visability and organization)
 -the only public methods should be the static top level serialize and deserialize methods, 
 everything else should be hidden internally.
 -all functions used in the specializations of serializerImpl must be contained within that specialization.
+-all data with a variable size must have a uint32_t size prefix.
 
-lowest level push/pull methods must have the following traits:
--serialization and deserialization will be double pass: memcpy from value into bytes array, then add bytes to buffer.
+lowest level push/pull methods for primatives must have the following traits:
+-serialization and deserialization will be double pass.
 -bits must be perfectly transfered from variables to buffer and vice versa (memcpy takes care of this).
 -implementation must be fully portable between different operating systems.
 -all reordering of data must occur within the buffer itself, not the variables passed to the serializer.

@@ -1,3 +1,0 @@
-/mnt/c/Users/Gabe/desktop/git/todo_list/build_linux/CMakeFiles/app.dir
-/mnt/c/Users/Gabe/desktop/git/todo_list/build_linux/CMakeFiles/edit_cache.dir
-/mnt/c/Users/Gabe/desktop/git/todo_list/build_linux/CMakeFiles/rebuild_cache.dir

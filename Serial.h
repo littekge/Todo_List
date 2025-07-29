@@ -126,33 +126,31 @@ template <> struct Serial::serializerImpl<int32_t> {
 template <> struct Serial::serializerImpl<uint32_t> {
     //serialize
     static void push(uint32_t& val, std::deque<uint8_t>& buffer) {
-        if (isBigEndian()) {
-            for (int i = 0; i < 4; ++i) {
-                buffer.push_back((val >> (i * 8)) & 0xFF);
-            }
-        } else {
-            for (int i = 3; i >= 0; --i) {
-                buffer.push_back((val >> (i * 8)) & 0xFF);
-            }
-        }
+        //first pass, copy data into temporary bytes array
+        uint8_t bytes[size];
+        memcpy(bytes, &val, size);
+        //second pass, add data from bytes to buffer
+        buffer.insert(buffer.end(), bytes, bytes + size);
+        //third pass for little endian systems, reversing array to make data big endian
+        if (!isBigEndian()) std::reverse(buffer.end() - size, buffer.end());        
     }
     //deserialzie
     static bool pull(uint32_t& val, std::deque<uint8_t>& buffer) {
-        if (buffer.size() == 0) return false;
-        if (isBigEndian()) {
-            for (int i = 0; i < 4; ++i) {
-                val |= (buffer.front() << (i * 8));
-                buffer.pop_front();
-            }
-        } else {
-            for (int i = 3; i >= 0; --i) {
-                val |= (buffer.front() << (i * 8));
-                buffer.pop_front();
-            }
-        }
+        //check that buffer contains enough data to deserialize
+        if (buffer.size() < size) return false;
+        //optional pass for little endian systems to correct endianness
+        if (!isBigEndian()) std::reverse(buffer.begin(), buffer.begin() + size);
+        //first pass, move data from buffer to bytes array
+        uint8_t bytes[size];
+        copy(buffer.begin(), buffer.begin() + size, bytes);
+        //second pass, copy from bytes to val
+        memcpy(&val, bytes, size);
+        //return successful deserialzation
         return true;
     }
     private:
+    //size of data type
+    static const uint32_t size = 4;
     //checking endianness
     static bool isBigEndian() {
         union {
@@ -167,31 +165,40 @@ template <> struct Serial::serializerImpl<uint32_t> {
 template <> struct Serial::serializerImpl<char> {
     //serialize
     static void push(char& val, std::deque<uint8_t>& buffer) {
-        buffer.push_back(val);
+        //first pass
+        uint8_t byte;
+        memcpy(&byte, &val, size);
+        //second pass
+        buffer.push_back(byte);
     }
     //deserialzie
     static bool pull(char& val, std::deque<uint8_t>& buffer) {
+        //check that buffer contains enough data to deserialize
         if (buffer.size() == 0) return false;
-        val = buffer.front();
-        buffer.pop_front();
+        //first pass
+        uint8_t byte;
+        byte = buffer.front();
+        //second pass
+        memcpy(&val, &byte, size);
         return true;
     }
+    private:
+        static const uint32_t size = 1;
 };
 
 //string serialization
 template <> struct Serial::serializerImpl<std::string> {
     //serialize
     static void push(std::string& val, std::deque<uint8_t>& buffer) {
+        //simple implemenation is just to copy the string into a char vector then serialize that
         std::vector<char> vect(val.begin(), val.end());
         serialize(vect, buffer);
     }
     //deserialzie
     static bool pull(std::string& val, std::deque<uint8_t>& buffer) {
-        if (buffer.size() == 0) return false;
         std::vector<char> vect;
         if (!deserialize(vect, buffer)) return false;
-        std::string result(vect.begin(), vect.end());
-        val = result;
+        val = std::string(vect.begin(), vect.end());
         return true;
     }
 };
