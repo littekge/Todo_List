@@ -30,21 +30,39 @@ for primatives:
         -any potential failure to read must be a conditional that returns false if there is a read error.
 
 for user-implemented classes:
-    1. first serialize size of class in bytes
-    2. each field must have an associated id reported with it
-    3. during serialization:
-        - serialize field id
-        - save size of buffer in bytes
-        - save end iterator as size_pos iterator
-        - serialize field
-        - size of field = current buffer size - old buffer size
-        - serialize size of field
-        - rotate until size of field comes after field id and before serialization of field
-    4. during deserialzation:
-        - deserialize field id
-        - deserialize field size
-        - if saved field id matches id of reported field, deserialize field
-        - else skip field (pop size of field)
+    -each field must have an associated id reported with it
+    -field ids start at 1
+    -ids must be in ascending order
+    -old ids cannot be reused if a field is deleted
+    
+    serialization:
+        1. serialize field id
+            [id]
+        2. serialize field data
+            [id][data]
+        3. serialize size of field
+            [id][data][size]
+        4. rotate sub array
+            [id][size][data]
+        5. repeat for every field
+            [id][size][data][id][size][data][id][size][data]
+        6. serialize size of entire class
+            [id][size][data][id][size][data][id][size][data][class size]
+        7. rotate such that size of class is first
+            [class size][id][size][data][id][size][data][id][size][data]
+
+    deserialization:
+        1. deserialize class size
+        2. pull class from main array into secondary buffer
+        3. deserialize first id
+        4. compare id to reported field id
+            - skip if id is lower than reported field
+            - deserialize if id matches reported field
+            - return read error if id is greater than reported field 
+        5. repeat for all fields
+        
+
+        
 */
 #ifndef SERIAL
 #define SERIAL
@@ -76,8 +94,18 @@ class Serial {
         template <typename T> struct serializerImpl {
             //serialize
             static void push(T& val, std::deque<uint8_t>& buffer) {
+                //getting size before serialization
+                uint32_t sizeBefore = buffer.size();
+                //serialize each field
                 serializeReporter r(buffer);
                 val.report(r);
+                //getting size after serialization
+                uint32_t sizeAfter = buffer.size();
+                //serialize size of object
+                uint32_t size = sizeAfter - sizeBefore;
+                serialize(size, buffer);
+                //rotate until size of object comes before object data
+                std::rotate(buffer.begin() + sizeBefore, buffer.begin() + sizeAfter, buffer.end());
             }
             //deserialize
             static bool pull(T& val, std::deque<uint8_t>& buffer) {
@@ -100,12 +128,12 @@ class Serial {
                 //serialize object
                 serialize(val, buffer);
                 //save new size of buffer after object is serialized
-                uint32_t sizeBetween = buffer.size();
+                uint32_t sizeAfter = buffer.size();
                 //serialize size of object
-                uint32_t size = sizeBetween - sizeBefore;
+                uint32_t size = sizeAfter - sizeBefore;
                 serialize(size, buffer);
                 //rotate until size of object comes before object data
-                std::rotate(buffer.begin() + sizeBefore, buffer.begin() + sizeBetween, buffer.end());
+                std::rotate(buffer.begin() + sizeBefore, buffer.begin() + sizeAfter, buffer.end());
             }
         };
 
