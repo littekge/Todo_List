@@ -1,10 +1,10 @@
 #include "Task.h"
 
 //constructor
-Task::Task(std::string n, std::string d, int32_t date, int32_t p) {
+Task::Task(std::string n, std::string d, int32_t p) {
     name = n;
     description = d;
-    dueDate = date;
+    //dueDate = date;
     priority = p;
 }
 
@@ -12,7 +12,7 @@ Task::Task(std::string n, std::string d, int32_t date, int32_t p) {
 Task::Task() {
     name = "";
     description = "";
-    dueDate = 0;
+    //dueDate = 0;
     priority = 0;
 }
 
@@ -28,7 +28,7 @@ std::ostream& operator<<(std::ostream& os, const Task& t) {
     } else {
         os << std::setw (20) << std::left << t.description;
     }
-    os << std::setw(15) << std::left << std::to_string((t.dueDate / 1000000) % 100) + '/' + std::to_string((t.dueDate / 10000) % 100) + '/' + std::to_string(t.dueDate % 10000);
+    //os << std::setw(15) << std::left << std::to_string((t.dueDate / 1000000) % 100) + '/' + std::to_string((t.dueDate / 10000) % 100) + '/' + std::to_string(t.dueDate % 10000);
     os << std::setw(15) << std::left << t.priority;
     return os;
 }

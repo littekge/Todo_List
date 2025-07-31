@@ -178,6 +178,10 @@ int main(int argc, char **argv){
                     sysClear();
                     break;
                 }
+                case 'p': {
+                    s.printBuf();
+                    break;
+                }
                 default: {
                     throw std::invalid_argument("invalid input: please type a single valid character");
                     break;

@@ -18,25 +18,21 @@ class Task {
         //attributes
         std::string name;
         std::string description;
-        int32_t dueDate;
+        //int32_t dueDate;
         int32_t priority;
+        char bingus;
 
         //constructor
-        Task(std::string n, std::string d, int32_t date, int32_t p);
+        Task(std::string n, std::string d, int32_t p, char b);
         Task();
 
         //reporter methods for serializer
         template <typename Reporter> void report(Reporter &reporter) {
-            reporter(name);
-            reporter(description);
-            reporter(dueDate);
-            reporter(priority);
-        }
-        template <typename Reporter> void report(Reporter &reporter) const {
-            reporter(name);
-            reporter(description);
-            reporter(dueDate);
-            reporter(priority);
+            reporter(name, 1);
+            reporter(description, 2);
+            //reporter(dueDate, 3);
+            reporter(priority, 4);
+            reporter(bingus, 5);
         }
 
         //display method

@@ -110,7 +110,9 @@ void List::addTask() {
             continue;
         }
     }
-    Task newTask(n, d, date, p);
+    Task newTask(n, d, 
+        date,
+         p);
     tasks.push_back(newTask);
     exitPrompt("task successfully added, press enter to continue");
     sysClear();

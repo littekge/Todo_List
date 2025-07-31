@@ -6,24 +6,24 @@ int main() {
     std::deque<uint8_t> buff;
 
     int32_t testint = 352;
-    //std::string test = "mofango";
-    //Task sigmar("gooch", "goocher", 234234, 23);
+    std::string test = "mofango";
+    Task sigmar("gooch", "goocher", 23);
 
     Serial::serialize(testint, buff);
-    //Serial::serialize(test, buff);
-    //Serial::serialize(sigmar, buff);
+    Serial::serialize(test, buff);
+    Serial::serialize(sigmar, buff);
 
     int32_t testreturn = 20;
-    //std::string result = "";
-    //Task runt;
+    std::string result = "";
+    Task runt;
 
     Serial::deserialize(testreturn, buff);
-    //Serial::deserialize(result, buff);
-    //Serial::deserialize(runt, buff);
+    Serial::deserialize(result, buff);
+    Serial::deserialize(runt, buff);
 
     std::cout << testreturn << std::endl;
-    //std::cout << result << std::endl;
-    //std::cout << runt << std::endl;
+    std::cout << result << std::endl;
+    std::cout << runt << std::endl;
     return 0;
 }
 

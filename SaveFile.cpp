@@ -31,3 +31,9 @@ SaveFile::~SaveFile() {
     out.close();
     delete[] outBuffer;
 }
+
+void SaveFile::printBuf() {
+    for (uint8_t d : buffer) {
+        std::cout << (int)(d) << std::endl;
+    }
+}

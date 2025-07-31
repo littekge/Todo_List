@@ -23,7 +23,9 @@ class Task {
         int32_t priority;
 
         //constructor
-        Task(std::string n, std::string d, int32_t date, int32_t p);
+        Task(std::string n, std::string d, 
+            int32_t date, 
+            int32_t p);
         Task();
 
         //reporter method for serializer
@@ -32,6 +34,7 @@ class Task {
             reporter(description, 2);
             reporter(dueDate, 3);
             reporter(priority, 4);
+            
         }
 
         //display method

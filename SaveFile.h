@@ -17,6 +17,9 @@ class SaveFile : Serial {
         SaveFile(std::string fileName);
         ~SaveFile();
 
+        //print buffer
+        void printBuf();
+
         //only public member functions of the SaveFile, everything else should be handled internally within the class
         template <typename T> void write(T& val) {
             Serial::serialize<T>(val, buffer);
