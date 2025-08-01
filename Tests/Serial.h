@@ -180,6 +180,16 @@ class Serial {
             deserializeReporter(std::deque<uint8_t>& buffer, size_t& pos) : buffer(buffer), pos(pos) {}
             template <typename T> void operator()(T& val, uint32_t rID) {
                 while(true) {
+                    //check if buffer has more data
+                    if (pos >= buffer.size() - 1) {
+                        //field was not found, set to default value and return
+                        val = T();
+                        //reset cursor
+                        pos = 0;
+                        //return success
+                        ok = true;
+                        return;
+                    }
                     //check next id and size
                     uint32_t dID;
                     uint32_t size;
@@ -194,19 +204,10 @@ class Serial {
                         //return on success
                         ok = true;
                         return;
-                    } else if (pos >= buffer.size() - 1) {
-                        //field was not found, set to default value and return
-                        val = T();
-                        //reset cursor
-                        pos = 0;
-                        //return success
-                        ok = true;
-                        return;
                     } else {
                         //else check next field
                         pos += size;
                     } 
-                    
                 }
             }
         };
