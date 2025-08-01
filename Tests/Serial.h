@@ -84,21 +84,46 @@ class Serial {
 
         //call to deserialize a variable
         template <typename T> static bool deserialize(T& val, std::deque<uint8_t>& buffer) {
+            //initial cursor position
+            size_t pos = 0;
             //calls a different struct based on the type of T
-            return serializerImpl<T>::pull(val, buffer);
+            if (serializerImpl<T>::pull(val, buffer, pos)) {
+                //erase buffer on success
+                buffer.erase(buffer.begin(), buffer.begin() + pos);
+                return true;
+            } else {
+                return false;
+            }
         }
 
+        
+
     private:
+        //deserialization overload to maintain position
+        template <typename T> static bool deserialize(T& val, std::deque<uint8_t>& buffer, size_t& pos) {
+            //calls a different struct based on the type of T
+            return serializerImpl<T>::pull(val, buffer, pos);
+        }
+
+        //check endianness
+        static bool isBigEndian() {
+            union {
+                uint32_t i;
+                char c[4];
+            } un = {0x01020304};
+            return un.c[0] == 1;
+        }
+
         //default implementation of serializerImpl assumes that val is a class/struct with a templated reporter method
         template <typename T> struct serializerImpl {
             //serialize
             static void push(T& val, std::deque<uint8_t>& buffer) {
-                //getting size before serialization
+                //save current size of buffer
                 uint32_t sizeBefore = buffer.size();
-                //serialize each field
+                //serialize object
                 serializeReporter r(buffer);
                 val.report(r);
-                //getting size after serialization
+                //save new size of buffer after object is serialized
                 uint32_t sizeAfter = buffer.size();
                 //serialize size of object
                 uint32_t size = sizeAfter - sizeBefore;
@@ -107,12 +132,20 @@ class Serial {
                 std::rotate(buffer.begin() + sizeBefore, buffer.begin() + sizeAfter, buffer.end());
             }
             //deserialize
-            static bool pull(T& val, std::deque<uint8_t>& buffer) {
-                //getting size of entire class
+            static bool pull(T& val, std::deque<uint8_t>& buffer, size_t& pos) {
+                //deserializing size
                 uint32_t size;
-                deserialize(size, buffer);
-                deserializeReporter r(buffer);
+                if (!deserialize(size, buffer, pos)) return false;
+                //moving data from main buffer to sub-buffer
+                std::deque<uint8_t> subbuffer(buffer.begin() + pos, buffer.begin() + pos + size);
+                //new cursor for subbuffer
+                size_t subpos = 0;
+                //deserializing
+                deserializeReporter r(subbuffer, subpos);
                 val.report(r);
+                //advancing cursor
+                pos += size;
+                //returning ok
                 return r.ok;
             }
         };
@@ -143,48 +176,39 @@ class Serial {
         struct deserializeReporter {
             bool ok = true;
             std::deque<uint8_t>& buffer;
-            deserializeReporter(std::deque<uint8_t>& buffer) : buffer(buffer) {}
+            size_t& pos;
+            deserializeReporter(std::deque<uint8_t>& buffer, size_t& pos) : buffer(buffer), pos(pos) {}
             template <typename T> void operator()(T& val, uint32_t rID) {
                 while(true) {
-                    //deserialize index
+                    //check next id and size
                     uint32_t dID;
-                    if (!deserialize(dID, buffer)) ok = false;
-                    //comparte dID to rID
-                    if (dID > rID) { //skip field
-                        //deserialize size of field
-                        uint32_t size;
-                        if (!deserialize(size, buffer)) ok = false;
-                        //erase field data from buffer
-                        buffer.erase(buffer.begin(), buffer.begin() + size);
-                        continue;
-                    } else if (dID = rID) { //deserialize normally
-                        //erasing field size (always 4 bytes)
-                        buffer.erase(buffer.begin(), buffer.begin() + 4);
-                        //deserializing field normally
-                        if (!deserialize(val, buffer)) ok = false;
+                    uint32_t size;
+                    if (!deserialize(dID, buffer, pos)) {ok = false; return;}
+                    if (!deserialize(size, buffer, pos)) {ok = false; return;}
+                    //compare dID to rID
+                    if (dID == rID) {
+                        //deserialize field if found
+                        if (!deserialize(val, buffer, pos)) {ok = false; return;}
+                        //reset cursor position to prep for next reported field
+                        pos = 0;
+                        //return on success
+                        ok = true;
                         return;
-                    } else { //reserialize id to the front, set field to default, and advance to next rID
-                        //first pass, copy data into temporary bytes array
-                        uint8_t bytes[4];
-                        memcpy(bytes, &rID, 4);
-                        //second pass, add data from bytes to buffer
-                        buffer.insert(buffer.begin(), bytes, bytes + 4);
-                        //third pass for little endian systems, reversing array to make data big endian
-                        if (!isBigEndian()) std::reverse(buffer.begin(), buffer.begin() + 4);
+                    } else if (pos >= buffer.size() - 1) {
+                        //field was not found, set to default value and return
                         val = T();
+                        //reset cursor
+                        pos = 0;
+                        //return success
+                        ok = true;
                         return;
-                    }
+                    } else {
+                        //else check next field
+                        pos += size;
+                    } 
+                    
                 }
             }
-            private:
-                //check endianness
-                static bool isBigEndian() {
-                    union {
-                        uint32_t i;
-                        char c[4];
-                    } un = {0x01020304};
-                    return un.c[0] == 1;
-                }
         };
         
         //partial specialization that handles vectors
@@ -196,13 +220,13 @@ class Serial {
                 for (T& dat : val) serialize(dat, buffer);
             }
             //deserialize
-            static bool pull(std::vector<T>& val, std::deque<uint8_t>& buffer) {
+            static bool pull(std::vector<T>& val, std::deque<uint8_t>& buffer, size_t& pos) {
                 uint32_t size;
-                if (!deserialize(size, buffer)) return false;
+                if (!deserialize(size, buffer, pos)) return false;
                 val.resize(size);
                 for (uint32_t i = 0; i < size; ++i) {
                     T dat;
-                    if (!deserialize(dat, buffer)) return false;
+                    if (!deserialize(dat, buffer, pos)) return false;
                     val[i] = dat;
                 }
                 return true;
@@ -218,39 +242,32 @@ template <> struct Serial::serializerImpl<int32_t> {
     static void push(int32_t& val, std::deque<uint8_t>& buffer) {
         //first pass, copy data into temporary bytes array
         uint8_t bytes[size];
-        memcpy(bytes, &val, size);
+        std::memcpy(bytes, &val, size);
+        // reversing array to make data big endian if needed
+        if (!isBigEndian()) std::reverse(bytes, bytes + size);
         //second pass, add data from bytes to buffer
         buffer.insert(buffer.end(), bytes, bytes + size);
-        //third pass for little endian systems, reversing array to make data big endian
-        if (!isBigEndian()) std::reverse(buffer.end() - size, buffer.end());        
+        
     }
     //deserialize
-    static bool pull(int32_t& val, std::deque<uint8_t>& buffer) {
+    static bool pull(int32_t& val, std::deque<uint8_t>& buffer, size_t& pos) {
         //check that buffer contains enough data to deserialize
-        if (buffer.size() < size) return false;
-        //optional pass for little endian systems to correct endianness
-        if (!isBigEndian()) std::reverse(buffer.begin(), buffer.begin() + size);
+        if (pos + size > buffer.size()) return false;
         //first pass, move data from buffer to bytes array
         uint8_t bytes[size];
-        copy(buffer.begin(), buffer.begin() + size, bytes);
+        std::copy(buffer.begin() + pos, buffer.begin() + pos + size, bytes);
+        // reversing array to make data big endian if needed
+        if (!isBigEndian()) std::reverse(bytes, bytes + size);
         //second pass, copy from bytes to val
-        memcpy(&val, bytes, size);
-        //resizing 
-        buffer.erase(buffer.begin(), buffer.begin() + size);
+        std::memcpy(&val, bytes, size);
+        //advancing cursor
+        pos += size;
         //return successful deserialzation
         return true;
     }
     private:
         //size of data type
         static const uint32_t size = 4;
-        //checking endianness
-        static bool isBigEndian() {
-            union {
-                uint32_t i;
-                char c[4];
-            } un = {0x01020304};
-            return un.c[0] == 1;
-        }
 };
 
 //4 byte unsigned int serialization
@@ -259,39 +276,32 @@ template <> struct Serial::serializerImpl<uint32_t> {
     static void push(uint32_t& val, std::deque<uint8_t>& buffer) {
         //first pass, copy data into temporary bytes array
         uint8_t bytes[size];
-        memcpy(bytes, &val, size);
+        std::memcpy(bytes, &val, size);
+        // reversing array to make data big endian if needed
+        if (!isBigEndian()) std::reverse(bytes, bytes + size);
         //second pass, add data from bytes to buffer
         buffer.insert(buffer.end(), bytes, bytes + size);
-        //third pass for little endian systems, reversing array to make data big endian
-        if (!isBigEndian()) std::reverse(buffer.end() - size, buffer.end());        
+        
     }
-    //deserialzie
-    static bool pull(uint32_t& val, std::deque<uint8_t>& buffer) {
+    //deserialize
+    static bool pull(uint32_t& val, std::deque<uint8_t>& buffer, size_t& pos) {
         //check that buffer contains enough data to deserialize
-        if (buffer.size() < size) return false;
-        //optional pass for little endian systems to correct endianness
-        if (!isBigEndian()) std::reverse(buffer.begin(), buffer.begin() + size);
+        if (pos + size > buffer.size()) return false;
         //first pass, move data from buffer to bytes array
         uint8_t bytes[size];
-        copy(buffer.begin(), buffer.begin() + size, bytes);
+        std::copy(buffer.begin() + pos, buffer.begin() + pos + size, bytes);
+        // reversing array to make data big endian if needed
+        if (!isBigEndian()) std::reverse(bytes, bytes + size);
         //second pass, copy from bytes to val
-        memcpy(&val, bytes, size);
-        //resizing 
-        buffer.erase(buffer.begin(), buffer.begin() + size);
+        std::memcpy(&val, bytes, size);
+        //advancing cursor
+        pos += size;
         //return successful deserialzation
         return true;
     }
     private:
         //size of data type
         static const uint32_t size = 4;
-        //checking endianness
-        static bool isBigEndian() {
-            union {
-                uint32_t i;
-                char c[4];
-            } un = {0x01020304};
-            return un.c[0] == 1;
-        }
 };
 
 //char serialization
@@ -300,21 +310,21 @@ template <> struct Serial::serializerImpl<char> {
     static void push(char& val, std::deque<uint8_t>& buffer) {
         //first pass
         uint8_t byte;
-        memcpy(&byte, &val, size);
+        std::memcpy(&byte, &val, size);
         //second pass
         buffer.push_back(byte);
     }
     //deserialzie
-    static bool pull(char& val, std::deque<uint8_t>& buffer) {
+    static bool pull(char& val, std::deque<uint8_t>& buffer, size_t& pos) {
         //check that buffer contains enough data to deserialize
-        if (buffer.size() == 0) return false;
+        if (pos + size > buffer.size()) return false;
         //first pass
         uint8_t byte;
-        byte = buffer.front();
+        byte = buffer[pos];
         //second pass
-        memcpy(&val, &byte, size);
-        //resizing 
-        buffer.erase(buffer.begin(), buffer.begin() + size);
+        std::memcpy(&val, &byte, size);
+        //advancing cursor
+        pos++;
         //return successful deserialzation
         return true;
     }
@@ -332,10 +342,10 @@ template <> struct Serial::serializerImpl<std::string> {
         serialize(vect, buffer);
     }
     //deserialzie
-    static bool pull(std::string& val, std::deque<uint8_t>& buffer) {
+    static bool pull(std::string& val, std::deque<uint8_t>& buffer, size_t& pos) {
         //deserialize char vector
         std::vector<char> vect;
-        if (!deserialize(vect, buffer)) return false;
+        if (!deserialize(vect, buffer, pos)) return false;
         //use range constructor to copy char vector to string
         val = std::string(vect.begin(), vect.end());
         //return successful deserialzation

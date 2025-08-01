@@ -7,7 +7,7 @@ int main() {
 
     int32_t testint = 352;
     std::string test = "mofango";
-    Task sigmar("gooch", "goocher", 23);
+    Task sigmar("gooch", "goocher", 100, 23);
 
     Serial::serialize(testint, buff);
     Serial::serialize(test, buff);
@@ -25,5 +25,11 @@ int main() {
     std::cout << result << std::endl;
     std::cout << runt << std::endl;
     return 0;
+}
+
+void printBuf(std::deque<uint8_t> buffer) {
+    for (uint8_t d : buffer) {
+        std::cout << (int)(d) << std::endl;
+    }
 }
 
