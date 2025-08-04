@@ -9,7 +9,6 @@ static std::vector<List> lists = {};
 /* map containing all possible program commands. each command 
  *
  */
-/*
 typedef void (*ptr)(void);
 const std::map<std::string, ptr> functions = {
     {"delete", },
@@ -18,7 +17,7 @@ const std::map<std::string, ptr> functions = {
     {"open", },
     {"list", },
     {"listf", },
-    {"help", &help},
+    {"help", &help}
 };
 
 void help() {
@@ -27,13 +26,16 @@ void help() {
 
 struct interpreter {
     std::string cmd;
-    
+    std::map<std::string, std::string> args;
+
+    void interpret(std::string input) {
+        cmd = input.substr(0, input.find(" "));
+        if (functions.count(cmd) != 1) throw std::invalid_argument("invalid argument: command not found");
+        functions.at(cmd)();
+    }
 };
 
-void interpret(std::string input) {
-    std::string cmd = input.substr(0, input.find(" "));
-}
-*/
+
 
 
 
@@ -179,7 +181,7 @@ int main(int argc, char **argv){
                     break;
                 }
                 case 'p': {
-                    s.printBuf();
+                    s.printBuffer();
                     break;
                 }
                 default: {

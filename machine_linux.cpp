@@ -5,7 +5,6 @@ void sysClear() {
     system("clear");
 }
 
-
 std::string getPath(std::string directory) {
     directory.erase(directory.find_last_of('/')+1);
     return directory;
