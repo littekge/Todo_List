@@ -3,42 +3,104 @@
 #include "Task.h"
 #include "machine.h"
 #include <map>
+#include <functional>
 
-static std::vector<List> lists = {};
 
-/* map containing all possible program commands. each command 
- *
- */
-typedef void (*ptr)(void);
-const std::map<std::string, ptr> functions = {
-    {"delete", },
-    {"create", },
-    {"display", },
-    {"open", },
-    {"list", },
-    {"listf", },
-    {"help", &help}
-};
+struct debug {
+    int field1;
+    std::string field2;
+    float field3;
 
-void help() {
-
-}
-
-struct interpreter {
-    std::string cmd;
-    std::map<std::string, std::string> args;
-
-    void interpret(std::string input) {
-        cmd = input.substr(0, input.find(" "));
-        if (functions.count(cmd) != 1) throw std::invalid_argument("invalid argument: command not found");
-        functions.at(cmd)();
+    template <typename Reporter> void report(Reporter r) {
+        report("-f1", field1);
+        report("-f2", field2);
+        report("-f3", field3);
     }
 };
 
 
 
 
+/*
+//lookup table for command line interpreter
+typedef void (*ptr)(void);
+struct function {
+    ptr funct;
+    std::unordered_map<std::string, bool> validFlags;
+};
+const std::unordered_map<std::string, function> functions = {
+    {"debug", {&debug, {
+        {"-flag1", true},
+        {"-flag2", false},
+        {"-flag3", true}
+    }}}
 
+};
+
+void debug() {
+
+}
+
+struct interpreter {
+    //current command
+    std::string cmd;
+    //current position
+    size_t pos;
+
+    void interpret(std::string input) {
+        //splitting input string
+        pos = 0;
+        std::vector<std::string> inputs = split(input);
+        //getting and validating command
+        cmd = inputs[pos];
+        pos++;
+        if (functions.count(cmd) != 1) throw std::invalid_argument("command does not match any function");
+        
+        
+        inputs.erase(inputs.begin());
+        
+    }
+
+    std::pair<std::string, std::string> parseNext(const std::vector<std::string>& inputs) {
+        std::string arg;
+        //check if next flag is valid for function
+        if (functions.at(cmd).validFlags.count(inputs[pos]) == 1) {
+            //check if flag needs an additional argument
+            if (functions.at(cmd).validFlags.at(inputs[pos])) {
+                //check if an additional argument is present, set to default value if not
+                if (functions.at(cmd).validFlags.count(inputs[pos + 1]) == 1) {
+                    arg = "";
+                    pos++;
+                } else {
+                    arg = inputs[pos + 1];
+                    pos += 2;
+                }
+            }
+        }
+    }
+    
+    static std::vector<std::string> split(const std::string& input) {
+        std::vector<std::string> result;
+        size_t posi = 0, found;
+        while ((found = input.find(' ', posi)) != std::string::npos) {
+            result.push_back(input.substr(posi, found - posi));
+            posi = found + 1;
+        }
+        // Add the last word
+        if (posi < input.size())
+            result.push_back(input.substr(posi));
+        return result;
+    }
+};
+
+int main() {
+    std::string h = "this is my test";
+    interpreter::interpret(h);
+}
+
+*/
+
+/*
 
 
 //displays the initial menu upon opening the app
@@ -202,3 +264,5 @@ int main(int argc, char **argv){
     s.write(allLists);
     return 0;
 }
+
+*/
