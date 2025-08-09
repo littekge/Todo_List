@@ -6,16 +6,17 @@
 #include <functional>
 
 
-struct debug {
-    int field1;
-    std::string field2;
-    float field3;
 
-    template <typename Reporter> void report(Reporter r) {
-        report("-f1", field1);
-        report("-f2", field2);
-        report("-f3", field3);
-    }
+
+//base structure that defines what a command is
+struct command {
+    std::string name;
+    std::string description;
+    
+    struct argument {
+        std::string token;
+        bool needsArg;
+    };
 };
 
 
