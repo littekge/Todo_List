@@ -5,101 +5,58 @@
 #include <map>
 #include <functional>
 
+/*
+interpreter wants to:
+1. split input into parsable args [DONE]
+2. check and reference command
+3. loop through the commands arguments and match valid arguments with data
+    - return an error if there is an invalid argument
+    - run the command if arguments are valid
+*/
 
 
 
-//base structure that defines what a command is
+
+    
 struct command {
     std::string name;
-    std::string description;
-    
-    struct argument {
-        std::string token;
-        bool needsArg;
-    };
+    std::function<void(void)> run;
 };
 
-
-
-
-/*
-//lookup table for command line interpreter
-typedef void (*ptr)(void);
-struct function {
-    ptr funct;
-    std::unordered_map<std::string, bool> validFlags;
-};
-const std::unordered_map<std::string, function> functions = {
-    {"debug", {&debug, {
-        {"-flag1", true},
-        {"-flag2", false},
-        {"-flag3", true}
-    }}}
-
-};
-
-void debug() {
-
+//splits a string by whitespace
+static std::vector<std::string> split(const std::string& input) {
+    std::vector<std::string> result;
+    size_t pos = 0, found;
+    while ((found = input.find(' ', pos)) != std::string::npos) {
+        result.push_back(input.substr(pos, found - pos));
+        pos = found + 1;
+    }
+    // Add the last word
+    if (pos < input.size())
+        result.push_back(input.substr(pos));
+    return result;
 }
 
-struct interpreter {
-    //current command
-    std::string cmd;
-    //current position
-    size_t pos;
-
-    void interpret(std::string input) {
-        //splitting input string
-        pos = 0;
-        std::vector<std::string> inputs = split(input);
-        //getting and validating command
-        cmd = inputs[pos];
-        pos++;
-        if (functions.count(cmd) != 1) throw std::invalid_argument("command does not match any function");
-        
-        
-        inputs.erase(inputs.begin());
-        
-    }
-
-    std::pair<std::string, std::string> parseNext(const std::vector<std::string>& inputs) {
-        std::string arg;
-        //check if next flag is valid for function
-        if (functions.at(cmd).validFlags.count(inputs[pos]) == 1) {
-            //check if flag needs an additional argument
-            if (functions.at(cmd).validFlags.at(inputs[pos])) {
-                //check if an additional argument is present, set to default value if not
-                if (functions.at(cmd).validFlags.count(inputs[pos + 1]) == 1) {
-                    arg = "";
-                    pos++;
-                } else {
-                    arg = inputs[pos + 1];
-                    pos += 2;
-                }
-            }
-        }
-    }
-    
-    static std::vector<std::string> split(const std::string& input) {
-        std::vector<std::string> result;
-        size_t posi = 0, found;
-        while ((found = input.find(' ', posi)) != std::string::npos) {
-            result.push_back(input.substr(posi, found - posi));
-            posi = found + 1;
-        }
-        // Add the last word
-        if (posi < input.size())
-            result.push_back(input.substr(posi));
-        return result;
-    }
-};
 
 int main() {
-    std::string h = "this is my test";
-    interpreter::interpret(h);
+    std::unordered_map<std::string, command> commands;
+    commands["help"] = {"help", []() {std::cout << "help called" << std::endl;}};
+
+    sysClear();
+    std::cout << rang::fgB::blue << rang::style::bold << "Gabe's Todo List v0.5" << rang::fg::reset << rang::style::reset << std::endl;
+    std::cout << "enter a command or type \"help\"" << std::endl;
+    std::string input;
+    while (true) {
+        std::cout << "$ ";
+        std::cin >> input;
+        std::vector<std::string> inputs = split(input);
+        if (commands.count(inputs[0]) == 1) {
+            commands.at(inputs[0]).run();
+        }
+    }
 }
 
-*/
+
 
 /*
 
