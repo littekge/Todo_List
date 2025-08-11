@@ -42,8 +42,14 @@ cases for "":
 5. closing " with space at end of string
     - read content in quotes and return
 */
+
+
+//function to get a command from cin
+std::vector<std::string> getCommand() {
+    
+}
 //splits a string by whitespace
-static std::vector<std::string> split(const std::string& input) {
+std::vector<std::string> split(const std::string& input) {
     std::vector<std::string> temp, result;
     size_t pos = 0, found;
     //split by space
