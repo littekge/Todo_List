@@ -72,7 +72,7 @@ static std::vector<std::string> split(const std::string& input) {
     }
     return result;
 }
-//
+//adsfs
 
 int main() {
     std::unordered_map<std::string, command> commands;
