@@ -13,54 +13,30 @@ interpreter wants to:
     - return an error if there is an invalid argument
     - run the command if arguments are valid
 */
-
-
-
-
     
 struct command {
     std::string name;
     std::function<void(void)> run;
 };
 
-/* 
-run "test me" -f
-# read run
-pos = "
-# check for closing "
-read "test me" 
-
-cases for "":
-1. no closing "
-    - parse with spaces like normal
-2. closing " with space but not end of string
-    - read content in quotes, continue parsing like normal afterwards
-3. closing " with no space but not end of string
-    - parse with spaces like normal
-4. closing " with no space at end of string
-    - read content in quotes and return
-5. closing " with space at end of string
-    - read content in quotes and return
-*/
-
-
 //function to get a command from cin
 std::vector<std::string> getCommand() {
     //variables
     std::vector<std::string> result;
     bool quoted = false;
-    std::string word = "";
-    //recursive lambda
-    auto get = [&](auto&& get) -> void {
-        //getting the users input
-        std::string line;
-        getline(std::cin, line);
+    std::string word;
+    std::string line;
+    //getting the users input
+    while (getline(std::cin, line)) {
         //iterating over each character
         for (size_t i = 0; i < line.size(); i++) {
             //if unquoted and a space is found, add next word to final result
-            if ((line[i] == ' ') && !quoted) {
-                result.push_back(word);
-                word = "";
+            if ((line[i] == ' ' || line[i] == '\t') && !quoted) {
+                //check if word has characters before adding
+                if (!word.empty()) {
+                    result.push_back(word);
+                    word.clear();
+                }
             //else if a quote is detected set/unset the quoted flag
             } else if (line[i] == '\"') {
                 quoted = !quoted;
@@ -75,49 +51,18 @@ std::vector<std::string> getCommand() {
             word.push_back(' ');
             //prompt user for additional input
             std::cout << ">> ";
-            //call functinon recursively on next user input
-            get(get);
+        //if quoted flag is false add the last word and break
         } else {
-            //if quoted flag is false add the last word and return
-            result.push_back(word);
-        }
-    };
-    get(get);
-    return result;
-}
-/*
-//splits a string by whitespace
-std::vector<std::string> split(const std::string& input) {
-    std::vector<std::string> temp, result;
-    size_t pos = 0, found;
-    //split by space
-    while ((found = input.find(' ', pos)) != std::string::npos) {
-            temp.push_back(input.substr(pos, found - pos));
-            pos = found + 1;
-    }
-    // Add the last word
-    if (pos < input.size()) {
-        temp.push_back(input.substr(pos));
-    }
-    //checking for quoted words and constructing the final result
-    for (int i = 0; i < temp.size(); i++) {
-        if (*temp[i].begin() == '\"') {
-            std::string quoted = temp[i];
-            quoted.erase(quoted.begin());
-            for (int j = i + 1; j < temp.size(); j++) {
-                quoted += " " + temp[j];
-                if (*(temp[j].end() - 1) == '\"') {
-                    quoted.erase(quoted.end() - 1);
-                }
+            if (!word.empty()) {
+                result.push_back(word);
+                word.clear();
             }
-        } else {
-            result.push_back(temp[i]);
+            break;
         }
     }
     return result;
 }
-//adsfs
-*/
+
 int main() {
     std::unordered_map<std::string, command> commands;
     commands["help"] = {"help", []() {std::cout << "help called" << std::endl;}};
