@@ -66,7 +66,7 @@ static std::vector<std::string> split(const std::string& input) {
                     quoted.erase(quoted.end() - 1);
                 }
             }
-        } else {//tets
+        } else {
             result.push_back(temp[i]);
         }
     }
