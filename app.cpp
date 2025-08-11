@@ -46,8 +46,46 @@ cases for "":
 
 //function to get a command from cin
 std::vector<std::string> getCommand() {
-    
+    //variables
+    std::vector<std::string> result;
+    bool quoted = false;
+    std::string word = "";
+    //recursive lambda
+    auto get = [&](auto&& get) -> void {
+        //getting the users input
+        std::string line;
+        getline(std::cin, line);
+        //iterating over each character
+        for (size_t i = 0; i < line.size(); i++) {
+            //if unquoted and a space is found, add next word to final result
+            if ((line[i] == ' ') && !quoted) {
+                result.push_back(word);
+                word = "";
+            //else if a quote is detected set/unset the quoted flag
+            } else if (line[i] == '\"') {
+                quoted = !quoted;
+            //otherwise a regular character is detected and is added to the current word
+            } else {
+                word.push_back(line[i]);
+            }
+        }
+        //if the quoted flag is true, more input is needed until an end quote is reached
+        if (quoted) {
+            //each "enter" by the user is interpreted as a space
+            word.push_back(' ');
+            //prompt user for additional input
+            std::cout << ">> ";
+            //call functinon recursively on next user input
+            get(get);
+        } else {
+            //if quoted flag is false add the last word and return
+            result.push_back(word);
+        }
+    };
+    get(get);
+    return result;
 }
+/*
 //splits a string by whitespace
 std::vector<std::string> split(const std::string& input) {
     std::vector<std::string> temp, result;
@@ -79,7 +117,7 @@ std::vector<std::string> split(const std::string& input) {
     return result;
 }
 //adsfs
-
+*/
 int main() {
     std::unordered_map<std::string, command> commands;
     commands["help"] = {"help", []() {std::cout << "help called" << std::endl;}};
@@ -87,11 +125,9 @@ int main() {
     sysClear();
     std::cout << rang::fgB::blue << rang::style::bold << "Gabe's Todo List v0.5" << rang::fg::reset << rang::style::reset << std::endl;
     std::cout << "enter a command or type \"help\"" << std::endl;
-    std::string input;
     while (true) {
         std::cout << "$ ";
-        getline(std::cin, input);
-        std::vector<std::string> inputs = split(input);
+        std::vector<std::string> inputs = getCommand();
         for (std::string s : inputs) {
             std::cout << s << "76" << std::endl;
         }
