@@ -23,17 +23,53 @@ struct command {
     std::function<void(void)> run;
 };
 
+/* 
+run "test me" -f
+# read run
+pos = "
+# check for closing "
+read "test me" 
+
+cases for "":
+1. no closing "
+    - parse with spaces like normal
+2. closing " with space but not end of string
+    - read content in quotes, continue parsing like normal afterwards
+3. closing " with no space but not end of string
+    - parse with spaces like normal
+4. closing " with no space at end of string
+    - read content in quotes and return
+5. closing " with space at end of string
+    - read content in quotes and return
+*/
 //splits a string by whitespace
 static std::vector<std::string> split(const std::string& input) {
-    std::vector<std::string> result;
+    std::vector<std::string> temp, result;
     size_t pos = 0, found;
+    //split by space
     while ((found = input.find(' ', pos)) != std::string::npos) {
-        result.push_back(input.substr(pos, found - pos));
-        pos = found + 1;
+            temp.push_back(input.substr(pos, found - pos));
+            pos = found + 1;
     }
     // Add the last word
-    if (pos < input.size())
-        result.push_back(input.substr(pos));
+    if (pos < input.size()) {
+        temp.push_back(input.substr(pos));
+    }
+    //checking for quoted words and constructing the final result
+    for (int i = 0; i < temp.size(); i++) {
+        if (*temp[i].begin() == '\"') {
+            std::string quoted = temp[i];
+            quoted.erase(quoted.begin());
+            for (int j = i + 1; j < temp.size(); j++) {
+                quoted += " " + temp[j];
+                if (*(temp[j].end() - 1) == '\"') {
+                    quoted.erase(quoted.end() - 1);
+                }
+            }
+        } else {
+            result.push_back(temp[i]);
+        }
+    }
     return result;
 }
 
@@ -48,8 +84,11 @@ int main() {
     std::string input;
     while (true) {
         std::cout << "$ ";
-        std::cin >> input;
+        getline(std::cin, input);
         std::vector<std::string> inputs = split(input);
+        for (std::string s : inputs) {
+            std::cout << s << "76" << std::endl;
+        }
         if (commands.count(inputs[0]) == 1) {
             commands.at(inputs[0]).run();
         }
