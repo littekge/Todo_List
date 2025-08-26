@@ -4,7 +4,7 @@
 #include "machine.h"
 #include <map>
 #include <functional>
-
+#include <sstream>
 /*
 interpreter wants to:
 1. split input into parsable args [DONE]
@@ -13,10 +13,73 @@ interpreter wants to:
     - return an error if there is an invalid argument
     - run the command if arguments are valid
 */
-    
-struct command {
-    std::string name;
-    std::function<void(void)> run;
+
+//base argument
+struct iArgument {
+    bool enable;
+    virtual void reset();
+};
+
+//argument with data
+template <typename T> struct Argument : public iArgument {
+    T data;
+    void reset() override {
+        data = T();
+        enable = false;
+    };
+};
+
+//base command class
+class iCommand {
+    protected:
+        //name, description, and function that serves as the actual exectution of the command
+        std::string name;
+        std::string description;
+        std::function<void(void)> funct;
+    public:
+        //wrapper function that runs the command
+        virtual void run(std::vector<std::string> inputArgs) = 0;
+        //function that resets the command to it's base state (resetting args to base)
+        virtual void reset() = 0;
+        //function that returns a standardized description of the command
+        virtual std::string what() = 0;
+};
+
+//command class with arguments
+class ArgCommand : public iCommand {
+    protected:
+        std::vector<std::unique_ptr<iArgument>> args;
+    public:
+        //constructor
+        ArgCommand(std::string n, std::string d, std::function<void(void)> f, std::vector<std::unique_ptr<iArgument>> a) {
+            name = n;
+            description = d;
+            funct = f;
+            args = a;
+        };
+        
+        void run(std::vector<std::string> inputArgs) override {
+            size_t found;
+            for (std::string s : inputArgs) {
+                if ((found = s.find("=")) != std::string::npos) {
+                    s[found] = ' ';
+                    std::stringstream arg(s);
+                    
+                }
+            }
+            funct();
+            reset();
+        };
+
+        void reset() override {
+            for (auto& a : args) {
+                a->reset();
+            }
+        };
+
+        std::string what() override {
+            return "temp";
+        };
 };
 
 //function to get a command from cin
@@ -64,8 +127,8 @@ std::vector<std::string> getCommand() {
 }
 
 int main() {
-    std::unordered_map<std::string, command> commands;
-    commands["help"] = {"help", []() {std::cout << "help called" << std::endl;}};
+    std::unordered_map<std::string, iCommand> commands;
+    //commands["help"] = {"help", "desc", []() {std::cout << "help called" << std::endl;}};
 
     sysClear();
     std::cout << rang::fgB::blue << rang::style::bold << "Gabe's Todo List v0.5" << rang::fg::reset << rang::style::reset << std::endl;
@@ -84,8 +147,8 @@ int main() {
 
 
 
-/*
 
+/*
 
 //displays the initial menu upon opening the app
 void menu() {

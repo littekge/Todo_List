@@ -35,8 +35,6 @@ class SaveFile : Serial {
         void save();
         void saveAs(std::string fileName);
         void make(std::string filename);
-        void backup();
-        void restore();
         void close();
 
         //print buffer

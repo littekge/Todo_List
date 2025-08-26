@@ -88,22 +88,6 @@ void SaveFile::make(std::string fileName) {
     make.close();
 }
 
-//creates a backup of the current file
-void SaveFile::backup() {
-    saveAs(name + ".bak");
-}
-
-//restores the current file from its backup
-void SaveFile::restore() {
-    SaveFile backup(directory);
-    try {
-        backup.load(name + ".bak");
-    } catch (const std::runtime_error& e) {
-        throw std::runtime_error("backup does not exist in directory");
-    }
-    backup.saveAs(name);
-}
-
 //"closes" a file
 void SaveFile::close() {
     name = "";
