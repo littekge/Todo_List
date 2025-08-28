@@ -63,7 +63,6 @@ class ArgCommand : public iCommand {
             for (std::string s : inputArgs) {
                 if ((found = s.find("=")) != std::string::npos) {
                     s[found] = ' ';
-                    std::stringstream arg(s);
                     
                 }
             }
