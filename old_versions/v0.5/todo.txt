@@ -1,0 +1,12 @@
+todo:
+1. go through entire program and clean it up (correct ordering of methods, proper comments)
+2. begin to implement command based interface instead of list based interface
+    -makes it easier to navigate considering the increasing number of implemented commands
+
+command interpreting:
+1. user types command (remove mylist -f)
+2. interpreter parses command and arguments, then passes them to functions map
+    -command is passed as a key to lookup the associated function pointer
+    -arguments are validated against possible function arguments
+    -arguments are passed to the function
+3. function is called and executed

@@ -60,10 +60,12 @@ class ArgCommand : public iCommand {
         
         void run(std::vector<std::string> inputArgs) override {
             size_t found;
+            std::string data;
             for (std::string s : inputArgs) {
                 if ((found = s.find("=")) != std::string::npos) {
-                    s[found] = ' ';
-                    
+                    data = s.substr(found, std::string::npos);
+                } else {
+                    data = "";
                 }
             }
             funct();
