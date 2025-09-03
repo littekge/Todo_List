@@ -3,12 +3,43 @@ project(TodoList VERSION 0.5 DESCRIPTION "Todo list project" LANGUAGES CXX C)
 
 
 
+
+
+
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -static -static-libgcc -static-libstdc++")
 if(MINGW)
     add_executable(app app.cpp functions.cpp List.cpp SaveFile.cpp Task.cpp machine_windows.cpp)
 else()
     add_executable(app app.cpp functions.cpp List.cpp SaveFile.cpp Task.cpp machine_linux.cpp)
 endif()
+
+# fetching ftxui lib
+    include(FetchContent)
+    FetchContent_Declare(ftxui
+    GIT_REPOSITORY https://github.com/ArthurSonzogni/ftxui
+    GIT_TAG v6.1.9
+    )
+    FetchContent_MakeAvailable(ftxui)
+
+    target_link_libraries(app PRIVATE
+        # Chose a submodule
+        ftxui::component
+        ftxui::dom
+        ftxui::screen
+    )
+
+# fetching boost lib
+    set(BOOST_INCLUDE_LIBRARIES math filesystem system program_options)
+    set(BOOST_ENABLE_CMAKE ON)
+    FetchContent_Declare(boost 
+    GIT_REPOSITORY https://github.com/boostorg/boost
+    GIT_TAG boost-1.89.0
+    )
+    FetchContent_MakeAvailable(boost)
+
+    target_link_libraries(app PRIVATE
+        Boost::math
+    )
 
 set_target_properties(
     app
