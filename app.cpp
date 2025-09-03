@@ -2,9 +2,8 @@
 #include "List.h"
 #include "Task.h"
 #include "machine.h"
-#include <map>
-#include <functional>
-#include <sstream>
+#include <ftxui/dom/elements.hpp>
+#include <ftxui/screen/screen.hpp>
 /*
 interpreter wants to:
 1. split input into parsable args [DONE]
@@ -14,6 +13,13 @@ interpreter wants to:
     - run the command if arguments are valid
 */
 
+int main() {
+    auto Screen = ftxui::Screen::Create(ftxui::Dimension::Full(), ftxui::Dimension::Full());
+    return 0;
+}
+
+
+/*
 //base argument
 struct iArgument {
     bool enable;
@@ -146,10 +152,6 @@ int main() {
     }
 }
 
-
-
-
-/*
 
 //displays the initial menu upon opening the app
 void menu() {
