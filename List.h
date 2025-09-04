@@ -40,10 +40,6 @@ class List {
             reporter(tasks, 3);
             reporter(subLists, 4);
         }
-
-
-        //display method
-        friend std::ostream& operator<<(std::ostream& os, const List& List);
 };
 
 #endif

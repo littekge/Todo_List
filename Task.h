@@ -12,7 +12,6 @@
 #include <climits>
 #include <regex>
 #include "functions.h"
-#include "rang.hpp"
 
 class Task {
     public:
@@ -36,9 +35,6 @@ class Task {
             reporter(priority, 4);
             
         }
-
-        //display method
-        friend std::ostream& operator<<(std::ostream& os, const Task& t);
 };
 
 #endif

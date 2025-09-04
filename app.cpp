@@ -1,4 +1,3 @@
-#include "SaveFile.h"
 #include "List.h"
 #include "Task.h"
 #include "machine.h"
@@ -14,23 +13,34 @@ interpreter wants to:
     - run the command if arguments are valid
 */
 
-int main() {
-        auto screen = ftxui::Screen::Create(
-        ftxui::Dimension::Full(),   // Use full terminal width
-        ftxui::Dimension::Fixed(10) // Fixed height of 10 rows
+void buildScreen() {
+    using namespace ftxui;
+    Element document = hbox({
+        vbox({
+            text("display")
+        }) | border,
+        vbox({
+            hbox({
+                text("options")
+            }) | border,
+            hbox({
+                text("stuff")
+            }) | border
+        }) | border
+    }) | border;
+
+    auto screen = Screen::Create(
+        Dimension::Full(),
+        Dimension::Full()
     );
- 
-    // Access a specific pixel at (10, 5)
-    auto& pixel = screen.PixelAt(10, 5);
- 
-    // Set properties of the pixel.
-    pixel.character = U'X';
-    pixel.foreground_color = ftxui::Color::Red;
-    pixel.background_color = ftxui::Color::RGB(0, 255, 0);
-    pixel.bold = true; // Set bold style
-    screen.Print(); // Print the screen to the terminal
+
+    Render(screen, document);
+    screen.Print();
 }
 
+int main() {
+    buildScreen();
+}
 
 /*
 //base argument

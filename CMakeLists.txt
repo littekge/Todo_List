@@ -8,9 +8,9 @@ project(TodoList VERSION 0.5 DESCRIPTION "Todo list project" LANGUAGES CXX C)
 
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -static -static-libgcc -static-libstdc++")
 if(MINGW)
-    add_executable(app app.cpp functions.cpp List.cpp SaveFile.cpp Task.cpp machine_windows.cpp)
+    add_executable(app app.cpp functions.cpp List.cpp Task.cpp machine_windows.cpp)
 else()
-    add_executable(app app.cpp functions.cpp List.cpp SaveFile.cpp Task.cpp machine_linux.cpp)
+    add_executable(app app.cpp functions.cpp List.cpp Task.cpp machine_linux.cpp)
 endif()
 
 # fetching ftxui lib
@@ -29,7 +29,7 @@ endif()
     )
 
 # fetching boost lib
-    set(BOOST_INCLUDE_LIBRARIES math filesystem system program_options)
+    set(BOOST_INCLUDE_LIBRARIES serialization filesystem)
     set(BOOST_ENABLE_CMAKE ON)
     FetchContent_Declare(boost 
     GIT_REPOSITORY https://github.com/boostorg/boost
@@ -38,7 +38,8 @@ endif()
     FetchContent_MakeAvailable(boost)
 
     target_link_libraries(app PRIVATE
-        Boost::math
+        Boost::serialization
+        Boost::filesystem
     )
 
 set_target_properties(

@@ -63,7 +63,7 @@ void List::menu() {
 
 //displaying options for the List
 void List::displayOptions() {
-    std::cout << *this << std::endl;
+    
     std::cout << "select an option:" << std::endl;
     std::cout << "add (t)ask" << std::endl;
     std::cout << "add sub(l)ist" << std::endl;
@@ -122,10 +122,8 @@ void List::addTask() {
 void List::removeTask() {
     sysClear();
     int i = 1;
-    for (Task t : tasks) {
-        std::cout << i << ". " << t << std::endl;
-        i++;
-    }
+    
+    
     std::cout << "choose a task to remove: ";
     int index;
     while (true) {
@@ -257,50 +255,6 @@ void List::removeItem() {
     }
 }
 
-//overloading << operator to display the List
-std::ostream& operator<<(std::ostream& os, const List& l) {
-    os << rang::style::bold;
-    os << l.name << std::endl;
-    os << rang::style::reset;
-    os << l.description << std::endl;
-    if (l.tasks.size() != 0) {
-        os << rang::style::bold;
-        os << std::endl << "Tasks:" << std::endl;
-        os << rang::style::reset;
-        os << rang::style::underline;
-        os << std::setw(20) << std::left << "name";
-        os << std::setw(20) << std::left << "description";
-        os << std::setw(15) << std::left << "due date";
-        os << std::setw(15) << std::left << "priority";
-        os << rang::style::reset << std::endl;
-        for (Task i : l.tasks) {
-            os << i << std::endl;
-        }
-    } 
-    if (l.subLists.size() != 0) {
-        os << rang::style::bold;
-        os << std::endl << "Sublists:" << std::endl;
-        os << rang::style::reset;
-        os << rang::style::underline;
-        os << std::setw(20) << std::left << "name";
-        os << std::setw(50) << std::left << "description";
-        os << rang::style::reset << std::endl;
-        for (List f : l.subLists) {
-            if (f.name.size() > 16) {
-                os << std::setw (20) << std::left << f.name.substr(0,16) + "...";
-            } else {
-                os << std::setw (20) << std::left << f.name;
-            }
-            if (f.description.size() > 46) {
-                os << std::setw (50) << std::left << f.description.substr(0,46) + "...";
-            } else {
-                os << std::setw (50) << std::left << f.description;
-            }
-            os << std::endl;
-        }
-    }
-    return os;
-}
 
 
 
