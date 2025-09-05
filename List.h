@@ -2,7 +2,6 @@
 #define LIST
 
 #include "Task.h"
-#include "machine.h"
 #include "functions.h"
 #include <algorithm>
 

@@ -7,11 +7,8 @@ project(TodoList VERSION 0.5 DESCRIPTION "Todo list project" LANGUAGES CXX C)
 
 
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -static -static-libgcc -static-libstdc++")
-if(MINGW)
-    add_executable(app app.cpp functions.cpp List.cpp Task.cpp machine_windows.cpp)
-else()
-    add_executable(app app.cpp functions.cpp List.cpp Task.cpp machine_linux.cpp)
-endif()
+add_executable(app app.cpp functions.cpp List.cpp Task.cpp)
+
 
 # fetching ftxui lib
     include(FetchContent)

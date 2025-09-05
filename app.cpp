@@ -1,6 +1,5 @@
 #include "List.h"
 #include "Task.h"
-#include "machine.h"
 #include <ftxui/dom/elements.hpp>
 #include <ftxui/screen/screen.hpp>
 #include <ftxui/screen/color.hpp>
@@ -18,7 +17,7 @@ void buildScreen() {
     Element document = hbox({
         vbox({
             text("display")
-        }) | border,
+        }),
         vbox({
             hbox({
                 text("options")
@@ -26,7 +25,7 @@ void buildScreen() {
             hbox({
                 text("stuff")
             }) | border
-        }) | border
+        })
     }) | border;
 
     auto screen = Screen::Create(

@@ -20,7 +20,6 @@ List::List() {
 void List::menu() {
     char option;
     bool exit = false;
-    sysClear();
     displayOptions();
     while(exit == false) {
         try {
@@ -44,7 +43,6 @@ void List::menu() {
                 }
                 case 'e': {
                     exit = true;
-                    sysClear();
                     break;
                 }
                 default: {
@@ -58,7 +56,6 @@ void List::menu() {
         }
         displayOptions();
     }
-    sysClear();
 }
 
 //displaying options for the List
@@ -74,7 +71,7 @@ void List::displayOptions() {
 
 //adding a task to the vector of the current object
 void List::addTask() {
-    sysClear();
+    
     std::cout << "enter task name: ";
     std::string n;
     getline(std::cin, n);
@@ -115,12 +112,10 @@ void List::addTask() {
          p);
     tasks.push_back(newTask);
     exitPrompt("task successfully added, press enter to continue");
-    sysClear();
 }
 
 //removes a task from the List
 void List::removeTask() {
-    sysClear();
     int i = 1;
     
     
@@ -134,15 +129,12 @@ void List::removeTask() {
             } else if (index > tasks.size()) {
                 throw std::invalid_argument("invalid input: entered value exceeds array bounds");
             } else if (index == 0) {
-                sysClear();
                 return;
             } else if (confirmRemoval()) {
                 tasks.erase(tasks.begin() + index); 
                 exitPrompt("task successfully removed, press enter to continue");
-                sysClear();
                 return;
             } else {
-                sysClear();
                 return;
             }
         } catch (std::invalid_argument &e) {
@@ -154,7 +146,6 @@ void List::removeTask() {
 
 //adds a new sublist
 void List::addSubList() {
-    sysClear();
     std::cout << "enter list name: ";
     std::string n;
     getline(std::cin, n);
@@ -164,12 +155,10 @@ void List::addSubList() {
     List l(n, d);
     subLists.push_back(l);
     exitPrompt("sublist successfully added, press enter to continue");
-    sysClear();
 }
 
 //opens a selected List
 void List::openSubList() {
-    sysClear();
     int i = 1;
     for (List l : subLists) {
         std::cout << std::to_string(i) << ". " << l.name << std::endl;
@@ -185,7 +174,6 @@ void List::openSubList() {
             } else if (choice > subLists.size()) {
                 throw std::invalid_argument("invalid input: entered value exceeds array bounds");
             } else if (choice == 0) {
-                sysClear();
                 return;
             }
             subLists[(choice - 1)].menu();
@@ -199,7 +187,6 @@ void List::openSubList() {
 
 //removes a sublist
 void List::removeSublist() {
-    sysClear();
     int i = 1;
     for (List l : subLists) {
         std::cout << i << ". " << l.name << std::endl;
@@ -215,15 +202,12 @@ void List::removeSublist() {
             } else if (index > subLists.size()) {
                 throw std::invalid_argument("invalid input: entered value exceeds array bounds");
             } else if (index == 0) {
-                sysClear();
                 return;
             } else if (confirmRemoval()) {
                 subLists.erase(subLists.begin() + index); 
                 exitPrompt("sublist successfully removed, press enter to continue");
-                sysClear();
                 return;
             } else {
-                sysClear();
                 return;
             }
         } catch (std::invalid_argument &e) {
@@ -235,7 +219,6 @@ void List::removeSublist() {
 
 //lets the user choose to remove either a task or sublist
 void List::removeItem() {
-    sysClear();
     std::cout << "remove (t)ask or (s)ublist?" << std::endl;
     char option;
     while (true) {
@@ -246,7 +229,6 @@ void List::removeItem() {
                 case 's': removeSublist(); break;
                 default: throw std::invalid_argument("invalid input: please type a single valid character");
             }
-            sysClear();
             return;
         } catch (std::invalid_argument &e) {
             std::cout << e.what() << std::endl;
