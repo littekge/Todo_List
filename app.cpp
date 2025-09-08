@@ -1,6 +1,5 @@
 #include "List.h"
 #include "Task.h"
-#include <ftxui/dom/elements.hpp>
 #include <ftxui/screen/screen.hpp>
 #include <ftxui/screen/color.hpp>
 #include "ftxui/component/captured_mouse.hpp"  // for ftxui
@@ -8,7 +7,7 @@
 #include "ftxui/component/component_base.hpp"      // for ComponentBase
 #include "ftxui/component/screen_interactive.hpp"  // for ScreenInteractive
 #include "ftxui/dom/elements.hpp"  // for separator, gauge, text, Element, operator|, vbox, border
- 
+
 /*
 interpreter wants to:
 1. split input into parsable args [DONE]
@@ -21,50 +20,7 @@ interpreter wants to:
 void buildScreen() {
     using namespace ftxui;
 
-
-    //dropdown
-    std::vector<std::string> entries = {"test", "test2"};
-    int selected = 0;
-    auto dd = Dropdown(&entries, &selected) | flex;
-
-    auto dropdown_renderer = Renderer(dd, [&] {
-        switch (selected) {
-            case 0: {
-                
-                break;
-            }
-            case 1: {
-                break;
-            }
-            default: {
-                break;
-            }
-        }
-    });
-    
-    //top level components
-    auto components = Container::Vertical({dd});
-    
-
-    auto renderer = Renderer(components, [&] {
-        return hbox({
-            vbox({
-                text("display")
-            }) | flex,
-            vbox({
-                vbox({
-                    text("options"),
-                    dd->Render()
-                }) | border | flex,
-                hbox({
-                    text("stuff")
-                }) | border | flex
-            }) | flex
-        }) | border | flex;
-    });
-    
-    auto screen = ScreenInteractive::Fullscreen();
-    screen.Loop(renderer);
+    auto components = Container::Vertical({});
 }
 
 int main() {
