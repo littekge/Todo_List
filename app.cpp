@@ -20,7 +20,21 @@ interpreter wants to:
 void buildScreen() {
     using namespace ftxui;
 
-    auto components = Container::Vertical({});
+    std::string command;
+    Component input_command = Input(&command, "Enter Command");
+    auto components = Container::Vertical({input_command});
+    
+    
+
+    auto render = Renderer(components, [&] {
+        return vbox({
+            text(command),
+            input_command->Render()
+        });
+    });
+
+    auto screen = ScreenInteractive::TerminalOutput();
+    screen.Loop(render);
 }
 
 int main() {
