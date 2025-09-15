@@ -17,42 +17,46 @@ interpreter wants to:
     - run the command if arguments are valid
 */
 
-void buildScreen() {
+void buildScreen(std::string& dispText, std::string& command) {
     using namespace ftxui;
 
-    std::string command;
-    Component input_command = Input(&command, "Enter Command");
+    
+    //defining input command
+    Component input_command = Input(command, "Enter Command");
     auto components = Container::Vertical({input_command});
-    
-    
 
     auto render = Renderer(components, [&] {
         return vbox({
-            text(command),
-            input_command->Render()
+            text(dispText) | border | flex,
+            input_command->Render() | border
         });
     });
 
-    auto screen = ScreenInteractive::TerminalOutput();
+    auto screen = ScreenInteractive::Fullscreen();
     screen.Loop(render);
 }
 
-int main() {
-    buildScreen();
-}
-
-/*
 //base argument
 struct iArgument {
+    std::string flag;
     bool enable;
     virtual void reset();
 };
 
 //argument with data
-template <typename T> struct Argument : public iArgument {
-    T data;
+struct tArgument : public iArgument {
+    std::string data;
     void reset() override {
-        data = T();
+        data = "";
+        enable = false;
+    };
+};
+
+struct fArgument : public iArgument {
+    fArgument(std::string f) {
+        flag = f;
+    }
+    void reset() override {
         enable = false;
     };
 };
@@ -73,6 +77,7 @@ class iCommand {
         virtual std::string what() = 0;
 };
 
+
 //command class with arguments
 class ArgCommand : public iCommand {
     protected:
@@ -87,15 +92,6 @@ class ArgCommand : public iCommand {
         };
         
         void run(std::vector<std::string> inputArgs) override {
-            size_t found;
-            std::string data;
-            for (std::string s : inputArgs) {
-                if ((found = s.find("=")) != std::string::npos) {
-                    data = s.substr(found, std::string::npos);
-                } else {
-                    data = "";
-                }
-            }
             funct();
             reset();
         };
@@ -156,25 +152,29 @@ std::vector<std::string> getCommand() {
 }
 
 int main() {
-    std::unordered_map<std::string, iCommand> commands;
-    //commands["help"] = {"help", "desc", []() {std::cout << "help called" << std::endl;}};
+    std::unordered_map<std::string, std::unique_ptr<iCommand>> commands;
+    commands["help"] = std::make_unique<ArgCommand>("help", "desc", []() {std::cout << "help called" << std::endl;}, 
+                    {std::make_unique<fArgument>("-t"), std::make_unique<fArgument>("-f")});
 
-    sysClear();
-    std::cout << rang::fgB::blue << rang::style::bold << "Gabe's Todo List v0.5" << rang::fg::reset << rang::style::reset << std::endl;
-    std::cout << "enter a command or type \"help\"" << std::endl;
+    //display code
+    std::string input;
+    std::string display = "my display text";
+    buildScreen(display, input);
+    
+
     while (true) {
         std::cout << "$ ";
         std::vector<std::string> inputs = getCommand();
-        for (std::string s : inputs) {
-            std::cout << s << "76" << std::endl;
-        }
-        if (commands.count(inputs[0]) == 1) {
-            commands.at(inputs[0]).run();
+        std::string command = inputs[0];
+        std::vector<std::string> args(inputs.begin() + 1, inputs.end()); 
+
+        if (commands.count(command) == 1) {
+            commands.at(command)->run(args);
         }
     }
 }
 
-
+/*
 //displays the initial menu upon opening the app
 void menu() {
     std::cout << rang::fgB::blue << rang::style::bold << "Gabe's Todo List v0.5" << rang::fg::reset << rang::style::reset << std::endl;
