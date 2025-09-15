@@ -154,7 +154,7 @@ std::vector<std::string> getCommand() {
 int main() {
     std::unordered_map<std::string, std::unique_ptr<iCommand>> commands;
     commands["help"] = std::make_unique<ArgCommand>("help", "desc", []() {std::cout << "help called" << std::endl;}, 
-                    {std::make_unique<fArgument>("-t"), std::make_unique<fArgument>("-f")});
+                    std::vector<std::unique_ptr<i>> v(std::make_unique<fArgument>("-t"), std::make_unique<fArgument>("-f")}));
 
     //display code
     std::string input;
