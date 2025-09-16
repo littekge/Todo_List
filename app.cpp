@@ -38,7 +38,7 @@ void buildScreen(std::string& dispText, std::string& command) {
 
 //base argument
 struct iArgument {
-    std::string flag;
+    std::string name;
     bool enable;
     virtual void reset();
 };
@@ -49,26 +49,27 @@ struct tArgument : public iArgument {
     void reset() override {
         data = "";
         enable = false;
-    };
+    }
 };
 
 struct fArgument : public iArgument {
-    fArgument(std::string f) {
-        flag = f;
+    fArgument(std::string n) {
+        name = n;
     }
     void reset() override {
         enable = false;
-    };
+    }
 };
 
 //base command class
 class iCommand {
-    protected:
+    public:
         //name, description, and function that serves as the actual exectution of the command
         std::string name;
         std::string description;
         std::function<void(void)> funct;
-    public:
+        std::unordered_map<std::string, std::unique_ptr<iArgument>> args;
+    
         //wrapper function that runs the command
         virtual void run(std::vector<std::string> inputArgs) = 0;
         //function that resets the command to it's base state (resetting args to base)
@@ -80,31 +81,29 @@ class iCommand {
 
 //command class with arguments
 class ArgCommand : public iCommand {
-    protected:
-        std::vector<std::unique_ptr<iArgument>> args;
     public:
         //constructor
-        ArgCommand(std::string n, std::string d, std::function<void(void)> f, std::vector<std::unique_ptr<iArgument>> a) {
+        ArgCommand(std::string n, std::string d, std::function<void(void)> f, std::unordered_map<std::string, std::unique_ptr<iArgument>> a) {
             name = n;
             description = d;
             funct = f;
             args = a;
-        };
+        }
         
         void run(std::vector<std::string> inputArgs) override {
             funct();
             reset();
-        };
+        }
 
         void reset() override {
             for (auto& a : args) {
-                a->reset();
+                a.second->reset();
             }
-        };
+        }
 
         std::string what() override {
             return "temp";
-        };
+        }
 };
 
 //function to get a command from cin
@@ -153,8 +152,26 @@ std::vector<std::string> getCommand() {
 
 int main() {
     std::unordered_map<std::string, std::unique_ptr<iCommand>> commands;
-    commands["help"] = std::make_unique<ArgCommand>("help", "desc", []() {std::cout << "help called" << std::endl;}, 
-                    std::vector<std::unique_ptr<i>> v(std::make_unique<fArgument>("-t"), std::make_unique<fArgument>("-f")}));
+    commands["help"] = std::make_unique<ArgCommand>(
+        "help", 
+        "desc", 
+        [&]() {
+            std::cout << "help called" << std::endl;
+            if (commands["help"]->args["-t"]->enable) {
+                std::cout << "with arg" << std::endl;
+            }
+        }, 
+        std::unordered_map<std::string, std::unique_ptr<iArgument>> {
+            {
+                "-t",
+                std::make_unique<fArgument> (
+                "-t"
+            )
+            }
+            
+        }
+    );
+                
 
     //display code
     std::string input;
