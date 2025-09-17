@@ -40,7 +40,7 @@ void buildScreen(std::string& dispText, std::string& command) {
 struct iArgument {
     std::string name;
     bool enable;
-    virtual void reset();
+    virtual void reset() = 0;
 };
 
 //argument with data
@@ -68,7 +68,7 @@ class iCommand {
         std::string name;
         std::string description;
         std::function<void(void)> funct;
-        std::unordered_map<std::string, std::unique_ptr<iArgument>> args;
+        std::unordered_map<std::string, std::shared_ptr<iArgument>> args;
     
         //wrapper function that runs the command
         virtual void run(std::vector<std::string> inputArgs) = 0;
@@ -83,7 +83,7 @@ class iCommand {
 class ArgCommand : public iCommand {
     public:
         //constructor
-        ArgCommand(std::string n, std::string d, std::function<void(void)> f, std::unordered_map<std::string, std::unique_ptr<iArgument>> a) {
+        ArgCommand(std::string n, std::string d, std::function<void(void)> f, std::unordered_map<std::string, std::shared_ptr<iArgument>> a) {
             name = n;
             description = d;
             funct = f;
@@ -91,6 +91,11 @@ class ArgCommand : public iCommand {
         }
         
         void run(std::vector<std::string> inputArgs) override {
+            for (std::string s : inputArgs) {
+                if (args.count(s) == 1) {
+                    args[s]->enable = true;
+                }
+            }
             funct();
             reset();
         }
@@ -161,12 +166,11 @@ int main() {
                 std::cout << "with arg" << std::endl;
             }
         }, 
-        std::unordered_map<std::string, std::unique_ptr<iArgument>> {
+        std::unordered_map<std::string, std::shared_ptr<iArgument>> {
             {
-                "-t",
-                std::make_unique<fArgument> (
-                "-t"
-            )
+                "-t", std::make_shared<fArgument> (
+                    "-t"
+                )
             }
             
         }
