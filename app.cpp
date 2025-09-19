@@ -37,76 +37,82 @@ void buildScreen(std::string& dispText, std::string& command) {
 }
 
 //base argument
-struct iArgument {
-    std::string name;
-    bool enable;
-    virtual void reset() = 0;
-};
-
-//argument with data
-struct tArgument : public iArgument {
-    std::string data;
-    void reset() override {
-        data = "";
-        enable = false;
-    }
-};
-
-struct fArgument : public iArgument {
-    fArgument(std::string n) {
-        name = n;
-    }
-    void reset() override {
-        enable = false;
-    }
-};
-
-//base command class
-class iCommand {
+class Argument {
+    private:
+        bool needsData_;
     public:
-        //name, description, and function that serves as the actual exectution of the command
         std::string name;
-        std::string description;
-        std::function<void(void)> funct;
-        std::unordered_map<std::string, std::shared_ptr<iArgument>> args;
-    
-        //wrapper function that runs the command
-        virtual void run(std::vector<std::string> inputArgs) = 0;
-        //function that resets the command to it's base state (resetting args to base)
-        virtual void reset() = 0;
-        //function that returns a standardized description of the command
-        virtual std::string what() = 0;
+        bool enable;
+        std::string data;
+
+        Argument() {
+            name = "";
+            enable = false;
+            data = "";
+        }
+
+        Argument(std::string n, bool nd) {
+            name = n;
+            needsData_ = nd;
+            enable = false;
+            data = "";
+        }
+
+        bool needsData() { return needsData_; }
+        
+        void reset() {
+            enable = false;
+            data = "";
+        }
 };
+
 
 
 //command class with arguments
-class ArgCommand : public iCommand {
+class Command {
     public:
+        std::string name;
+        std::string description;
+        std::function<void(void)> funct; 
+        std::unordered_map<std::string, Argument> args;
+
+        Command() {
+            name = "";
+            description = "";
+            funct = nullptr;
+            args = {};
+        }
+        
+
         //constructor
-        ArgCommand(std::string n, std::string d, std::function<void(void)> f, std::unordered_map<std::string, std::shared_ptr<iArgument>> a) {
+        Command(std::string n, std::string d, std::function<void(void)> f, std::unordered_map<std::string, Argument> a) {
             name = n;
             description = d;
             funct = f;
             args = a;
         }
         
-        void run(std::vector<std::string> inputArgs) override {
-            for (std::string s : inputArgs) {
-                if (args.count(s) == 1) {
-                    args[s]->enable = true;
+        void run(std::vector<std::string> inputArgs) {
+            for (auto it = inputArgs.begin(); it != inputArgs.end();  ++it) {
+                if (args.count(*it) == 1) {
+                    args[*it].enable = true;
+                    if (args[*it].needsData() && (it + 1) != inputArgs.end()) {
+                        args[*it].data = *(it+1);
+                        it++;
+                    }
                 }
             }
             funct();
             reset();
         }
 
-        void reset() override {
+        void reset() {
             for (auto& a : args) {
-                a.second->reset();
+                a.second.reset();
             }
         }
 
-        std::string what() override {
+        std::string what() {
             return "temp";
         }
 };
@@ -156,23 +162,31 @@ std::vector<std::string> getCommand() {
 }
 
 int main() {
-    std::unordered_map<std::string, std::unique_ptr<iCommand>> commands;
-    commands["help"] = std::make_unique<ArgCommand>(
+    std::unordered_map<std::string, Command> commands;
+    commands["help"] = Command(
         "help", 
         "desc", 
         [&]() {
             std::cout << "help called" << std::endl;
-            if (commands["help"]->args["-t"]->enable) {
+            if (commands["help"].args["-t"].enable) {
                 std::cout << "with arg" << std::endl;
             }
+            if (commands["help"].args["-f"].enable) {
+                std::cout << "with -f = " << commands["help"].args["-f"].data << std::endl;
+            }
         }, 
-        std::unordered_map<std::string, std::shared_ptr<iArgument>> {
-            {
-                "-t", std::make_shared<fArgument> (
-                    "-t"
+        std::unordered_map<std::string, Argument> {
+            { "-t", Argument(
+                    "-t",
+                    false
+                )
+            },
+
+            {"-f", Argument(
+                    "-f",
+                    true
                 )
             }
-            
         }
     );
                 
@@ -180,7 +194,7 @@ int main() {
     //display code
     std::string input;
     std::string display = "my display text";
-    buildScreen(display, input);
+    //buildScreen(display, input);
     
 
     while (true) {
@@ -190,7 +204,7 @@ int main() {
         std::vector<std::string> args(inputs.begin() + 1, inputs.end()); 
 
         if (commands.count(command) == 1) {
-            commands.at(command)->run(args);
+            commands.at(command).run(args);
         }
     }
 }
