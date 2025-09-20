@@ -17,24 +17,52 @@ interpreter wants to:
     - run the command if arguments are valid
 */
 
-void buildScreen(std::string& dispText, std::string& command) {
-    using namespace ftxui;
 
-    
-    //defining input command
-    Component input_command = Input(command, "Enter Command");
-    auto components = Container::Vertical({input_command});
 
-    auto render = Renderer(components, [&] {
-        return vbox({
-            text(dispText) | border | flex,
-            input_command->Render() | border
-        });
-    });
 
-    auto screen = ScreenInteractive::Fullscreen();
-    screen.Loop(render);
-}
+//parses input from the command line
+struct InputParser {
+    bool success = false;
+    std::vector<std::string> parseInput(std::string line) {
+        //variables
+        std::vector<std::string> result;
+        bool quoted = false;
+        std::string word;
+        
+        //iterating over each character
+        for (size_t i = 0; i < line.size(); i++) {
+            //if unquoted and a space is found, add next word to final result
+            if ((line[i] == ' ' || line[i] == '\t') && !quoted) {
+                //check if word has characters before adding
+                if (!word.empty()) {
+                    result.push_back(word);
+                    word.clear();
+                }
+            //else if a quote is detected set/unset the quoted flag
+            } else if (line[i] == '\"') {
+                quoted = !quoted;
+            //otherwise a regular character is detected and is added to the current word
+            } else {
+                word.push_back(line[i]);
+            }
+        }
+        //if the quoted flag is true, more input is needed until an end quote is reached, success = false
+        if (quoted) {
+            success = false;
+            return {};
+        //if quoted flag is false add the last word and break
+        } else {
+            if (!word.empty()) {
+                result.push_back(word);
+                word.clear();
+            }
+            success = true;
+        }
+        return result;
+    }
+};
+
+
 
 //base argument
 class Argument {
@@ -46,6 +74,7 @@ class Argument {
         std::string data;
 
         Argument() {
+            needsData_ = false;
             name = "";
             enable = false;
             data = "";
@@ -66,8 +95,6 @@ class Argument {
         }
 };
 
-
-
 //command class with arguments
 class Command {
     public:
@@ -83,7 +110,6 @@ class Command {
             args = {};
         }
         
-
         //constructor
         Command(std::string n, std::string d, std::function<void(void)> f, std::unordered_map<std::string, Argument> a) {
             name = n;
@@ -117,6 +143,92 @@ class Command {
         }
 };
 
+
+//global variables
+//out stream
+std::stringstream out;
+//commands
+std::unordered_map<std::string, Command> commands = {
+    {"help", Command(
+        "help", 
+        "desc", 
+        []() {
+            out << "help called" << std::endl;
+            if (commands["help"].args["-t"].enable) {
+                out << "with arg" << std::endl;
+            }
+            if (commands["help"].args["-f"].enable) {
+                out << "with -f = " << commands["help"].args["-f"].data << std::endl;
+            }
+        }, 
+        std::unordered_map<std::string, Argument> {
+            { "-t", Argument(
+                    "-t",
+                    false
+                )
+            },
+
+            {"-f", Argument(
+                    "-f",
+                    true
+                )
+            }
+        }
+    )}
+};
+
+
+int main() {
+    using namespace ftxui;
+
+    //variables
+    std::string command;
+    std::string dispText;
+
+    //defining input command
+    Component inputCommand = Input(&command, "Enter Command");
+    auto components = Container::Vertical({inputCommand});
+
+    //rendering components
+    auto render = Renderer(components, [&] {
+        return vbox({
+            text(dispText) | border | flex,
+            inputCommand->Render() | border
+        });
+    });
+    
+    //processing input from input_command
+    InputParser in;
+    std::vector<std::string> parsedCommand;
+    render |= CatchEvent([&](Event event) {
+        dispText.clear();
+        dispText = out.str();
+        out.clear();
+        //catches when enter is pressed
+        if (event == Event::Character("\n")) {
+            //attempts to parse command
+            parsedCommand = in.parseInput(command);
+            //if parse is success run the command
+            if (in.success) {
+                command.clear();
+                std::string keyword = parsedCommand[0];
+                std::vector<std::string> args(parsedCommand.begin() + 1, parsedCommand.end());
+                if (commands.count(keyword) == 1) {
+                    commands.at(keyword).run(args);
+                }
+                return true;
+            }
+            //otherwise return false
+            return false;
+        }
+        return false;
+    });
+
+    auto screen = ScreenInteractive::Fullscreen();
+    screen.Loop(render);
+}
+
+/*
 //function to get a command from cin
 std::vector<std::string> getCommand() {
     //variables
@@ -160,54 +272,7 @@ std::vector<std::string> getCommand() {
     }
     return result;
 }
-
-int main() {
-    std::unordered_map<std::string, Command> commands;
-    commands["help"] = Command(
-        "help", 
-        "desc", 
-        [&]() {
-            std::cout << "help called" << std::endl;
-            if (commands["help"].args["-t"].enable) {
-                std::cout << "with arg" << std::endl;
-            }
-            if (commands["help"].args["-f"].enable) {
-                std::cout << "with -f = " << commands["help"].args["-f"].data << std::endl;
-            }
-        }, 
-        std::unordered_map<std::string, Argument> {
-            { "-t", Argument(
-                    "-t",
-                    false
-                )
-            },
-
-            {"-f", Argument(
-                    "-f",
-                    true
-                )
-            }
-        }
-    );
-                
-
-    //display code
-    std::string input;
-    std::string display = "my display text";
-    //buildScreen(display, input);
-    
-
-    while (true) {
-        std::cout << "$ ";
-        std::vector<std::string> inputs = getCommand();
-        std::string command = inputs[0];
-        std::vector<std::string> args(inputs.begin() + 1, inputs.end()); 
-
-        if (commands.count(command) == 1) {
-            commands.at(command).run(args);
-        }
-    }
-}
+*/
 
 /*
 //displays the initial menu upon opening the app
