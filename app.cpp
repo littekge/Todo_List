@@ -8,17 +8,6 @@
 #include "ftxui/component/screen_interactive.hpp"  // for ScreenInteractive
 #include "ftxui/dom/elements.hpp"  // for separator, gauge, text, Element, operator|, vbox, border
 
-/*
-interpreter wants to:
-1. split input into parsable args [DONE]
-2. check and reference command
-3. loop through the commands arguments and match valid arguments with data
-    - return an error if there is an invalid argument
-    - run the command if arguments are valid
-*/
-
-
-
 
 //parses input from the command line
 struct InputParser {
@@ -87,7 +76,9 @@ class Argument {
             data = "";
         }
 
-        bool needsData() { return needsData_; }
+        bool needsData() { 
+            return needsData_; 
+        }
         
         void reset() {
             enable = false;
@@ -174,6 +165,15 @@ std::unordered_map<std::string, Command> commands = {
                 )
             }
         }
+    )},
+    {"exit", Command(
+        "exit", 
+        "desc", 
+        []() {
+            std::exit(0);
+        }, 
+        std::unordered_map<std::string, Argument> {
+        }
     )}
 };
 
@@ -196,16 +196,20 @@ int main() {
             inputCommand->Render() | border
         });
     });
-    
+    auto screen = ScreenInteractive::Fullscreen();
     //processing input from input_command
-    InputParser in;
-    std::vector<std::string> parsedCommand;
     render |= CatchEvent([&](Event event) {
-        dispText.clear();
-        dispText = out.str();
-        out.clear();
+        if (out.str() != "") {
+            dispText.clear();
+            dispText = out.str();
+            out.str("");
+            out.clear();
+        }
+        
         //catches when enter is pressed
         if (event == Event::Character("\n")) {
+            InputParser in;
+            std::vector<std::string> parsedCommand;
             //attempts to parse command
             parsedCommand = in.parseInput(command);
             //if parse is success run the command
@@ -216,6 +220,7 @@ int main() {
                 if (commands.count(keyword) == 1) {
                     commands.at(keyword).run(args);
                 }
+                screen.PostEvent(ftxui::Event::Custom); 
                 return true;
             }
             //otherwise return false
@@ -224,7 +229,7 @@ int main() {
         return false;
     });
 
-    auto screen = ScreenInteractive::Fullscreen();
+    
     screen.Loop(render);
 }
 
