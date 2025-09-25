@@ -1,5 +1,4 @@
-#include "List.h"
-#include "Task.h"
+
 #include <ftxui/screen/screen.hpp>
 #include <ftxui/screen/color.hpp>
 #include "ftxui/component/captured_mouse.hpp"  // for ftxui
@@ -62,12 +61,7 @@ class Argument {
         bool enable;
         std::string data;
 
-        Argument() {
-            needsData_ = false;
-            name = "";
-            enable = false;
-            data = "";
-        }
+        Argument() = default;
 
         Argument(std::string n, bool nd) {
             name = n;
@@ -94,12 +88,7 @@ class Command {
         std::function<void(void)> funct; 
         std::unordered_map<std::string, Argument> args;
 
-        Command() {
-            name = "";
-            description = "";
-            funct = nullptr;
-            args = {};
-        }
+        Command() = default;
         
         //constructor
         Command(std::string n, std::string d, std::function<void(void)> f, std::unordered_map<std::string, Argument> a) {
@@ -130,7 +119,7 @@ class Command {
         }
 
         std::string what() {
-            return "temp";
+            return "usage:\n" + name + "\n" + description + "";
         }
 };
 
@@ -192,7 +181,7 @@ int main() {
     //rendering components
     auto render = Renderer(components, [&] {
         return vbox({
-            text(dispText) | border | flex,
+            paragraph(dispText) | border | flex,
             inputCommand->Render() | border
         });
     });
