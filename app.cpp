@@ -6,7 +6,7 @@
 #include "ftxui/component/component_base.hpp"      // for ComponentBase
 #include "ftxui/component/screen_interactive.hpp"  // for ScreenInteractive
 #include "ftxui/dom/elements.hpp"  // for separator, gauge, text, Element, operator|, vbox, border
-
+#include "command.h"
 
 //parses input from the command line
 struct InputParser {
@@ -50,8 +50,106 @@ struct InputParser {
     }
 };
 
+//global variables
 
 
+
+int main() {
+    //out stream
+    std::stringstream out;
+    //commands
+    std::unordered_map<std::string, std::unique_ptr<iCommand>> commands;
+    commands.insert({"help", std::make_unique<Command>(
+            "help", 
+            "desc", 
+            [&]() {
+                out << "help called" << std::endl;
+                if (commands["help"]->args["-t"]->enable) {
+                    out << "with arg" << std::endl;
+                }
+                if (commands["help"]->args["-f"]->enable) {
+                    out << "with -f = " << commands["help"]->args["-f"]->data << std::endl;
+                }
+            }, 
+            std::unordered_map<std::string, std::shared_ptr<iArgument>> {
+                { "-t", std::make_shared<Argument>(
+                        "-t",
+                        false
+                    )
+                },
+
+                {"-f", std::make_shared<Argument>(
+                        "-f",
+                        true
+                    )
+                }
+            }
+        )});
+    commands.insert({"exit", std::make_unique<Command>(
+            "exit", 
+            "desc", 
+            [&]() {
+                std::exit(0);
+            }, 
+            std::unordered_map<std::string, std::shared_ptr<iArgument>> {
+            }
+        )});
+    
+    using namespace ftxui;
+
+    //variables
+    std::string command;
+    std::string dispText;
+
+    //defining input command
+    Component inputCommand = Input(&command, "Enter Command");
+    auto components = Container::Vertical({inputCommand});
+
+    //rendering components
+    auto render = Renderer(components, [&] {
+        return vbox({
+            paragraph(dispText) | border | flex,
+            inputCommand->Render() | border
+        });
+    });
+    auto screen = ScreenInteractive::Fullscreen();
+    //processing input from input_command
+    render |= CatchEvent([&](Event event) {
+        if (out.str() != "") {
+            dispText.clear();
+            dispText = out.str();
+            out.str("");
+            out.clear();
+        }
+        
+        //catches when enter is pressed
+        if (event == Event::Character("\n")) {
+            InputParser in;
+            std::vector<std::string> parsedCommand;
+            //attempts to parse command
+            parsedCommand = in.parseInput(command);
+            //if parse is success run the command
+            if (in.success) {
+                command.clear();
+                std::string keyword = parsedCommand[0];
+                std::vector<std::string> args(parsedCommand.begin() + 1, parsedCommand.end());
+                if (commands.count(keyword) == 1) {
+                    commands.at(keyword)->run(args);
+                }
+                screen.PostEvent(ftxui::Event::Custom); 
+                return true;
+            }
+            //otherwise return false
+            return false;
+        }
+        return false;
+    });
+
+    
+    screen.Loop(render);
+}
+
+/*
 //base argument
 class Argument {
     private:
@@ -123,104 +221,11 @@ class Command {
         }
 };
 
-
-//global variables
-//out stream
-std::stringstream out;
-//commands
-std::unordered_map<std::string, Command> commands = {
-    {"help", Command(
-        "help", 
-        "desc", 
-        []() {
-            out << "help called" << std::endl;
-            if (commands["help"].args["-t"].enable) {
-                out << "with arg" << std::endl;
-            }
-            if (commands["help"].args["-f"].enable) {
-                out << "with -f = " << commands["help"].args["-f"].data << std::endl;
-            }
-        }, 
-        std::unordered_map<std::string, Argument> {
-            { "-t", Argument(
-                    "-t",
-                    false
-                )
-            },
-
-            {"-f", Argument(
-                    "-f",
-                    true
-                )
-            }
-        }
-    )},
-    {"exit", Command(
-        "exit", 
-        "desc", 
-        []() {
-            std::exit(0);
-        }, 
-        std::unordered_map<std::string, Argument> {
-        }
-    )}
-};
+*/
 
 
-int main() {
-    using namespace ftxui;
 
-    //variables
-    std::string command;
-    std::string dispText;
 
-    //defining input command
-    Component inputCommand = Input(&command, "Enter Command");
-    auto components = Container::Vertical({inputCommand});
-
-    //rendering components
-    auto render = Renderer(components, [&] {
-        return vbox({
-            paragraph(dispText) | border | flex,
-            inputCommand->Render() | border
-        });
-    });
-    auto screen = ScreenInteractive::Fullscreen();
-    //processing input from input_command
-    render |= CatchEvent([&](Event event) {
-        if (out.str() != "") {
-            dispText.clear();
-            dispText = out.str();
-            out.str("");
-            out.clear();
-        }
-        
-        //catches when enter is pressed
-        if (event == Event::Character("\n")) {
-            InputParser in;
-            std::vector<std::string> parsedCommand;
-            //attempts to parse command
-            parsedCommand = in.parseInput(command);
-            //if parse is success run the command
-            if (in.success) {
-                command.clear();
-                std::string keyword = parsedCommand[0];
-                std::vector<std::string> args(parsedCommand.begin() + 1, parsedCommand.end());
-                if (commands.count(keyword) == 1) {
-                    commands.at(keyword).run(args);
-                }
-                screen.PostEvent(ftxui::Event::Custom); 
-                return true;
-            }
-            //otherwise return false
-            return false;
-        }
-        return false;
-    });
-
-    
-    screen.Loop(render);
-}
 
 /*
 //function to get a command from cin

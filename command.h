@@ -18,10 +18,11 @@ class iArgument {
 };
 
 class Argument : public iArgument {
-    Argument();
-    Argument(std::string n, bool nd);
-    void reset() override;
-    bool needsData() override;
+    public:
+        Argument();
+        Argument(std::string n, bool nd);
+        void reset() override;
+        bool needsData() override;
 };
 
 
@@ -32,16 +33,16 @@ class iCommand {
         std::string name;
         std::string description;
         std::function<void(void)> funct; 
-        std::unordered_map<std::string, std::unique_ptr<iArgument>> args;
+        std::unordered_map<std::string, std::shared_ptr<iArgument>> args;
         virtual void run(std::vector<std::string> inputArgs) = 0;
         virtual void reset() = 0;
         virtual std::string what() = 0;
 };
 
-class Command : iCommand {
+class Command : public iCommand {
     public:
         Command();
-        Command(std::string n, std::string d, std::function<void(void)> f, std::unordered_map<std::string, std::unique_ptr<iArgument>> a);
+        Command(std::string n, std::string d, std::function<void(void)> f, std::unordered_map<std::string, std::shared_ptr<iArgument>> a);
 
         void run(std::vector<std::string> inputArgs) override;
         void reset() override;
