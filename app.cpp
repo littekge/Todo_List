@@ -60,40 +60,26 @@ int main() {
     //commands
     std::unordered_map<std::string, std::unique_ptr<iCommand>> commands;
     commands.insert({"help", std::make_unique<Command>(
-            "help", 
-            "desc", 
-            [&]() {
-                out << "help called" << std::endl;
-                if (commands["help"]->args["-t"]->enable) {
-                    out << "with arg" << std::endl;
-                }
-                if (commands["help"]->args["-f"]->enable) {
-                    out << "with -f = " << commands["help"]->args["-f"]->data << std::endl;
-                }
-            }, 
-            std::unordered_map<std::string, std::shared_ptr<iArgument>> {
-                { "-t", std::make_shared<Argument>(
-                        "-t",
-                        false
-                    )
-                },
-
-                {"-f", std::make_shared<Argument>(
-                        "-f",
-                        true
-                    )
-                }
+        "help", 
+        "desc", 
+        [&]() {
+            out << "help called" << std::endl;
+            if (commands["help"]->args["-t"]->enable) {
+                out << "with arg" << std::endl;
             }
-        )});
-    commands.insert({"exit", std::make_unique<Command>(
-            "exit", 
-            "desc", 
-            [&]() {
-                std::exit(0);
-            }, 
-            std::unordered_map<std::string, std::shared_ptr<iArgument>> {
+            if (commands["help"]->args["-f"]->enable) {
+                out << "with -f = " << commands["help"]->args["-f"]->data << std::endl;
             }
-        )});
+        }
+    )});
+    commands["help"]->args.insert({"-t", std::make_shared<Argument>(
+        "-t",
+        false
+    )});
+    commands["help"]->args.insert({"-f", std::make_shared<Argument>(
+        "-f",
+        true
+    )});
     
     using namespace ftxui;
 
