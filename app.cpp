@@ -50,10 +50,6 @@ struct InputParser {
     }
 };
 
-//global variables
-
-
-
 int main() {
     //out stream
     std::stringstream out;
