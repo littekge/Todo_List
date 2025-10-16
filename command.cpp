@@ -29,8 +29,8 @@ Command::Command(std::string n, std::string d, std::function<void(void)> f) {
     name = n;
     description = d;
     funct = f;
-    std::unordered_map<std::string, std::shared_ptr<iArgument>> a;
-    args = a;
+    std::unordered_map<std::string, std::unique_ptr<iArgument>> a;
+    args = std::move(a);
 }
 
 void Command::run(std::vector<std::string> inputArgs) {
@@ -49,7 +49,7 @@ void Command::run(std::vector<std::string> inputArgs) {
 
 void Command::reset() {
     for (auto& a : args) {
-        a.second->reset();
+        if (a.second) a.second->reset();
     }
 }
 

@@ -72,11 +72,11 @@ int main() {
             }
         }
     )});
-    commands["help"]->args.insert({"-t", std::make_shared<Argument>(
+    commands["help"]->args.insert({"-t", std::make_unique<Argument>(
         "-t",
         false
     )});
-    commands["help"]->args.insert({"-f", std::make_shared<Argument>(
+    commands["help"]->args.insert({"-f", std::make_unique<Argument>(
         "-f",
         true
     )});
