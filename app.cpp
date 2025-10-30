@@ -79,31 +79,60 @@ int main() {
     
     using namespace ftxui;
 
-    //variables
-    std::string command;
-    std::string dispText;
-
-    //defining input command
-    Component inputCommand = Input(&command, "Enter Command");
-    auto components = Container::Vertical({inputCommand});
-
-    //rendering components
-    auto render = Renderer(components, [&] {
-        return vbox({
-            paragraph(dispText) | border | flex,
-            inputCommand->Render() | border
-        });
-    });
+    //defining screen 
     auto screen = ScreenInteractive::Fullscreen();
-    //processing input from input_command
-    render |= CatchEvent([&](Event event) {
-        if (out.str() != "") {
-            dispText.clear();
-            dispText = out.str();
-            out.str("");
-            out.clear();
+   
+    /* ---------- Outermost Vertical Layout ---------- */
+    //vector containing components in outermost layout
+    std::vector<Component> baseLayout_c;
+
+        /* ---------- Horizontal Display Layout ---------- */
+        //vector containing components in inner display layout
+        std::vector<Component> dispLayout_c;
+
+            //adding initial display text
+            auto initialText = Renderer([&] {return text("Welcome to your TODO list");}) | border | flex;
+            dispLayout_c.push_back(initialText);
+
+        //adding children to horizontal display container
+        auto dispLayout = Container::Horizontal(dispLayout_c);
+        /* Rendering each component in dispLayout individually to allow for addition of 
+           components during runtime */
+        auto dispRenderer = Renderer(dispLayout, [&dispLayout_c] {
+            Elements elements;
+            for (const auto& child : dispLayout_c) {
+                elements.push_back(child->Render());
+            }
+            return hbox(elements);
+        }) | flex;
+        //add final display renderer to the children vector for the outer layout
+        baseLayout_c.push_back(dispRenderer);
+        /* ---------- End ---------- */
+
+        //defining input command component
+        std::string command;
+        Component inputCommand = Input(&command, "Enter Command") | border;
+        //add input box to outermost layout
+        baseLayout_c.push_back(inputCommand);
+
+    //adding children to outermost container
+    auto baseLayout = Container::Vertical(baseLayout_c);
+    /* Rendering each component in baseLayout individually to allow for addition of 
+       components during runtime */
+    auto baseRenderer = Renderer(baseLayout, [&baseLayout_c] {
+        Elements elements;
+        for (const auto& child : baseLayout_c) {
+            elements.push_back(child->Render());
         }
-        
+        return vbox(elements);
+    });
+    /* ---------- End ---------- */
+
+    auto test = Renderer([&] {return text("this is my test");}) | border;
+    dispLayout_c.push_back(test);
+
+    //adding event handling to screen
+    baseRenderer |= CatchEvent([&](Event event) {
         //catches when enter is pressed
         if (event == Event::Character("\n")) {
             InputParser in;
@@ -127,8 +156,8 @@ int main() {
         return false;
     });
 
-    
-    screen.Loop(render);
+    //run screen
+    screen.Loop(baseRenderer);
 }
 
 /*
