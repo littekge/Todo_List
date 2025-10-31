@@ -51,31 +51,6 @@ struct InputParser {
 };
 
 int main() {
-    //out stream
-    std::stringstream out;
-    //commands
-    std::unordered_map<std::string, std::unique_ptr<iCommand>> commands;
-    commands.insert({"help", std::make_unique<Command>(
-        "help", 
-        "desc", 
-        [&]() {
-            out << "help called" << std::endl;
-            if (commands["help"]->args["-t"]->enable) {
-                out << "with arg" << std::endl;
-            }
-            if (commands["help"]->args["-f"]->enable) {
-                out << "with -f = " << commands["help"]->args["-f"]->data << std::endl;
-            }
-        }
-    )});
-    commands["help"]->args.insert({"-t", std::make_unique<Argument>(
-        "-t",
-        false
-    )});
-    commands["help"]->args.insert({"-f", std::make_unique<Argument>(
-        "-f",
-        true
-    )});
     
     using namespace ftxui;
 
@@ -91,8 +66,10 @@ int main() {
         std::vector<Component> dispLayout_c;
 
             //adding initial display text
-            auto initialText = Renderer([&] {return text("Welcome to your TODO list");}) | border | flex;
+            auto initialText = Renderer([] {return text("Welcome to your TODO list");}) | flex;
             dispLayout_c.push_back(initialText);
+
+           
 
         //adding children to horizontal display container
         auto dispLayout = Container::Horizontal(dispLayout_c);
@@ -104,9 +81,39 @@ int main() {
                 elements.push_back(child->Render());
             }
             return hbox(elements);
-        }) | flex;
+        }) | border | flex;
         //add final display renderer to the children vector for the outer layout
         baseLayout_c.push_back(dispRenderer);
+        /* ---------- End ---------- */
+
+        
+        /* ---------- Horizontal Status Layout ---------- */
+        //vector containing components in error layout
+        std::vector<Component> statusLayout_c;
+
+            //adding error text
+            std::string statusText_t = "test text";
+            auto statusText = Renderer([&statusText_t] {return paragraph(statusText_t) | color(Color::Red);}) | border | flex;
+            statusLayout_c.push_back(statusText);
+
+            //adding the creature
+            std::string monkey_t = "placeholder for monkey art";
+            auto monkey = Renderer([&monkey_t] {return paragraph(monkey_t);}) | border;
+            statusLayout_c.push_back(monkey);
+        
+        //adding children to error containerborder |
+        auto statusLayout = Container::Horizontal(statusLayout_c);
+        /* Rendering each component in errorLayout individually to allow for addition of 
+        components during runtime */
+        auto statusRenderer = Renderer(statusLayout, [&statusLayout_c] {
+            Elements elements;
+            for (const auto& child : statusLayout_c) {
+                elements.push_back(child->Render());
+            }
+            return hbox(elements);
+        });
+        //add completed renderer to dispLayout children
+        baseLayout_c.push_back(statusRenderer);
         /* ---------- End ---------- */
 
         //defining input command component
@@ -127,33 +134,61 @@ int main() {
         return vbox(elements);
     });
     /* ---------- End ---------- */
-
-    auto test = Renderer([&] {return text("this is my test");}) | border;
-    dispLayout_c.push_back(test);
-
-    //adding event handling to screen
-    baseRenderer |= CatchEvent([&](Event event) {
-        //catches when enter is pressed
-        if (event == Event::Character("\n")) {
-            InputParser in;
-            std::vector<std::string> parsedCommand;
-            //attempts to parse command
-            parsedCommand = in.parseInput(command);
-            //if parse is success run the command
-            if (in.success) {
-                command.clear();
-                std::string keyword = parsedCommand[0];
-                std::vector<std::string> args(parsedCommand.begin() + 1, parsedCommand.end());
-                if (commands.count(keyword) == 1) {
-                    commands.at(keyword)->run(args);
-                }
-                screen.PostEvent(ftxui::Event::Custom); 
-                return true;
+    //commands
+    std::unordered_map<std::string, std::unique_ptr<iCommand>> commands;
+    commands.insert({"help", std::make_unique<Command>(
+        "help", 
+        "desc", 
+        [&]() {
+            std::string testtext;
+            testtext = "help called\n";
+            if (commands["help"]->args["-t"]->enable) {
+                testtext += "with arg\n";
             }
-            //otherwise return false
-            return false;
+            if (commands["help"]->args["-f"]->enable) {
+                testtext += "with -f = " + commands["help"]->args["-f"]->data + "\n";
+            }
+            auto rend = Renderer([testtext] {return paragraph(testtext);});
+            dispLayout_c[0] = rend;
         }
-        return false;
+    )});
+    commands["help"]->args.insert({"-t", std::make_unique<Argument>(
+        "-t",
+        false
+    )});
+    commands["help"]->args.insert({"-f", std::make_unique<Argument>(
+        "-f",
+        true
+    )});
+    
+    //adding event handling to base Renderer
+    baseRenderer |= CatchEvent([&](Event event) {
+        try {
+            //catches when enter is pressed
+            if (event == Event::Character("\n")) {
+                InputParser in;
+                std::vector<std::string> parsedCommand;
+                //attempts to parse command
+                parsedCommand = in.parseInput(command);
+                //if parse is success run the command
+                if (in.success) {
+                    command.clear();
+                    std::string keyword = parsedCommand[0];
+                    std::vector<std::string> args(parsedCommand.begin() + 1, parsedCommand.end());
+                    if (commands.count(keyword) == 1) {
+                        commands.at(keyword)->run(args);
+                    }
+                    screen.PostEvent(ftxui::Event::Custom); 
+                    return true;
+                }
+                //otherwise return false
+                return false;
+            }
+            return false;
+        } catch (const std::exception &e) {
+            statusText_t = e.what();
+            return true;
+        }
     });
 
     //run screen

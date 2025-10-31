@@ -41,6 +41,9 @@ void Command::run(std::vector<std::string> inputArgs) {
                 args[*it]->data = *(it+1);
                 it++;
             }
+        } else {
+            reset();
+            throw std::runtime_error("exception occurred");
         }
     }
     funct();
