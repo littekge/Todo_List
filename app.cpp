@@ -97,7 +97,19 @@ int main() {
             statusLayout_c.push_back(statusText);
 
             //adding the creature
-            std::string monkey_t = "placeholder for monkey art";
+            std::string monkey_t = 
+            
+R"(           __,__
+  .--.  .-"     "-.  .--.
+ / .. \/  .-. .-.  \/ .. \
+| |  '|  /   Y   \  |'  | |
+| \   \  \ 0 | 0 /  /   / |
+ \ '- ,\.-"`` ``"-./, -' /
+  `'-' /_   ^ ^   _\ '-'`
+      |  \._   _./  |
+      \   \ `~` /   /
+       '._ '-=-' _.'
+          '~---~'          )";
             auto monkey = Renderer([&monkey_t] {return paragraph(monkey_t);}) | border;
             statusLayout_c.push_back(monkey);
         
@@ -169,7 +181,11 @@ int main() {
                 InputParser in;
                 std::vector<std::string> parsedCommand;
                 //attempts to parse command
-                parsedCommand = in.parseInput(command);
+                if (command != "") {
+                    parsedCommand = in.parseInput(command);
+                } else {
+                    return true;
+                }
                 //if parse is success run the command
                 if (in.success) {
                     command.clear();

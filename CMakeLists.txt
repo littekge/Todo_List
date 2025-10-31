@@ -1,6 +1,14 @@
 cmake_minimum_required(VERSION 3.15...4.0)
 project(TodoList VERSION 0.5 DESCRIPTION "Todo list project" LANGUAGES CXX C)
 
+# --- Set the C++ standard properly ---
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# --- Find threads (adds -pthread automatically on MinGW) ---
+find_package(Threads REQUIRED)
+
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -static -static-libgcc -static-libstdc++")
 add_executable(app app.cpp command.cpp)
 
