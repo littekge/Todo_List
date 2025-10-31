@@ -98,7 +98,6 @@ int main() {
 
             //adding the creature
             std::string monkey_t = 
-            
 R"(           __,__
   .--.  .-"     "-.  .--.
  / .. \/  .-. .-.  \/ .. \
