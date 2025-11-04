@@ -43,7 +43,7 @@ void Command::run(std::vector<std::string> inputArgs) {
             }
         } else {
             reset();
-            throw std::runtime_error("exception occurred");
+            throw std::runtime_error(what());
         }
     }
     funct();

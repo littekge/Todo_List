@@ -10,78 +10,80 @@
 
 //parses input from the command line
 struct InputParser {
-    bool success = false;
-    std::vector<std::string> parseInput(std::string line) {
-        //variables
-        std::vector<std::string> result;
-        bool quoted = false;
-        std::string word;
-        
-        //iterating over each character
-        for (size_t i = 0; i < line.size(); i++) {
-            //if unquoted and a space is found, add next word to final result
-            if ((line[i] == ' ' || line[i] == '\t') && !quoted) {
-                //check if word has characters before adding
+    private:
+        bool success = false;
+    public:
+        bool isSuccessful() {
+            return success;
+        }
+
+        std::vector<std::string> parseInput(std::string line) {
+            //variables
+            std::vector<std::string> result;
+            bool quoted = false;
+            std::string word;
+            
+            //iterating over each character
+            for (size_t i = 0; i < line.size(); i++) {
+                //if unquoted and a space is found, add next word to final result
+                if ((line[i] == ' ' || line[i] == '\t') && !quoted) {
+                    //check if word has characters before adding
+                    if (!word.empty()) {
+                        result.push_back(word);
+                        word.clear();
+                    }
+                //else if a quote is detected set/unset the quoted flag
+                } else if (line[i] == '\"') {
+                    quoted = !quoted;
+                //otherwise a regular character is detected and is added to the current word
+                } else {
+                    word.push_back(line[i]);
+                }
+            }
+            //if the quoted flag is true, more input is needed until an end quote is reached, success = false
+            if (quoted) {
+                success = false;
+                return {};
+            //if quoted flag is false add the last word and break
+            } else {
                 if (!word.empty()) {
                     result.push_back(word);
                     word.clear();
                 }
-            //else if a quote is detected set/unset the quoted flag
-            } else if (line[i] == '\"') {
-                quoted = !quoted;
-            //otherwise a regular character is detected and is added to the current word
-            } else {
-                word.push_back(line[i]);
+                success = true;
             }
+            return result;
         }
-        //if the quoted flag is true, more input is needed until an end quote is reached, success = false
-        if (quoted) {
-            success = false;
-            return {};
-        //if quoted flag is false add the last word and break
-        } else {
-            if (!word.empty()) {
-                result.push_back(word);
-                word.clear();
-            }
-            success = true;
-        }
-        return result;
-    }
 };
 
 int main() {
-    
-    using namespace ftxui;
 
     //defining screen 
-    auto screen = ScreenInteractive::Fullscreen();
+    auto screen = ftxui::ScreenInteractive::Fullscreen();
    
     /* ---------- Outermost Vertical Layout ---------- */
     //vector containing components in outermost layout
-    std::vector<Component> baseLayout_c;
+    std::vector<ftxui::Component> baseLayout_c;
 
         /* ---------- Horizontal Display Layout ---------- */
         //vector containing components in inner display layout
-        std::vector<Component> dispLayout_c;
+        std::vector<ftxui::Component> dispLayout_c;
 
             //adding initial display text
-            auto initialText = Renderer([] {return text("Welcome to your TODO list");}) | flex;
+            auto initialText = ftxui::Renderer([] {return ftxui::text("Welcome to your TODO list");}) | ftxui::flex;
             dispLayout_c.push_back(initialText);
 
-           
-
         //adding children to horizontal display container
-        auto dispLayout = Container::Horizontal(dispLayout_c);
+        auto dispLayout = ftxui::Container::Horizontal(dispLayout_c);
         /* Rendering each component in dispLayout individually to allow for addition of 
            components during runtime */
-        auto dispRenderer = Renderer(dispLayout, [&dispLayout_c] {
-            Elements elements;
+        auto dispRenderer = ftxui::Renderer(dispLayout, [&dispLayout_c] {
+            ftxui::Elements elements;
             for (const auto& child : dispLayout_c) {
                 elements.push_back(child->Render());
             }
             return hbox(elements);
-        }) | border | flex;
+        }) | ftxui::border | ftxui::flex;
         //add final display renderer to the children vector for the outer layout
         baseLayout_c.push_back(dispRenderer);
         /* ---------- End ---------- */
@@ -89,11 +91,12 @@ int main() {
         
         /* ---------- Horizontal Status Layout ---------- */
         //vector containing components in error layout
-        std::vector<Component> statusLayout_c;
+        std::vector<ftxui::Component> statusLayout_c;
 
             //adding error text
+            ftxui::Color statusText_color = ftxui::Color::White;
             std::string statusText_t = "test text";
-            auto statusText = Renderer([&statusText_t] {return paragraph(statusText_t) | color(Color::Red);}) | border | flex;
+            auto statusText = ftxui::Renderer([&statusText_t, &statusText_color] {return ftxui::paragraph(statusText_t) | color(statusText_color);}) | ftxui::border | ftxui::flex;
             statusLayout_c.push_back(statusText);
 
             //adding the creature
@@ -109,19 +112,19 @@ R"(           __,__
       \   \ `~` /   /
        '._ '-=-' _.'
           '~---~'          )";
-            auto monkey = Renderer([&monkey_t] {return paragraph(monkey_t);}) | border;
+            auto monkey = ftxui::Renderer([&monkey_t] {return ftxui::paragraph(monkey_t);}) | ftxui::border;
             statusLayout_c.push_back(monkey);
         
         //adding children to error containerborder |
-        auto statusLayout = Container::Horizontal(statusLayout_c);
+        auto statusLayout = ftxui::Container::Horizontal(statusLayout_c);
         /* Rendering each component in errorLayout individually to allow for addition of 
         components during runtime */
-        auto statusRenderer = Renderer(statusLayout, [&statusLayout_c] {
-            Elements elements;
+        auto statusRenderer = ftxui::Renderer(statusLayout, [&statusLayout_c] {
+            ftxui::Elements elements;
             for (const auto& child : statusLayout_c) {
                 elements.push_back(child->Render());
             }
-            return hbox(elements);
+            return ftxui::hbox(elements);
         });
         //add completed renderer to dispLayout children
         baseLayout_c.push_back(statusRenderer);
@@ -129,22 +132,24 @@ R"(           __,__
 
         //defining input command component
         std::string command;
-        Component inputCommand = Input(&command, "Enter Command") | border;
+        ftxui::Component inputCommand = ftxui::Input(&command, "Enter Command") | ftxui::border;
         //add input box to outermost layout
         baseLayout_c.push_back(inputCommand);
 
     //adding children to outermost container
-    auto baseLayout = Container::Vertical(baseLayout_c);
+    auto baseLayout = ftxui::Container::Vertical(baseLayout_c);
     /* Rendering each component in baseLayout individually to allow for addition of 
        components during runtime */
-    auto baseRenderer = Renderer(baseLayout, [&baseLayout_c] {
-        Elements elements;
+    auto baseRenderer = ftxui::Renderer(baseLayout, [&baseLayout_c] {
+        ftxui::Elements elements;
         for (const auto& child : baseLayout_c) {
             elements.push_back(child->Render());
         }
         return vbox(elements);
     });
     /* ---------- End ---------- */
+
+
     //commands
     std::unordered_map<std::string, std::unique_ptr<iCommand>> commands;
     commands.insert({"help", std::make_unique<Command>(
@@ -159,7 +164,7 @@ R"(           __,__
             if (commands["help"]->args["-f"]->enable) {
                 testtext += "with -f = " + commands["help"]->args["-f"]->data + "\n";
             }
-            auto rend = Renderer([testtext] {return paragraph(testtext);});
+            auto rend = ftxui::Renderer([testtext] {return ftxui::paragraph(testtext);});
             dispLayout_c[0] = rend;
         }
     )});
@@ -173,10 +178,10 @@ R"(           __,__
     )});
     
     //adding event handling to base Renderer
-    baseRenderer |= CatchEvent([&](Event event) {
+    baseRenderer |= ftxui::CatchEvent([&](ftxui::Event event) {
         try {
             //catches when enter is pressed
-            if (event == Event::Character("\n")) {
+            if (event == ftxui::Event::Character("\n")) {
                 InputParser in;
                 std::vector<std::string> parsedCommand;
                 //attempts to parse command
@@ -186,21 +191,25 @@ R"(           __,__
                     return true;
                 }
                 //if parse is success run the command
-                if (in.success) {
+                if (in.isSuccessful()) {
                     command.clear();
                     std::string keyword = parsedCommand[0];
                     std::vector<std::string> args(parsedCommand.begin() + 1, parsedCommand.end());
                     if (commands.count(keyword) == 1) {
                         commands.at(keyword)->run(args);
+                        statusText_color = ftxui::Color::White;
+                        statusText_t = "Success!";
+                        return true;
+                    } else {
+                        throw std::runtime_error("Error: no such command \"" + keyword + "\" exists\nType \"help\" for a list of valid commands");
                     }
-                    screen.PostEvent(ftxui::Event::Custom); 
-                    return true;
                 }
                 //otherwise return false
                 return false;
             }
             return false;
         } catch (const std::exception &e) {
+            statusText_color = ftxui::Color::Red;
             statusText_t = e.what();
             return true;
         }
