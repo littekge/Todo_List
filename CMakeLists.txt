@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15...4.0)
-project(TodoList VERSION 0.5 DESCRIPTION "Todo list project" LANGUAGES CXX C)
+project(TodoList VERSION 0.6 DESCRIPTION "Todo list project" LANGUAGES CXX C)
 
 # --- Set the C++ standard properly ---
 set(CMAKE_CXX_STANDARD 17)

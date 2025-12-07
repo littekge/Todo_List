@@ -13,9 +13,25 @@
 #include "ftxui/dom/elements.hpp"  // for separator, gauge, text, Element, operator|, vbox, border
 
 namespace Todo {
+    //base container
     class Container {
-        std::string name;
-        std::string description;
+        public:
+            std::string name;
+            std::string description;
+
+            Container();
+            Container(std::string n, std::string d);
+            
+            virtual ftxui::Component display();
+        protected:
+            std::vector<std::unique_ptr<Container>> children;
+    };
+
+    class Task : public Container {
+        int dueDate;
+        int priority;
+
+        ftxui::Component display() override;
     };
 } 
 

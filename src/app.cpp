@@ -152,7 +152,7 @@ R"(           __,__
 
     //commands
     std::unordered_map<std::string, std::unique_ptr<iCommand>> commands;
-    commands.insert({"help", std::make_unique<Command>(
+    commands["help"] = std::make_unique<Command>(
         "help", 
         "desc", 
         [&]() {
@@ -166,17 +166,19 @@ R"(           __,__
             }
             auto rend = ftxui::Renderer([testtext] {return ftxui::paragraph(testtext);});
             dispLayout_c[0] = rend;
+        },
+        {
+            {"-t", std::make_unique<Argument>(
+                "-t",
+                false
+            )},
+            {"-f", std::make_unique<Argument>(
+                "-f",
+                true
+            )}
         }
-    )});
-    commands["help"]->args.insert({"-t", std::make_unique<Argument>(
-        "-t",
-        false
-    )});
-    commands["help"]->args.insert({"-f", std::make_unique<Argument>(
-        "-f",
-        true
-    )});
-    
+    );
+
     //adding event handling to base Renderer
     baseRenderer |= ftxui::CatchEvent([&](ftxui::Event event) {
         try {

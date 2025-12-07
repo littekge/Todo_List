@@ -25,11 +25,10 @@ void Argument::reset() {
 Command::Command() = default;
         
 //constructor
-Command::Command(std::string n, std::string d, std::function<void(void)> f) {
+Command::Command(std::string n, std::string d, std::function<void(void)> f, std::unordered_map<std::string, std::unique_ptr<iArgument>> a) {
     name = n;
     description = d;
     funct = f;
-    std::unordered_map<std::string, std::unique_ptr<iArgument>> a;
     args = std::move(a);
 }
 
