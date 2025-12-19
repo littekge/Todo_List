@@ -1,3 +1,8 @@
+#ifndef ARGUMENT
+#define ARGUMENT
+
+#include "iArgument.h"
+
 class Argument : public iArgument {
     public:
         Argument();
@@ -5,3 +10,4 @@ class Argument : public iArgument {
         void reset() override;
         bool needsData() override;
 };
+#endif

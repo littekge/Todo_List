@@ -42,6 +42,7 @@ add_executable(app app.cpp command.cpp)
         Boost::filesystem
     )
 
+# setting output directory
 set_target_properties(
     app
     PROPERTIES

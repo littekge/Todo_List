@@ -1,6 +1,9 @@
 #ifndef COMMAND
 #define COMMAND
 
+#include "iCommand.h"
+#include "iArgument.h"
+
 #include <string>
 #include <memory>
 #include <functional>

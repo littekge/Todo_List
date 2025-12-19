@@ -1,3 +1,9 @@
+#ifndef ICOMMAND
+#define ICOMMAND
+
+#include <vector>
+#include <unordered_map>
+
 class iCommand {
     public:
         std::string name;
@@ -8,3 +14,5 @@ class iCommand {
         virtual void reset() = 0;
         virtual std::string what() = 0;
 };
+
+#endif

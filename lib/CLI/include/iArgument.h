@@ -1,3 +1,8 @@
+#ifndef IARGUMENT
+#define IARGUMENT
+
+#include <string>
+
 class iArgument {
     protected:
         bool needsData_;
@@ -8,3 +13,5 @@ class iArgument {
         virtual bool needsData() = 0;
         virtual void reset() = 0;
 };
+
+#endif

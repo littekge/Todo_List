@@ -6,55 +6,7 @@
 #include "ftxui/component/component_base.hpp"      // for ComponentBase
 #include "ftxui/component/screen_interactive.hpp"  // for ScreenInteractive
 #include "ftxui/dom/elements.hpp"  // for separator, gauge, text, Element, operator|, vbox, border
-#include "command.h"
-
-//parses input from the command line
-struct InputParser {
-    private:
-        bool success = false;
-    public:
-        bool isSuccessful() {
-            return success;
-        }
-
-        std::vector<std::string> parseInput(std::string line) {
-            //variables
-            std::vector<std::string> result;
-            bool quoted = false;
-            std::string word;
-            
-            //iterating over each character
-            for (size_t i = 0; i < line.size(); i++) {
-                //if unquoted and a space is found, add next word to final result
-                if ((line[i] == ' ' || line[i] == '\t') && !quoted) {
-                    //check if word has characters before adding
-                    if (!word.empty()) {
-                        result.push_back(word);
-                        word.clear();
-                    }
-                //else if a quote is detected set/unset the quoted flag
-                } else if (line[i] == '\"') {
-                    quoted = !quoted;
-                //otherwise a regular character is detected and is added to the current word
-                } else {
-                    word.push_back(line[i]);
-                }
-            }
-            //if the quoted flag is true, more input is needed until an end quote is reached, success = false
-            if (quoted) {
-                success = false;
-                return {};
-            //if quoted flag is false add the last word and break
-            } else {
-                if (!word.empty()) {
-                    result.push_back(word);
-                    word.clear();
-                }
-                success = true;
-            }
-            return result;
-        }
-};
+#include "Command.h"
 
 int main() {
 
