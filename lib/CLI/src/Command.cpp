@@ -1,16 +1,15 @@
 #include "Command.h"
 
-Command::Command() = default;
+CLI::Command::Command() = default;
         
 //constructor
-Command::Command(std::string n, std::string d, std::function<void(void)> f, std::unordered_map<std::string, std::unique_ptr<iArgument>> a) {
+CLI::Command::Command(std::string n, std::string d, std::function<void(void)> f) {
     name = n;
     description = d;
     funct = f;
-    args = std::move(a);
 }
 
-void Command::run(std::vector<std::string> inputArgs) {
+void CLI::Command::run(std::vector<std::string> inputArgs) {
     for (auto it = inputArgs.begin(); it != inputArgs.end();  ++it) {
         if (args.count(*it) == 1) {
             args[*it]->enable = true;
@@ -27,12 +26,16 @@ void Command::run(std::vector<std::string> inputArgs) {
     reset();
 }
 
-void Command::reset() {
+void CLI::Command::reset() {
     for (auto& a : args) {
         if (a.second) a.second->reset();
     }
 }
 
-std::string Command::what() {
+std::string CLI::Command::what() {
     return "usage:\n" + name + "\n" + description + "";
+}
+
+void CLI::Command::add(iArgument& arg) {
+    
 }

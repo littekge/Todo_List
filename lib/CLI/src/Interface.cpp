@@ -1,7 +1,7 @@
-#include "CLI.h"
+#include "Interface.h"
 
 //parses input from the command line
-std::vector<std::string> CLI::parse(std::string line) {
+std::vector<std::string> CLI::Interface::parse(std::string line) {
     //variables
     std::vector<std::string> result;
     bool quoted = false;
@@ -36,4 +36,8 @@ std::vector<std::string> CLI::parse(std::string line) {
         }
     }
     return result;
-};
+}
+
+void CLI::Interface::add(iCommand& com) {
+    
+}

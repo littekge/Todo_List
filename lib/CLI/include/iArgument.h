@@ -2,6 +2,7 @@
 #define IARGUMENT
 
 #include <string>
+namespace CLI {
 
 class iArgument {
     protected:
@@ -14,4 +15,5 @@ class iArgument {
         virtual void reset() = 0;
 };
 
+}
 #endif

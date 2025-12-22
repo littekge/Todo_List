@@ -1,19 +1,19 @@
 #include "Argument.h"
 
-Argument::Argument() = default;
+CLI::Argument::Argument() = default;
 
-Argument::Argument(std::string n, bool nd) {
+CLI::Argument::Argument(std::string n, bool nd) {
     name = n;
     needsData_ = nd;
     enable = false;
     data = "";
 }
 
-bool Argument::needsData() { 
+bool CLI::Argument::needsData() {
     return needsData_; 
 }
 
-void Argument::reset() {
+void CLI::Argument::reset() {
     enable = false;
     data = "";
 }
