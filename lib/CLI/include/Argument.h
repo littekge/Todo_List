@@ -1,16 +1,21 @@
 #ifndef ARGUMENT
 #define ARGUMENT
 
-#include "iArgument.h"
+#include <string>
 namespace CLI {
 
-    class Argument : public iArgument {
+    class Argument {
+        protected:
+            bool needsData_;
         public:
-            Argument();
-            Argument(std::string n, bool nd);
-            void reset() override;
-            bool needsData() override;
+            std::string name;
+            std::string description;
+            std::string data;
+            bool enable;
+            int pos;
+            virtual bool needsData() = 0;
+            virtual void reset() = 0;
     };
-    
+
 }
 #endif
