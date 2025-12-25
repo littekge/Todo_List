@@ -6,9 +6,7 @@ namespace CLI {
 
     class Positional : public Argument {
         public:
-            Positional();
-            Positional(std::string n, std::string d);
-            void reset() override;
+            Positional(std::string n, std::string d, int p);
             bool needsData() override;
     };
 

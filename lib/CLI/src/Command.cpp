@@ -36,6 +36,6 @@ std::string CLI::Command::what() {
     return "usage:\n" + name + "\n" + description + "";
 }
 
-void CLI::Command::add(iArgument& arg) {
+void CLI::Command::add(Argument& arg) {
     
 }

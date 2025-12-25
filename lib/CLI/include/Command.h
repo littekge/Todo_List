@@ -1,8 +1,8 @@
 #ifndef COMMAND
 #define COMMAND
 
-#include "iCommand.h"
-#include "iArgument.h"
+#include "Argument.h"
+#include "Context.h"
 
 #include <string>
 #include <memory>
@@ -12,16 +12,20 @@
 
 namespace CLI {
 
-    class Command : public iCommand {
+    class Command {
         private:
-            void reset() override;
+            std::string name;
+            std::string description;
+            std::function<void(Context ctx)> funct; 
+            std::unordered_map<std::string, std::unique_ptr<Argument>> metadata;
+            void reset();
         public:
             Command();
-            Command(std::string n, std::string d, std::function<void(void)> f);
+            Command(std::string n, std::string d, std::function<void(Context ctx)> f);
 
-            void add(iArgument& arg) override;
-            void run(std::vector<std::string> inputArgs) override;
-            std::string what() override;
+            void add(Argument& arg);
+            void run(std::vector<std::string> inputArgs);
+            std::string what();
     };
     
 }
