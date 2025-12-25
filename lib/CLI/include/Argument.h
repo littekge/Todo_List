@@ -6,13 +6,17 @@ namespace CLI {
 
     class Argument {
         protected:
-            bool needsData_;
-        public:
             std::string name;
             std::string description;
+            int pos;
+        public:
             std::string data;
             bool enable;
-            int pos;
+            
+            std::string getName();
+            std::string getDescription();
+            int getPos();
+
             virtual bool needsData() = 0;
             virtual void reset() = 0;
     };
