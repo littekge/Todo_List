@@ -26,7 +26,7 @@ std::vector<std::string> CLI::Interface::parse(std::string line) {
     }
     //if the quoted flag is true once the input is complete, the command input is invalid and throws an error.
     if (quoted) {
-        throw std::invalid_argument("Error: incomplete input; ensure that all quotes are closed");
+        throw std::runtime_error("Error: incomplete input; ensure that all quotes are closed");
         return {};
     //if quoted flag is false add the last word and return
     } else {
@@ -38,6 +38,20 @@ std::vector<std::string> CLI::Interface::parse(std::string line) {
     return result;
 }
 
-void CLI::Interface::add(iCommand& com) {
-    
+//attempts to execute a command
+void CLI::Interface::execute(std::string input) {
+    std::vector<std::string> parsedCommand = parse(input);
+    std::string keyword = parsedCommand[0];
+    std::vector<std::string> inputArgs(parsedCommand.begin() + 1, parsedCommand.end());
+    if (commands.count(keyword) == 1) {
+        //run command
+        Context ctx;
+        for (auto it = inputArgs.begin(); it != inputArgs.end(); ++it) {
+            
+        }
+    } else {
+        //throw error
+        throw std::runtime_error("Error: no such command \"" + keyword + "\" exists\nType \"help\" for a list of valid commands");
+    }
+
 }

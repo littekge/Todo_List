@@ -1,41 +1,44 @@
 #include "Command.h"
-
-CLI::Command::Command() = default;
         
 //constructor
-CLI::Command::Command(std::string n, std::string d, std::function<void(void)> f) {
+CLI::Command::Command(std::string n, std::string d, std::function<void(Context ctx)> f) {
     name = n;
     description = d;
     funct = f;
 }
 
-void CLI::Command::run(std::vector<std::string> inputArgs) {
-    for (auto it = inputArgs.begin(); it != inputArgs.end();  ++it) {
-        if (args.count(*it) == 1) {
-            args[*it]->enable = true;
-            if (args[*it]->needsData() && (it + 1) != inputArgs.end()) {
-                args[*it]->data = *(it+1);
-                it++;
-            }
-        } else {
-            reset();
-            throw std::runtime_error(what());
-        }
-    }
-    funct();
-    reset();
+void CLI::Command::run(Context ctx) {
+    funct(ctx);
 }
 
-void CLI::Command::reset() {
-    for (auto& a : args) {
-        if (a.second) a.second->reset();
+bool CLI::Command::hasArg(std::string s) {
+    return metadata.count(s) == 1;
+}
+
+void CLI::Command::add_flag(std::string n, std::string d) {
+    if (!hasArg(n)) {
+        metadata[n] = Argument(n, d, -1, false);
+    } else {
+        throw std::logic_error("Error: argument with name/alias \"" + n + "\" is already defined in command \"" + name + "\"");
+    }
+}
+
+void CLI::Command::add_option(std::string n, std::string d) {
+    if (!hasArg(n)) {
+        metadata[n] = Argument(n, d, -1, true);
+    } else {
+        throw std::logic_error("Error: argument with name/alias \"" + n + "\" is already defined in command \"" + name + "\"");
+    }
+}
+
+void CLI::Command::add_positional(std::string n, std::string d, int p) {
+    if (!hasArg(n)) {
+        metadata[n] = Argument(n, d, p, false);
+    } else {
+        throw std::logic_error("Error: argument with name/alias \"" + n + "\" is already defined in command \"" + name + "\"");
     }
 }
 
 std::string CLI::Command::what() {
     return "usage:\n" + name + "\n" + description + "";
-}
-
-void CLI::Command::add(Argument& arg) {
-    
 }

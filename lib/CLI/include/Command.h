@@ -5,26 +5,40 @@
 #include "Context.h"
 
 #include <string>
-#include <memory>
 #include <functional>
 #include <stdexcept>
-
+#include <unordered_map>
 
 namespace CLI {
 
+    //Defines a commmand to be stored in the interface.
     class Command {
         private:
+            //command metadata
             std::string name;
             std::string description;
+            //user-defined function that the command will run. The context object lets the command know what arugments the user specified.
             std::function<void(Context ctx)> funct; 
-            std::unordered_map<std::string, std::unique_ptr<Argument>> metadata;
-            void reset();
+            //unordered map holding pointers to command metadata referenced by the argument name.
+            std::unordered_map<std::string, Argument> arg_metadata;
+            std::unordered_map<int, Argument> pos_metadata;
         public:
-            Command();
+            //constructor(s)
             Command(std::string n, std::string d, std::function<void(Context ctx)> f);
+            
+            //runs the command in the provided context
+            void run(Context ctx);
 
-            void add(Argument& arg);
-            void run(std::vector<std::string> inputArgs);
+            //check if the command has a specified argument
+            bool hasArg(std::string s);
+            
+        
+            //addition methods
+            void add_option(std::string n, std::string d);
+            void add_flag(std::string n, std::string d);
+            void add_positional(std::string n, std::string d, int p);
+
+            //outputs command metadata as a string
             std::string what();
     };
     

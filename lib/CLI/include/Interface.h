@@ -2,6 +2,7 @@
 #define COMMANDLINE
 
 #include "Command.h"
+#include <vector>
 
 namespace CLI {
 
@@ -14,6 +15,7 @@ namespace CLI {
             std::vector<std::string> parse(std::string line);
 
         public:
+            //attempts to execute a command based on the input string
             void execute(std::string input);
           
     };
