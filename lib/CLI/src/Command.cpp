@@ -12,12 +12,25 @@ void CLI::Command::run(Context ctx) {
 }
 
 bool CLI::Command::hasArg(std::string s) {
-    return metadata.count(s) == 1;
+    return name_ref.count(s) == 1;
+}
+bool CLI::Command::hasArg(int p) {
+    if (p >= 0) {
+        return pos_ref.count(p) == 1;
+    } else {
+        throw std::runtime_error("Error: positional argument position is negative! If you're seeing this, something has gone horribly wrong");
+    }
+}
+
+void CLI::Command::addArgument(Argument a) {
+    if (!hasArg(a.getName()) && !hasArg(a.getPosition())) {
+        
+    }
 }
 
 void CLI::Command::add_flag(std::string n, std::string d) {
     if (!hasArg(n)) {
-        metadata[n] = Argument(n, d, -1, false);
+        args.push_back(Argument(n, d, -1, false));
     } else {
         throw std::logic_error("Error: argument with name/alias \"" + n + "\" is already defined in command \"" + name + "\"");
     }

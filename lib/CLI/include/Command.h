@@ -8,6 +8,7 @@
 #include <functional>
 #include <stdexcept>
 #include <unordered_map>
+#include <vector>
 
 namespace CLI {
 
@@ -20,8 +21,12 @@ namespace CLI {
             //user-defined function that the command will run. The context object lets the command know what arugments the user specified.
             std::function<void(Context ctx)> funct; 
             //unordered map holding pointers to command metadata referenced by the argument name.
-            std::unordered_map<std::string, Argument> arg_metadata;
-            std::unordered_map<int, Argument> pos_metadata;
+            std::vector<Argument> args;
+            std::unordered_map<std::string, Argument*> name_ref;
+            std::unordered_map<int, Argument*> pos_ref;
+
+            void addArgument(Argument a);
+            
         public:
             //constructor(s)
             Command(std::string n, std::string d, std::function<void(Context ctx)> f);
@@ -31,8 +36,8 @@ namespace CLI {
 
             //check if the command has a specified argument
             bool hasArg(std::string s);
+            bool hasArg(int p);
             
-        
             //addition methods
             void add_option(std::string n, std::string d);
             void add_flag(std::string n, std::string d);
