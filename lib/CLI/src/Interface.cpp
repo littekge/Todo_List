@@ -27,7 +27,6 @@ std::vector<std::string> CLI::Interface::parse(std::string line) {
     //if the quoted flag is true once the input is complete, the command input is invalid and throws an error.
     if (quoted) {
         throw std::runtime_error("Error: incomplete input; ensure that all quotes are closed");
-        return {};
     //if quoted flag is false add the last word and return
     } else {
         if (!word.empty()) {
@@ -45,10 +44,34 @@ void CLI::Interface::execute(std::string input) {
     std::vector<std::string> inputArgs(parsedCommand.begin() + 1, parsedCommand.end());
     if (commands.count(keyword) == 1) {
         //run command
+        //parsing arguments one by one and adding them to context
         Context ctx;
-        for (auto it = inputArgs.begin(); it != inputArgs.end(); ++it) {
-            
+        for (int i = 0; i < inputArgs.size(); i++) {
+            //checking positionals
+            if (commands.at(keyword).hasArg(i)) {
+                //adding positional argument if found
+                ctx.add(commands.at(keyword).getArg(i), inputArgs[i]);
+            //checking flags and options
+            } else if (commands.at(keyword).hasArg(inputArgs[i])) {
+                //if the input arg is an option, get additional data
+                if (commands.at(keyword).getArg(inputArgs[i]).needsData()) {
+                    //ensure that additonal data exists
+                    if (i != inputArgs.size() - 1) {
+                        ctx.add(commands.at(keyword).getArg(inputArgs[i]), inputArgs[i+1]);
+                        i++;
+                    } else {
+                        throw std::runtime_error("Error: no data provided for option \"" + inputArgs[i] + "\"");
+                    }
+                //otherwise add the flag
+                } else {
+                    ctx.add(commands.at(keyword).getArg(inputArgs[i]));
+                }
+            } else {
+                throw std::runtime_error("Error: no such argument \"" + inputArgs[i] + "\" exists in command \"" + keyword + "\""); 
+            }
         }
+        //if everything is successful, run the command with the completed context
+        commands.at(keyword).run(ctx);
     } else {
         //throw error
         throw std::runtime_error("Error: no such command \"" + keyword + "\" exists\nType \"help\" for a list of valid commands");

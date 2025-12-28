@@ -11,15 +11,19 @@ namespace CLI {
     class Context {
         private:
             std::unordered_map<std::string, std::string> args;
+            std::unordered_map<int, std::string*> pos_ref;
         public:
             //constructor
             Context();
             //adds an argument to the context
             void add(Argument a, std::string data);
+            void add(Argument a);
             //checks if an argument exists in this context
-            bool exists(std::string s);
+            bool exists(std::string s) const;
+            bool exists(int p) const;
             //accesses the value tied to the argument in this context
-            std::string access(std::string s);
+            std::string access(std::string s) const;
+            std::string access(int p) const;
     };
 } 
 
