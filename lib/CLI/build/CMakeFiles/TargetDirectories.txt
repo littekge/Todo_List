@@ -1,0 +1,4 @@
+/home/littekge/git/Todo_List/lib/CLI/build/CMakeFiles/CLIlib.dir
+/home/littekge/git/Todo_List/lib/CLI/build/CMakeFiles/CLItest.dir
+/home/littekge/git/Todo_List/lib/CLI/build/CMakeFiles/edit_cache.dir
+/home/littekge/git/Todo_List/lib/CLI/build/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/CLItest.dir/link.d CMakeFiles/CLItest.dir/CLI_lib_test.cpp.o -o CLItest  libCLIlib.a

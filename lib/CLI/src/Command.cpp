@@ -33,49 +33,61 @@ void CLI::Command::addArgument(Argument a) {
     }
 }
 
-void CLI::Command::add_flag(std::string n, std::string d) {
+void CLI::Command::addFlag(std::string n, std::string d) {
     addArgument(Argument(n, d, -1, false));
 }
 
-void CLI::Command::add_option(std::string n, std::string d) {
+void CLI::Command::addOption(std::string n, std::string d) {
     addArgument(Argument(n, d, -1, true));
 }
 
-void CLI::Command::add_positional(std::string n, std::string d, int p) {
+void CLI::Command::addPositional(std::string n, std::string d, int p) {
     addArgument(Argument(n, d, p, false));
 }
 
-void CLI::Command::eraseArg(std::string s) {
+void CLI::Command::removeArg(std::string s) {
     if (hasArg(s)) {
         if(args.at(s).getPosition() >= 0) {
             pos_ref.erase(args.at(s).getPosition());
         }
         args.erase(s);
     } else {
-        throw std::runtime_error("Error: erasure failed; argument with name \"" + s + "\" does not exist in command \"" + name + "\"");
+        throw std::runtime_error("Error: removal failed; argument with name \"" + s + "\" does not exist in command \"" + name + "\"");
     }
 }
 
-void CLI::Command::eraseArg(int p) {
+void CLI::Command::removeArg(int p) {
     if (hasArg(p)) {
         args.erase(pos_ref.at(p)->getName());
         pos_ref.erase(p);
     } else {
-        throw std::runtime_error("Error: erasure failed; argument with position\"" + std::to_string(p) + "\" does not exist in command \"" + name + "\"");
+        throw std::runtime_error("Error: removals failed; argument with position\"" + std::to_string(p) + "\" does not exist in command \"" + name + "\"");
     }
 }
 
 CLI::Argument CLI::Command::getArg(std::string s) const {
     if (hasArg(s)) {
         return args.at(s);
+    } else {
+        throw std::runtime_error("placeholder");
     }
 }
 CLI::Argument CLI::Command::getArg(int p) const {
     if (hasArg(p)) {
         return *pos_ref.at(p);
+    } else {
+        throw std::runtime_error("placeholder");
     }
 }
 
-std::string CLI::Command::what() {
+std::string CLI::Command::getName() const {
+    return name;
+}
+
+std::string CLI::Command::getDescription() const {
+    return description;
+}
+
+std::string CLI::Command::what() const {
     return "usage:\n" + name + "\n" + description + "";
 } 

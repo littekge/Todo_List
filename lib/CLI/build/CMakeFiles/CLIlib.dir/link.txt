@@ -1,0 +1,2 @@
+/usr/bin/ar qc libCLIlib.a CMakeFiles/CLIlib.dir/src/Argument.cpp.o CMakeFiles/CLIlib.dir/src/Command.cpp.o CMakeFiles/CLIlib.dir/src/Interface.cpp.o CMakeFiles/CLIlib.dir/src/Context.cpp.o
+/usr/bin/ranlib libCLIlib.a

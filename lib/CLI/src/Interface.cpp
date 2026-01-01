@@ -76,5 +76,24 @@ void CLI::Interface::execute(std::string input) {
         //throw error
         throw std::runtime_error("Error: no such command \"" + keyword + "\" exists\nType \"help\" for a list of valid commands");
     }
+}
 
+bool CLI::Interface::hasCommand(std::string s) {
+    return commands.count(s) == 1;
+}
+
+void CLI::Interface::registerCommand(Command c) {
+    if (!hasCommand(c.getName())) {
+        commands.insert({c.getName(), c});
+    } else {
+        throw std::logic_error("Error: command with name \"" + c.getName() + "\" already exists in this interface");
+    }
+}
+
+void CLI::Interface::removeCommand(std::string s) {
+    if (hasCommand(s)) {
+        commands.erase(s);
+    } else {
+        throw std::logic_error("Error: removal failed; command with name \"" + s + "\" does not exist in this interface");
+    }
 }

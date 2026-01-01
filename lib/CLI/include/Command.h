@@ -24,6 +24,7 @@ namespace CLI {
             std::unordered_map<std::string, Argument> args;
             std::unordered_map<int, Argument*> pos_ref;
 
+            //generic argument addition method
             void addArgument(Argument a);
             
         public:
@@ -38,18 +39,24 @@ namespace CLI {
             bool hasArg(int p) const;
             
             //addition methods
-            void add_option(std::string n, std::string d);
-            void add_flag(std::string n, std::string d);
-            void add_positional(std::string n, std::string d, int p);
+            void addOption(std::string n, std::string d);
+            void addFlag(std::string n, std::string d);
+            void addPositional(std::string n, std::string d, int p);
 
-            void eraseArg(std::string s);
-            void eraseArg(int p);
+            //removal method
+            void removeArg(std::string s);
+            void removeArg(int p);
 
+            //argument retrieval methods
             Argument getArg(std::string s) const;
             Argument getArg(int p) const;
 
+            //generic getter methods
+            std::string getName() const;
+            std::string getDescription() const;
+
             //outputs command metadata as a string
-            std::string what();
+            std::string what() const;
     };
     
 }
