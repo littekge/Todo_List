@@ -1,9 +1,5 @@
 #include "Context.h"
 
-CLI::Context::Context() {
-    args = std::unordered_map<std::string, std::string>();
-}
-
 void CLI::Context::add(Argument a, std::string data) {
     args.insert({a.getName(), data});
     pos_ref.insert({a.getPosition(), &args.at(a.getName())});

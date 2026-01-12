@@ -6,8 +6,8 @@
 
 #include <string>
 #include <functional>
-#include <stdexcept>
-#include <unordered_map>
+
+#include <map>
 #include <set>
 
 namespace CLI {
@@ -21,8 +21,9 @@ namespace CLI {
             //user-defined function that the command will run. The context object lets the command know what arugments the user specified.
             std::function<void(Context ctx)> funct; 
             //unordered map holding pointers to command metadata referenced by the argument name.
-            std::unordered_map<std::string, Argument> args;
-            std::unordered_map<int, Argument*> pos_ref;
+            std::map<std::string, Argument> args;
+            std::map<std::string, Argument* const> name_ref;
+            std::map<int, Argument* const> pos_ref;
 
             //generic argument addition method
             void addArgument(Argument a);
@@ -39,8 +40,8 @@ namespace CLI {
             bool hasArg(int p) const;
             
             //addition methods
-            void addOption(std::string n, std::string d);
-            void addFlag(std::string n, std::string d);
+            void addOption(std::string n, std::unordered_set<std::string> a, std::string d);
+            void addFlag(std::string n, std::unordered_set<std::string> a, std::string d);
             void addPositional(std::string n, std::string d, int p);
 
             //removal method
@@ -57,6 +58,7 @@ namespace CLI {
 
             //outputs command metadata as a string
             std::string what() const;
+            std::string usage() const;
     };
     
 }

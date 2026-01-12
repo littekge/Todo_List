@@ -14,7 +14,7 @@ namespace CLI {
             std::unordered_map<int, std::string*> pos_ref;
         public:
             //constructor
-            Context();
+            Context() = default;
             //adds an argument to the context
             void add(Argument a, std::string data);
             void add(Argument a);

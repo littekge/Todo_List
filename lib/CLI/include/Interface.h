@@ -24,6 +24,8 @@ namespace CLI {
             void registerCommand(Command c);
             //removes a command with name s from the interface
             void removeCommand(std::string s);
+            //outputs information about a command in the interface
+            std::string what(std::string s);
 
     };
 

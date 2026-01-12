@@ -13,6 +13,8 @@ int main() {
     i.registerCommand(c);
 
     i.execute("test");
-
+    
+    std::cout << i.what("test");
+    
     return 0;
 }

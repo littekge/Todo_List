@@ -97,3 +97,9 @@ void CLI::Interface::removeCommand(std::string s) {
         throw std::logic_error("Error: removal failed; command with name \"" + s + "\" does not exist in this interface");
     }
 }
+
+std::string CLI::Interface::what(std::string s) {
+    if (hasCommand(s)) {
+        return commands.at(s).what();
+    }
+}

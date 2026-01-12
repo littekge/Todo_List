@@ -1,15 +1,23 @@
 #include "Argument.h"
 
-CLI::Argument::Argument(std::string n, std::string d, int p, bool nd) {
+CLI::Argument::Argument(std::string n, std::unordered_set<std::string> a, std::string d, int p, bool nd) {
     name = n;
+    aliases = a;
     description = d;
     pos = p;
     nData = nd;
 }
 
+bool CLI::Argument::hasAlias(std::string s) {
+    return aliases.count(s) == 1;
+}
 
 std::string CLI::Argument::getName() {
     return name;
+}
+
+std::unordered_set<std::string> CLI::Argument::getAliases() {
+    return aliases;
 }
 
 std::string CLI::Argument::getDescription() {
@@ -22,4 +30,49 @@ int CLI::Argument::getPosition() {
 
 bool CLI::Argument::needsData() {
     return nData;
+}
+
+std::string CLI::Argument::what() const {
+    return usage() + " " + description;
+}
+
+std::string CLI::Argument::usage() const {
+    std::string out;
+    //flag
+    if (pos == -1 && nData == false) {
+        out = "[ ";
+        bool first = true;
+        for (std::string argName : aliases) {
+            if (first == true) {
+                out += argName;
+                first = false;
+            } else {
+                out += " | " + argName;
+            }
+        }
+        out += " ]";
+        return out;
+    //option
+    } else if (pos == -1 && nData == true) {
+        out = "[ ";
+        bool first = true;
+        for (std::string argName : aliases) {
+            if (first == true) {
+                out += argName;
+                first = false;
+            } else {
+                out += " | " + argName;
+            }
+        }
+        out += " <" + name + ">";
+        out += " ]";
+        return out;
+    //positional
+    } else if (pos > -1) {
+        out = "<" + name + ">";
+        return out;
+    //error
+    } else {
+        throw std::logic_error("Error: argument position cannot be negative");
+    }
 }
