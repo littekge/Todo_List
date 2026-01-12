@@ -101,5 +101,7 @@ void CLI::Interface::removeCommand(std::string s) {
 std::string CLI::Interface::what(std::string s) {
     if (hasCommand(s)) {
         return commands.at(s).what();
+    } else {
+        throw std::runtime_error("Error: command with name \"" + s + "\" does not exist in this interface");
     }
 }

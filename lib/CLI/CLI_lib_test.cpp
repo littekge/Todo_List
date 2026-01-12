@@ -9,12 +9,24 @@ int main() {
         std::cout << "command called";
 
     });
-
     i.registerCommand(c);
 
-    i.execute("test");
-    
-    std::cout << i.what("test");
+    CLI::Command help = CLI::Command("help", "Outputs information related to commands in this interface.", [&i](CLI::Context ctx){
+        std::cout << i.what(ctx.access("alias"));
+    });
+    help.addPositional("alias", "The alias of the command to be queried", 0);
+    help.addFlag("testflag", {"-t"}, "testflag description");
+    i.registerCommand(help);
+
+    std::string in;
+    while (true) {
+        getline(std::cin, in);
+        try {
+            i.execute(in);
+        } catch (const std::exception& e) {
+            std::cout << e.what() << std::endl;
+        }
+    }
     
     return 0;
 }
