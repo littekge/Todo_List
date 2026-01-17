@@ -6,7 +6,7 @@
 #include <stdexcept>
 namespace CLI {
 
-    //The Argument class is the base class used to define arguments that each command takes.
+    //defines a command argument
     class Argument {
         private:
             //argument name

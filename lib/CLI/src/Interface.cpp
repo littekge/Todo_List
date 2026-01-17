@@ -2,6 +2,12 @@
 
 //parses input from the command line
 std::vector<std::string> CLI::Interface::parse(std::string line) {
+
+    //checking for empty input
+    if (line.empty()) {
+        throw std::runtime_error("Error: input string cannot be empty");
+    }
+
     //variables
     std::vector<std::string> result;
     bool quoted = false;
@@ -78,10 +84,12 @@ void CLI::Interface::execute(std::string input) {
     }
 }
 
+//checks if the interface has a command
 bool CLI::Interface::hasCommand(std::string s) {
     return commands.count(s) == 1;
 }
 
+//registers a new command to the interface
 void CLI::Interface::registerCommand(Command c) {
     if (!hasCommand(c.getName())) {
         commands.insert({c.getName(), c});
@@ -90,6 +98,7 @@ void CLI::Interface::registerCommand(Command c) {
     }
 }
 
+//attempts to remove a command from the interface
 void CLI::Interface::removeCommand(std::string s) {
     if (hasCommand(s)) {
         commands.erase(s);
@@ -98,6 +107,7 @@ void CLI::Interface::removeCommand(std::string s) {
     }
 }
 
+//attempts to output the description for a command specifed by name
 std::string CLI::Interface::what(std::string s) {
     if (hasCommand(s)) {
         return commands.at(s).what();

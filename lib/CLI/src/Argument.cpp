@@ -1,5 +1,6 @@
 #include "Argument.h"
 
+//constructor
 CLI::Argument::Argument(std::string n, std::unordered_set<std::string> a, std::string d, int p, bool nd) {
     name = n;
     aliases = a;
@@ -39,8 +40,8 @@ std::string CLI::Argument::what() const {
 std::string CLI::Argument::usage() const {
     std::string out;
     //format for flag type arguments
-    if (pos == -1 && nData == false) {
-        out = "[ ";
+    if (pos == -1) {
+        out = "[";
         //"first" used to ensure that | characters only appear as seperators
         bool first = true;
         for (std::string argName : aliases) {
@@ -51,28 +52,17 @@ std::string CLI::Argument::usage() const {
                 out += " | " + argName;
             }
         }
-        out += " ]";
-        return out;
-    //format for option type arguments
-    } else if (pos == -1 && nData == true) {
-        out = "[ ";
-        bool first = true;
-        for (std::string argName : aliases) {
-            if (first == true) {
-                out += argName;
-                first = false;
-            } else {
-                out += " | " + argName;
-            }
+        //additional formatting for option type arguments
+        if (nData == true) {
+            out += " <" + name + ">";
         }
-        out += " <" + name + ">";
-        out += " ]";
+        out += "]";
         return out;
     //format for positional type arguments
     } else if (pos > -1) {
         out = "<" + name + ">";
         return out;
-    //error
+    //error if argument position is less than -1
     } else {
         throw std::logic_error("Error: argument position cannot be negative");
     }

@@ -6,6 +6,7 @@
 
 namespace CLI {
 
+    //defines a command interface
     class Interface {
         private:
             //Commands contained within the CLI

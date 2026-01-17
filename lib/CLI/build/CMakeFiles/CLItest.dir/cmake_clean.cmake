@@ -1,4 +1,5 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/CLItest.dir/link.d"
   "CLItest"
   "CLItest.pdb"
   "CMakeFiles/CLItest.dir/CLI_lib_test.cpp.o"
