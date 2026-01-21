@@ -6,7 +6,7 @@
 #include "ftxui/component/component_base.hpp"      // for ComponentBase
 #include "ftxui/component/screen_interactive.hpp"  // for ScreenInteractive
 #include "ftxui/dom/elements.hpp"  // for separator, gauge, text, Element, operator|, vbox, border
-#include "Command.h"
+#include <Interface.h>
 
 int main() {
 
@@ -101,72 +101,26 @@ R"(           __,__
     });
     /* ---------- End ---------- */
 
-
     //commands
-    std::unordered_map<std::string, std::unique_ptr<iCommand>> commands;
-    commands["help"] = std::make_unique<Command>(
-        "help", 
-        "desc", 
-        [&]() {
-            std::string testtext;
-            testtext = "help called\n";
-            if (commands["help"]->args["-t"]->enable) {
-                testtext += "with arg\n";
-            }
-            if (commands["help"]->args["-f"]->enable) {
-                testtext += "with -f = " + commands["help"]->args["-f"]->data + "\n";
-            }
-            auto rend = ftxui::Renderer([testtext] {return ftxui::paragraph(testtext);});
-            dispLayout_c[0] = rend;
-        },
-        {
-            {"-t", std::make_unique<Argument>(
-                "-t",
-                false
-            )},
-            {"-f", std::make_unique<Argument>(
-                "-f",
-                true
-            )}
-        }
-    );
+    CLI::Interface commandLine;
+    CLI::Command testCommand("test", "test description", [&baseLayout_c](CLI::Context ctx){
+        auto testt = ftxui::Input("test text") | ftxui::border;
+        baseLayout_c.push_back(testt);
+    });
+    commandLine.registerCommand(testCommand);
 
     //adding event handling to base Renderer
-    baseRenderer |= ftxui::CatchEvent([&](ftxui::Event event) {
-        try {
-            //catches when enter is pressed
-            if (event == ftxui::Event::Character("\n")) {
-                InputParser in;
-                std::vector<std::string> parsedCommand;
-                //attempts to parse command
-                if (command != "") {
-                    parsedCommand = in.parseInput(command);
-                } else {
-                    return true;
-                }
-                //if parse is success run the command
-                if (in.isSuccessful()) {
-                    command.clear();
-                    std::string keyword = parsedCommand[0];
-                    std::vector<std::string> args(parsedCommand.begin() + 1, parsedCommand.end());
-                    if (commands.count(keyword) == 1) {
-                        commands.at(keyword)->run(args);
-                        statusText_color = ftxui::Color::White;
-                        statusText_t = "Success!";
-                        return true;
-                    } else {
-                        throw std::runtime_error("Error: no such command \"" + keyword + "\" exists\nType \"help\" for a list of valid commands");
-                    }
-                }
-                //otherwise return false
-                return false;
+    baseRenderer |= ftxui::CatchEvent([&command, &statusText_t, &commandLine](ftxui::Event event){
+        if (event == ftxui::Event::Return) {
+            try {
+                commandLine.execute(command);
+            } catch (const std::exception& e) {
+                statusText_t = e.what();
             }
-            return false;
-        } catch (const std::exception &e) {
-            statusText_color = ftxui::Color::Red;
-            statusText_t = e.what();
+                command.clear();
             return true;
         }
+        return false;
     });
 
     //run screen

@@ -134,7 +134,7 @@ std::string CLI::Command::usage() const {
     std::string out = "Usage: " + name;
     //outputting positionals
     if (!pos_ref.empty()) {
-        for (int i = 0; i < pos_ref.rbegin()->first; i++) {
+        for (int i = 0; i <= pos_ref.rbegin()->first; i++) {
             if (hasArg(i)) {
                 out += " " + pos_ref.at(i)->usage();
             } else {

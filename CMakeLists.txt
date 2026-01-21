@@ -10,8 +10,11 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 find_package(Threads REQUIRED)
 
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -static -static-libgcc -static-libstdc++")
-add_executable(app app.cpp command.cpp)
+add_executable(app "${CMAKE_CURRENT_SOURCE_DIR}/src/app.cpp")
 
+# adding CLI library
+add_subdirectory(lib/CLI)
+target_link_libraries(app PRIVATE CLIlib)
 
 # fetching ftxui lib
     include(FetchContent)

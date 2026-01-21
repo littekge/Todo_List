@@ -1,3 +1,3 @@
 # ignoring build directories
-build_*
+**/build*
 exec
