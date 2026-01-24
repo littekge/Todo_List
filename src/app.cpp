@@ -7,6 +7,8 @@
 #include "ftxui/component/screen_interactive.hpp"  // for ScreenInteractive
 #include "ftxui/dom/elements.hpp"  // for separator, gauge, text, Element, operator|, vbox, border
 #include <Interface.h>
+#include "dynamic.h"
+
 
 int main() {
 
@@ -15,7 +17,7 @@ int main() {
    
     /* ---------- Outermost Vertical Layout ---------- */
     //vector containing components in outermost layout
-    std::vector<ftxui::Component> baseLayout_c;
+    dynamicVertical base;
 
         /* ---------- Horizontal Display Layout ---------- */
         //vector containing components in inner display layout
@@ -37,7 +39,7 @@ int main() {
             return hbox(elements);
         }) | ftxui::border | ftxui::flex;
         //add final display renderer to the children vector for the outer layout
-        baseLayout_c.push_back(dispRenderer);
+        base.components.push_back(dispRenderer);
         /* ---------- End ---------- */
 
         
@@ -67,7 +69,7 @@ R"(           __,__
             auto monkey = ftxui::Renderer([&monkey_t] {return ftxui::paragraph(monkey_t);}) | ftxui::border;
             statusLayout_c.push_back(monkey);
         
-        //adding children to error containerborder |
+        //adding children to error container
         auto statusLayout = ftxui::Container::Horizontal(statusLayout_c);
         /* Rendering each component in errorLayout individually to allow for addition of 
         components during runtime */
@@ -79,33 +81,34 @@ R"(           __,__
             return ftxui::hbox(elements);
         });
         //add completed renderer to dispLayout children
-        baseLayout_c.push_back(statusRenderer);
+        base.components.push_back(statusRenderer);
         /* ---------- End ---------- */
 
         //defining input command component
         std::string command;
         ftxui::Component inputCommand = ftxui::Input(&command, "Enter Command") | ftxui::border;
         //add input box to outermost layout
-        baseLayout_c.push_back(inputCommand);
+        base.components.push_back(inputCommand);
 
     //adding children to outermost container
-    auto baseLayout = ftxui::Container::Vertical(baseLayout_c);
+    
     /* Rendering each component in baseLayout individually to allow for addition of 
        components during runtime */
-    auto baseRenderer = ftxui::Renderer(baseLayout, [&baseLayout_c] {
-        ftxui::Elements elements;
-        for (const auto& child : baseLayout_c) {
-            elements.push_back(child->Render());
-        }
-        return vbox(elements);
-    });
+    auto baseRenderer = base.getRendered();
     /* ---------- End ---------- */
 
     //commands
     CLI::Interface commandLine;
-    CLI::Command testCommand("test", "test description", [&baseLayout_c](CLI::Context ctx){
+    CLI::Command testCommand("test", "test description", [&base](CLI::Context ctx){
         auto testt = ftxui::Input("test text") | ftxui::border;
-        baseLayout_c.push_back(testt);
+        auto testc = ftxui::Container::Horizontal({testt});
+        auto testr = ftxui::Input("test text2") | ftxui::border;
+        auto testf = ftxui::Input("test text3") | ftxui::border;
+        testc->Add(testr);
+        testc->Add(testf);
+        testr->Detach();
+        testc->Add(testr);
+        base.components.push_back(testc);
     });
     commandLine.registerCommand(testCommand);
 
@@ -127,129 +130,6 @@ R"(           __,__
     screen.Loop(baseRenderer);
 }
 
-/*
-//base argument
-class Argument {
-    private:
-        bool needsData_;
-    public:
-        std::string name;
-        bool enable;
-        std::string data;
-
-        Argument() = default;
-
-        Argument(std::string n, bool nd) {
-            name = n;
-            needsData_ = nd;
-            enable = false;
-            data = "";
-        }
-
-        bool needsData() { 
-            return needsData_; 
-        }
-        
-        void reset() {
-            enable = false;
-            data = "";
-        }
-};
-
-//command class with arguments
-class Command {
-    public:
-        std::string name;
-        std::string description;
-        std::function<void(void)> funct; 
-        std::unordered_map<std::string, Argument> args;
-
-        Command() = default;
-        
-        //constructor
-        Command(std::string n, std::string d, std::function<void(void)> f, std::unordered_map<std::string, Argument> a) {
-            name = n;
-            description = d;
-            funct = f;
-            args = a;
-        }
-        
-        void run(std::vector<std::string> inputArgs) {
-            for (auto it = inputArgs.begin(); it != inputArgs.end();  ++it) {
-                if (args.count(*it) == 1) {
-                    args[*it].enable = true;
-                    if (args[*it].needsData() && (it + 1) != inputArgs.end()) {
-                        args[*it].data = *(it+1);
-                        it++;
-                    }
-                }
-            }
-            funct();
-            reset();
-        }
-
-        void reset() {
-            for (auto& a : args) {
-                a.second.reset();
-            }
-        }
-
-        std::string what() {
-            return "usage:\n" + name + "\n" + description + "";
-        }
-};
-
-*/
-
-
-
-
-
-/*
-//function to get a command from cin
-std::vector<std::string> getCommand() {
-    //variables
-    std::vector<std::string> result;
-    bool quoted = false;
-    std::string word;
-    std::string line;
-    //getting the users input
-    while (getline(std::cin, line)) {
-        //iterating over each character
-        for (size_t i = 0; i < line.size(); i++) {
-            //if unquoted and a space is found, add next word to final result
-            if ((line[i] == ' ' || line[i] == '\t') && !quoted) {
-                //check if word has characters before adding
-                if (!word.empty()) {
-                    result.push_back(word);
-                    word.clear();
-                }
-            //else if a quote is detected set/unset the quoted flag
-            } else if (line[i] == '\"') {
-                quoted = !quoted;
-            //otherwise a regular character is detected and is added to the current word
-            } else {
-                word.push_back(line[i]);
-            }
-        }
-        //if the quoted flag is true, more input is needed until an end quote is reached
-        if (quoted) {
-            //each "enter" by the user is interpreted as a space
-            word.push_back(' ');
-            //prompt user for additional input
-            std::cout << ">> ";
-        //if quoted flag is false add the last word and break
-        } else {
-            if (!word.empty()) {
-                result.push_back(word);
-                word.clear();
-            }
-            break;
-        }
-    }
-    return result;
-}
-*/
 
 /*
 //displays the initial menu upon opening the app

@@ -1,0 +1,92 @@
+int main() {
+    //defining command interface
+    CLI::Interface commandLine;
+    //defining screen 
+    auto screen = ftxui::ScreenInteractive::Fullscreen();
+   
+    /* ---------- Outermost Vertical Layout ---------- */
+    //container storing components in outermost layout
+    auto baseLayout = ftxui::Container::Vertical({});
+
+        /* ---------- Horizontal Display Layout ---------- */
+        //container storing components in inner display layout
+        auto dispLayout = ftxui::Container::Horizontal({}); 
+
+            //adding initial display text
+            auto initialText = ftxui::Renderer([] {return ftxui::text("Welcome to your TODO list");}) | ftxui::flex;
+            dispLayout->Add(initialText);
+        
+        //adding dispLayout to baseLayout with neccessary decorators
+        baseLayout->Add(dispLayout | ftxui::border | ftxui::flex);
+        /* ---------- End ---------- */
+
+        
+        /* ---------- Horizontal Status Layout ---------- */
+        //container storing components in status layout
+        auto statusLayout = ftxui::Container::Horizontal({});
+
+            //adding error text
+            ftxui::Color statusText_color = ftxui::Color::White;
+            std::string statusText_t = "test text";
+            auto statusText = ftxui::Renderer([&statusText_t, &statusText_color] {return ftxui::paragraph(statusText_t) | color(statusText_color);}) | ftxui::border | ftxui::flex;
+            statusLayout->Add(statusText);
+
+            //adding the creature
+            std::string monkey_t = 
+R"(           __,__
+  .--.  .-"     "-.  .--.
+ / .. \/  .-. .-.  \/ .. \
+| |  '|  /   Y   \  |'  | |
+| \   \  \ 0 | 0 /  /   / |
+ \ '- ,\.-"`` ``"-./, -' /
+  `'-' /_   ^ ^   _\ '-'`
+      |  \._   _./  |
+      \   \ `~` /   /
+       '._ '-=-' _.'
+          '~---~'          )";
+            auto monkey = ftxui::Renderer([&monkey_t] {return ftxui::paragraph(monkey_t);}) | ftxui::border;
+            statusLayout->Add(monkey);
+
+        //adding statusLayout to baseLayout
+        baseLayout->Add(statusLayout);
+        /* ---------- End ---------- */
+
+        //defining input command component
+        std::string command;
+        ftxui::Component inputCommand = ftxui::Input(&command, "Enter Command") 
+            | ftxui::border
+            | ftxui::CatchEvent([&command, &statusText_t, &commandLine](ftxui::Event event){
+            if (event == ftxui::Event::Return) {
+                try {
+                    commandLine.execute(command);
+                } catch (const std::exception& e) {
+                    statusText_t = e.what();
+                }
+                    command.clear();
+                return true;
+            }
+            return false;
+        });
+        baseLayout->Add(inputCommand);
+    /* ---------- End ---------- */
+
+    
+    CLI::Command testCommand("test", "test description", [&initialText, &baseLayout](CLI::Context ctx){
+        auto testt = ftxui::Input("test text") | ftxui::border;
+        auto testc = ftxui::Container::Horizontal({testt});
+        auto testr = ftxui::Input("test text2") | ftxui::border;
+        auto testf = ftxui::Input("test text3") | ftxui::border;
+        testc->Add(testr);
+        testc->Add(testf);
+        testr->Detach();
+        testc->Add(testr);
+        baseLayout->Add(testc);
+        std::string tme;
+        initialText = ftxui::Input(&tme, "af");
+        
+    });
+    commandLine.registerCommand(testCommand);
+
+    //run screen
+    screen.Loop(baseLayout);
+}
