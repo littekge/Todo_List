@@ -28,6 +28,11 @@ class displayManager {
         //dynamic components
         static dynamicHorizontal displayComponents;
 
+        //status text
+        static std::string statusText_t;
+        static ftxui::Color statusText_color;
+
+
         //initializes screen
         static ftxui::Component initialize();
 
