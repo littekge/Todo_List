@@ -2,11 +2,9 @@
 
 /* ---------- dynamicHorizontal ---------- */
 
-dynamicHorizontal::dynamicHorizontal() {
-    components = {};
-}
+dynamicHorizontal::dynamicHorizontal() = default;
 
-ftxui::Component dynamicHorizontal::getRendered() {
+ftxui::Component dynamicHorizontal::render() {
     container = ftxui::Container::Horizontal({});
     auto render = ftxui::Renderer(container, [this] {
         container->DetachAllChildren();
@@ -21,11 +19,9 @@ ftxui::Component dynamicHorizontal::getRendered() {
 
 /* ---------- dynamicVertical ---------- */
 
-dynamicVertical::dynamicVertical() {
-    components = {};
-}
+dynamicVertical::dynamicVertical() = default;
 
-ftxui::Component dynamicVertical::getRendered() {
+ftxui::Component dynamicVertical::render() {
     container = ftxui::Container::Vertical({});
     auto render = ftxui::Renderer(container, [this] {
         container->DetachAllChildren();
@@ -33,6 +29,21 @@ ftxui::Component dynamicVertical::getRendered() {
             container->Add(child);
         }
         return container->Render();
+    });
+    return render;
+}
+
+/* ---------- dynamicComponent ---------- */
+
+dynamicComponent::dynamicComponent() = default;
+
+dynamicComponent::dynamicComponent(ftxui::Component c) {
+    component = c;
+}
+
+ftxui::Component dynamicComponent::render() {
+    auto render = ftxui::Renderer(component, [this]{
+        return component->Render();
     });
     return render;
 }

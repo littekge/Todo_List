@@ -2,6 +2,7 @@
 #define DISPLAY
 
 #include <Interface.h>
+#include <dynamic.h>
 #include <ftxui/screen/screen.hpp>
 #include <ftxui/screen/color.hpp>
 #include "ftxui/component/captured_mouse.hpp"  // for ftxui
@@ -23,17 +24,12 @@ class displayManager {
         displayManager(const displayManager&) = delete;
         displayManager& operator=(const displayManager&) = delete;
 
-        //components
-        static ftxui::Components displayComponents;
-        static ftxui::Components statusComponents;
-
-        //user input
-        static std::string userInput;
-        static ftxui::Component initializeCommandBox();
-
     public:
+        //dynamic components
+        static dynamicHorizontal displayComponents;
+
         //initializes screen
-        static void initialize();
+        static ftxui::Component initialize();
 
         
 };

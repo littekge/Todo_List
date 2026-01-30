@@ -13,7 +13,7 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -static -static-libgcc -static-libstdc++
 add_executable(app)
 target_sources(app PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/src/app.cpp"
-    # "${CMAKE_CURRENT_SOURCE_DIR}/src/displayManager.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/displayManager.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/src/dynamic.cpp"
 )
 target_include_directories(app PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)

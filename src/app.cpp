@@ -8,128 +8,18 @@
 #include "ftxui/dom/elements.hpp"  // for separator, gauge, text, Element, operator|, vbox, border
 #include <Interface.h>
 #include "dynamic.h"
-
+#include "displayManager.h"
 
 int main() {
-
-    //defining screen 
-    auto screen = ftxui::ScreenInteractive::Fullscreen();
-   
-    /* ---------- Outermost Vertical Layout ---------- */
-    //vector containing components in outermost layout
-    dynamicVertical base;
-
-        /* ---------- Horizontal Display Layout ---------- */
-        //vector containing components in inner display layout
-        std::vector<ftxui::Component> dispLayout_c;
-
-            //adding initial display text
-            auto initialText = ftxui::Renderer([] {return ftxui::text("Welcome to your TODO list");}) | ftxui::flex;
-            dispLayout_c.push_back(initialText);
-
-        //adding children to horizontal display container
-        auto dispLayout = ftxui::Container::Horizontal(dispLayout_c);
-        /* Rendering each component in dispLayout individually to allow for addition of 
-           components during runtime */
-        auto dispRenderer = ftxui::Renderer(dispLayout, [&dispLayout_c] {
-            ftxui::Elements elements;
-            for (const auto& child : dispLayout_c) {
-                elements.push_back(child->Render());
-            }
-            return hbox(elements);
-        }) | ftxui::border | ftxui::flex;
-        //add final display renderer to the children vector for the outer layout
-        base.components.push_back(dispRenderer);
-        /* ---------- End ---------- */
-
-        
-        /* ---------- Horizontal Status Layout ---------- */
-        //vector containing components in error layout
-        std::vector<ftxui::Component> statusLayout_c;
-
-            //adding error text
-            ftxui::Color statusText_color = ftxui::Color::White;
-            std::string statusText_t = "test text";
-            auto statusText = ftxui::Renderer([&statusText_t, &statusText_color] {return ftxui::paragraph(statusText_t) | color(statusText_color);}) | ftxui::border | ftxui::flex;
-            statusLayout_c.push_back(statusText);
-
-            //adding the creature
-            std::string monkey_t = 
-R"(           __,__
-  .--.  .-"     "-.  .--.
- / .. \/  .-. .-.  \/ .. \
-| |  '|  /   Y   \  |'  | |
-| \   \  \ 0 | 0 /  /   / |
- \ '- ,\.-"`` ``"-./, -' /
-  `'-' /_   ^ ^   _\ '-'`
-      |  \._   _./  |
-      \   \ `~` /   /
-       '._ '-=-' _.'
-          '~---~'          )";
-            auto monkey = ftxui::Renderer([&monkey_t] {return ftxui::paragraph(monkey_t);}) | ftxui::border;
-            statusLayout_c.push_back(monkey);
-        
-        //adding children to error container
-        auto statusLayout = ftxui::Container::Horizontal(statusLayout_c);
-        /* Rendering each component in errorLayout individually to allow for addition of 
-        components during runtime */
-        auto statusRenderer = ftxui::Renderer(statusLayout, [&statusLayout_c] {
-            ftxui::Elements elements;
-            for (const auto& child : statusLayout_c) {
-                elements.push_back(child->Render());
-            }
-            return ftxui::hbox(elements);
-        });
-        //add completed renderer to dispLayout children
-        base.components.push_back(statusRenderer);
-        /* ---------- End ---------- */
-
-        //defining input command component
-        std::string command;
-        ftxui::Component inputCommand = ftxui::Input(&command, "Enter Command") | ftxui::border;
-        //add input box to outermost layout
-        base.components.push_back(inputCommand);
-
-    //adding children to outermost container
     
-    /* Rendering each component in baseLayout individually to allow for addition of 
-       components during runtime */
-    auto baseRenderer = base.getRendered();
-    /* ---------- End ---------- */
+    
+    auto mainComponent = displayManager::initialize();
 
-    //commands
-    CLI::Interface commandLine;
-    CLI::Command testCommand("test", "test description", [&base](CLI::Context ctx){
-        auto testt = ftxui::Input("test text") | ftxui::border;
-        auto testc = ftxui::Container::Horizontal({testt});
-        auto testr = ftxui::Input("test text2") | ftxui::border;
-        auto testf = ftxui::Input("test text3") | ftxui::border;
-        testc->Add(testr);
-        testc->Add(testf);
-        testr->Detach();
-        testc->Add(testr);
-        base.components.push_back(testc);
-    });
-    commandLine.registerCommand(testCommand);
+    auto screen = ftxui::ScreenInteractive::Fullscreen();
+    screen.Loop(mainComponent);
 
-    //adding event handling to base Renderer
-    baseRenderer |= ftxui::CatchEvent([&command, &statusText_t, &commandLine](ftxui::Event event){
-        if (event == ftxui::Event::Return) {
-            try {
-                commandLine.execute(command);
-            } catch (const std::exception& e) {
-                statusText_t = e.what();
-            }
-                command.clear();
-            return true;
-        }
-        return false;
-    });
-
-    //run screen
-    screen.Loop(baseRenderer);
+    return 0;
 }
-
 
 /*
 //displays the initial menu upon opening the app

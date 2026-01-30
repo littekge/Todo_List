@@ -9,18 +9,29 @@
 #include "ftxui/component/screen_interactive.hpp"  // for ScreenInteractive
 #include "ftxui/dom/elements.hpp"  // for separator, gauge, text, Element, operator|, vbox, border
 
-struct dynamicHorizontal {
-    ftxui::Components components;
-    ftxui::Component container;
-    dynamicHorizontal();
-    ftxui::Component getRendered();
+class dynamicHorizontal {
+    private:
+        ftxui::Component container;
+    public:
+        ftxui::Components components;
+        dynamicHorizontal();
+        ftxui::Component render();
 };
 
-struct dynamicVertical {
-    ftxui::Components components;
-    ftxui::Component container;
-    dynamicVertical();
-    ftxui::Component getRendered();
+class dynamicVertical {
+    private:
+        ftxui::Component container;
+    public:
+        ftxui::Components components;
+        dynamicVertical();
+        ftxui::Component render();
+};
+
+struct dynamicComponent {
+    ftxui::Component component;
+    dynamicComponent();
+    dynamicComponent(ftxui::Component c);
+    ftxui::Component render();
 };
 
 #endif
