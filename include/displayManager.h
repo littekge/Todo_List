@@ -32,6 +32,8 @@ class displayManager {
         static std::string statusText_t;
         static ftxui::Color statusText_color;
 
+        //command line interface
+        CLI::Interface CLI;
 
         //initializes screen
         static ftxui::Component initialize();
